@@ -470,7 +470,6 @@ export const FeedPage: React.FC = () => {
               : intentConfig;
             const displayAuthor = personal && (isOwnPost || displayedReply) ? 'You' : post.author_name;
             const displayAvatar = displayedReply ? displayedReply.authorAvatar : post.author_avatar;
-            const displayTime = displayedReply?.timeAgo ?? formatDate(post.created_at, 'relative');
             const replyTarget = displayedReply?.targetPerson.trim() || targetPersonInPost;
             const displayLabel = displayedReply
               ? displayIntent.intentKey === 'CAN_CONNECT' ? 'offered to connect' : 'asked'
@@ -508,8 +507,7 @@ export const FeedPage: React.FC = () => {
                 className="bg-white p-6 sm:p-8 rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all space-y-4 relative"
               >
                 {/* Header: author + intent badge */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                     <span
                       onClick={() => navigate('/profile')}
                       className="text-lg sm:text-xl font-bold text-slate-900 cursor-pointer hover:text-brand-600 transition-colors"
@@ -520,8 +518,6 @@ export const FeedPage: React.FC = () => {
                       <span>{personal ? '🤝' : displayIntent.intentBadgeIcon}</span>
                       <span>{toBadgeLabel(displayLabel)}</span>
                     </span>
-                  </div>
-                  <span className="pt-1.5 text-[11px] text-slate-400 font-medium shrink-0">{displayTime}</span>
                 </div>
 
                 {/* Details */}
