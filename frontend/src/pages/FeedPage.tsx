@@ -522,7 +522,9 @@ export const FeedPage: React.FC = () => {
                   >
                     {displayAuthor}
                   </span>{' '}
-                  <span className="inline-block rounded-md bg-blue-600 px-2.5 py-0.5 align-middle text-sm font-semibold text-white">
+                  <span className={`inline-block rounded-md px-2.5 py-0.5 align-middle text-sm font-semibold ${
+                    displayIntent.intentKey === 'CAN_CONNECT' ? 'bg-blue-100 text-blue-700' : 'bg-blue-600 text-white'
+                  }`}>
                     {displayLabel}
                   </span>{' '}
                   {displayDetails}
