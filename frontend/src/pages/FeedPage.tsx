@@ -33,11 +33,11 @@ export const NETWORKING_INTENT_ACTIONS = {
     intentBadgeIcon: '🤝',
     intentLabel: 'wants to meet',
     badgeStyle: 'bg-blue-800 text-white font-bold border border-blue-900',
-    responseAction: (target: string) => `✨ I can introduce you to ${target}`,
+    responseAction: () => 'Connect',
     responseType: 'CAN_CONNECT',
     respondedText: '✓ Introduction offer sent',
-    responseBtnStyle: 'bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-xs',
-    respondedBtnStyle: 'bg-emerald-800 text-white font-bold border border-emerald-950',
+    responseBtnStyle: 'bg-slate-950 hover:bg-black text-white font-bold shadow-xs',
+    respondedBtnStyle: 'bg-black text-white font-bold border border-black',
     ownerSummaryText: (count: number) =>
       `${count} ${count === 1 ? 'person can' : 'people can'} help you connect`,
     ownerDrawerTitle: (target: string) => `People who can help you reach ${target}`,
@@ -46,13 +46,13 @@ export const NETWORKING_INTENT_ACTIONS = {
   CAN_CONNECT: {
     intentKey: 'CAN_CONNECT' as const,
     intentBadgeIcon: '🌟',
-    intentLabel: 'can connect you to',
+    intentLabel: 'offer to connect',
     badgeStyle: 'bg-emerald-700 text-white font-bold border border-emerald-800',
-    responseAction: (target: string) => `🤝 I want to meet ${target}`,
+    responseAction: () => 'Request for connection',
     responseType: 'WANTS_TO_MEET',
     respondedText: '✓ Meeting interest sent',
-    responseBtnStyle: 'bg-blue-800 hover:bg-blue-900 text-white font-bold shadow-xs',
-    respondedBtnStyle: 'bg-blue-900 text-white font-bold border border-blue-950',
+    responseBtnStyle: 'bg-slate-950 hover:bg-black text-white font-bold shadow-xs',
+    respondedBtnStyle: 'bg-black text-white font-bold border border-black',
     ownerSummaryText: (count: number, target: string) =>
       `${count} ${count === 1 ? 'person wants' : 'people want'} to meet ${target}`,
     ownerDrawerTitle: (target: string) => `People who want to meet ${target}`,
@@ -369,7 +369,7 @@ export const FeedPage: React.FC = () => {
                 }`}
               >
                 <option value="wants to meet" className="bg-white text-slate-900">🤝 I Want To Meet</option>
-                <option value="can connect you to" className="bg-white text-slate-900">🤝 I Can Connect You To</option>
+                <option value="can connect you to" className="bg-white text-slate-900">🤝 Offer To Connect</option>
               </select>
             </div>
 
@@ -468,7 +468,7 @@ export const FeedPage: React.FC = () => {
             const displayLabel = displayedReply
               ? displayIntent.intentKey === 'CAN_CONNECT' ? 'offered to connect' : 'asked'
               : personal && isOwnPost
-                ? isWantToMeet ? 'want to meet' : 'can connect people to'
+                ? isWantToMeet ? 'want to meet' : 'offer to connect'
                 : intentConfig.intentLabel;
             const displayDetails = !displayedReply ? details : displayIntent.intentKey === 'CAN_CONNECT' ? (
               <><strong>{post.author_name}</strong> to <strong>{replyTarget}</strong>.</>
@@ -485,7 +485,7 @@ export const FeedPage: React.FC = () => {
                   userHasResponded ? intentConfig.respondedBtnStyle : intentConfig.responseBtnStyle
                 }`}
               >
-                {userHasResponded ? intentConfig.respondedText : intentConfig.responseAction(targetPersonInPost)}
+                {userHasResponded ? intentConfig.respondedText : intentConfig.responseAction()}
               </button>
             );
 
