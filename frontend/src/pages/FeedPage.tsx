@@ -469,7 +469,6 @@ export const FeedPage: React.FC = () => {
               ? NETWORKING_INTENT_ACTIONS[getReplyIntent(displayedReply.replyType)]
               : intentConfig;
             const displayAuthor = personal && (isOwnPost || displayedReply) ? 'You' : post.author_name;
-            const displayAvatar = displayedReply ? displayedReply.authorAvatar : post.author_avatar;
             const replyTarget = displayedReply?.targetPerson.trim() || targetPersonInPost;
             const displayLabel = displayedReply
               ? displayIntent.intentKey === 'CAN_CONNECT' ? 'offered to connect' : 'asked'
@@ -583,17 +582,9 @@ export const FeedPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Footer: author avatar | responses summary ... action */}
+                {/* Footer: reacters summary ... action */}
                 <div className="flex items-center justify-between gap-3 pt-1">
                   <div className="flex items-center gap-3 min-w-0">
-                    <Avatar
-                      src={displayAvatar}
-                      name={displayAuthor}
-                      onClick={() => navigate('/profile')}
-                      className="h-11 w-11 shrink-0 rounded-full cursor-pointer"
-                      title="View Profile"
-                    />
-                    <span className="h-8 w-px shrink-0 bg-slate-200" />
                     {replies.length > 0 && (
                       <button
                         type="button"
@@ -613,12 +604,12 @@ export const FeedPage: React.FC = () => {
                               key={idx}
                               src={r.authorAvatar}
                               name={r.authorName}
-                              className="inline-block h-6 w-6 rounded-full ring-2 ring-white"
+                              className="inline-block h-8 w-8 rounded-full ring-2 ring-white"
                               title={r.authorName}
                             />
                           ))}
                           {replies.length > 3 && (
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600 ring-2 ring-white">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 ring-2 ring-white">
                               +{replies.length - 3}
                             </span>
                           )}
