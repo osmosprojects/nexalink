@@ -826,7 +826,7 @@ export const ContactDetailPage: React.FC = () => {
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
               <span className="text-[10px] font-bold uppercase text-slate-400">Post Preview</span>
               <p className="text-xs font-bold text-slate-800">
-                [offer to connect] {formatFullName(contact.first_name, contact.last_name)}{contact.job_title ? `, ${contact.job_title}` : ''}{contact.company ? `, ${contact.company}` : ''}
+                [can connect] {formatFullName(contact.first_name, contact.last_name)}{contact.job_title ? `, ${contact.job_title}` : ''}{contact.company ? `, ${contact.company}` : ''}
               </p>
             </div>
 

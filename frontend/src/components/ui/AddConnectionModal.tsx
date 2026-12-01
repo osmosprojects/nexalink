@@ -649,7 +649,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   <span className="font-bold text-slate-900">{user?.displayName || 'Abhishek Tiwari'}</span>
                   <span className="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold rounded-full text-[10px] flex items-center gap-1 border border-amber-200">
                     <span>🌟</span>
-                    <span>offer to connect</span>
+                    <span>can connect</span>
                   </span>
                 </div>
                 <p className="text-xs font-bold text-slate-800 pl-1">

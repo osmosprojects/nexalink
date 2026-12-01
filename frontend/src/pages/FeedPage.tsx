@@ -46,7 +46,7 @@ export const NETWORKING_INTENT_ACTIONS = {
   CAN_CONNECT: {
     intentKey: 'CAN_CONNECT' as const,
     intentBadgeIcon: '🌟',
-    intentLabel: 'offer to connect',
+    intentLabel: 'can connect',
     badgeStyle: 'bg-emerald-600 text-white',
     responseAction: () => 'Request for connection',
     responseType: 'WANTS_TO_MEET',
@@ -369,7 +369,7 @@ export const FeedPage: React.FC = () => {
                 }`}
               >
                 <option value="wants to meet" className="bg-white text-slate-900">🤝 I Want To Meet</option>
-                <option value="can connect you to" className="bg-white text-slate-900">🤝 Offer To Connect</option>
+                <option value="can connect you to" className="bg-white text-slate-900">🤝 Can Connect</option>
               </select>
             </div>
 
@@ -466,7 +466,7 @@ export const FeedPage: React.FC = () => {
             const displayLabel = displayedReply
               ? displayIntent.intentKey === 'CAN_CONNECT' ? 'offered to connect' : 'asked'
               : personal && isOwnPost
-                ? isWantToMeet ? 'want to meet' : 'offer to connect'
+                ? isWantToMeet ? 'want to meet' : 'can connect'
                 : intentConfig.intentLabel;
             const displayDetails = !displayedReply ? details : displayIntent.intentKey === 'CAN_CONNECT' ? (
               <><strong>{post.author_name}</strong> to <strong>{replyTarget}</strong>.</>
@@ -506,7 +506,7 @@ export const FeedPage: React.FC = () => {
                   >
                     {displayAuthor}
                   </span>{' '}
-                  <span className="font-semibold text-blue-600 underline underline-offset-4 decoration-2">
+                  <span className="inline-block rounded-md bg-blue-600 px-2.5 py-0.5 align-middle text-sm font-semibold text-white">
                     {displayLabel}
                   </span>{' '}
                   {displayDetails}
