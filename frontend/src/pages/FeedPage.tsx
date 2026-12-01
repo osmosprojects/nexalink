@@ -82,13 +82,6 @@ export interface ReplyItem {
   likesCount: number;
 }
 
-function toBadgeLabel(label: string) {
-  return label
-    .split(' ')
-    .map((word, i) => (i > 0 && ['to', 'of', 'and'].includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
-    .join(' ');
-}
-
 function getReplyIntent(replyType: ReplyItem['replyType']) {
   return replyType === 'CAN_CONNECT' || replyType === 'can connect' || replyType === 'can connect to'
     ? 'CAN_CONNECT'
@@ -505,22 +498,17 @@ export const FeedPage: React.FC = () => {
                 key={post.post_id}
                 className="bg-white p-6 sm:p-8 rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all space-y-4 relative"
               >
-                {/* Header: author + intent badge */}
-                <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span
-                      onClick={() => navigate('/profile')}
-                      className="text-lg sm:text-xl font-bold text-slate-900 cursor-pointer hover:text-brand-600 transition-colors"
-                    >
-                      {displayAuthor}
-                    </span>
-                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold ${displayIntent.badgeStyle}`}>
-                      <span>{personal ? '🤝' : displayIntent.intentBadgeIcon}</span>
-                      <span>{toBadgeLabel(displayLabel)}</span>
-                    </span>
-                </div>
-
-                {/* Details */}
+                {/* Post sentence: author, blue underlined intent, details */}
                 <p className="text-base sm:text-lg text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
+                  <span
+                    onClick={() => navigate('/profile')}
+                    className="font-bold text-slate-900 cursor-pointer hover:text-brand-600 transition-colors"
+                  >
+                    {displayAuthor}
+                  </span>{' '}
+                  <span className="font-semibold text-blue-600 underline underline-offset-4 decoration-2">
+                    {displayLabel}
+                  </span>{' '}
                   {displayDetails}
                 </p>
 
