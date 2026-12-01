@@ -50,9 +50,9 @@ export const NETWORKING_INTENT_ACTIONS = {
     badgeStyle: 'bg-emerald-600 text-white',
     responseAction: () => 'Request for connection',
     responseType: 'WANTS_TO_MEET',
-    respondedText: '✓ Meeting interest sent',
+    respondedText: '✓ Interest sent',
     responseBtnStyle: 'bg-slate-950 hover:bg-black text-white font-bold shadow-xs',
-    respondedBtnStyle: 'bg-black text-white font-bold border border-black',
+    respondedBtnStyle: 'bg-blue-600 text-white font-bold border border-blue-600',
     ownerSummaryText: (count: number, target: string) =>
       `${count} ${count === 1 ? 'person wants' : 'people want'} to meet ${target}`,
     ownerDrawerTitle: (target: string) => `People who want to meet ${target}`,
@@ -80,6 +80,14 @@ export interface ReplyItem {
   content?: string | null;
   timeAgo: string;
   likesCount: number;
+}
+
+function formatReacterNames(replies: ReplyItem[]) {
+  const names = [...new Set(replies.map((reply) => reply.authorName))];
+  if (names.length <= 1) return names[0] ?? '';
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  const rest = names.length - 2;
+  return `${names[0]}, ${names[1]}, and ${rest} more`;
 }
 
 function getReplyIntent(replyType: ReplyItem['replyType']) {
@@ -283,7 +291,7 @@ export const FeedPage: React.FC = () => {
     <div className="w-full max-w-4xl mx-auto space-y-6 pb-12">
       <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <nav aria-label="Feed views" className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+          <nav aria-label="Feed views" className="inline-flex flex-wrap gap-1 rounded-full border border-slate-200 bg-white p-1">
             {[
               { label: 'Generic Feed', to: '/feed', active: !personal },
               { label: 'Personal Feed', to: '/feed?view=personal', active: personal },
@@ -292,8 +300,8 @@ export const FeedPage: React.FC = () => {
                 key={to}
                 to={to}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                  active ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                  active ? 'border-slate-950 bg-slate-950 text-white' : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {label}
@@ -305,13 +313,13 @@ export const FeedPage: React.FC = () => {
             onClick={handleOpenPostFeature}
             aria-label={isComposerOpen ? 'Close composer' : 'Create post'}
             aria-expanded={isComposerOpen}
-            className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-2xl shadow-md transition-all active:scale-95 ${
+            className={`flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full shadow-lg transition-all active:scale-95 ${
               isComposerOpen
                 ? 'bg-slate-700 hover:bg-slate-800 text-white shadow-slate-700/20'
-                : 'bg-brand-600 hover:bg-brand-700 text-white shadow-brand-600/20'
+                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/30'
             }`}
           >
-            {isComposerOpen ? <X className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
+            {isComposerOpen ? <X className="h-6 w-6" /> : <Plus className="h-6 w-6" />}
           </button>
         </div>
         <p className="text-xs text-slate-500">
@@ -603,9 +611,7 @@ export const FeedPage: React.FC = () => {
                           )}
                         </span>
                         <span className="truncate text-xs font-semibold text-slate-600">
-                          {isOwnPost
-                            ? intentConfig.ownerSummaryText(replies.length, targetPersonInPost)
-                            : `${replies.length} ${replies.length === 1 ? 'person reacted' : 'people reacted'}`}
+                          {formatReacterNames(replies)}
                         </span>
                       </button>
                     )}
