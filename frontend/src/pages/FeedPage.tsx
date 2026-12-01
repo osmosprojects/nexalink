@@ -32,7 +32,7 @@ export const NETWORKING_INTENT_ACTIONS = {
     intentKey: 'WANTS_TO_MEET' as const,
     intentBadgeIcon: '🤝',
     intentLabel: 'wants to meet',
-    badgeStyle: 'bg-blue-800 text-white font-bold border border-blue-900',
+    badgeStyle: 'bg-blue-700 text-white',
     responseAction: () => 'Connect',
     responseType: 'CAN_CONNECT',
     respondedText: '✓ Introduction offer sent',
@@ -47,7 +47,7 @@ export const NETWORKING_INTENT_ACTIONS = {
     intentKey: 'CAN_CONNECT' as const,
     intentBadgeIcon: '🌟',
     intentLabel: 'offer to connect',
-    badgeStyle: 'bg-emerald-700 text-white font-bold border border-emerald-800',
+    badgeStyle: 'bg-emerald-600 text-white',
     responseAction: () => 'Request for connection',
     responseType: 'WANTS_TO_MEET',
     respondedText: '✓ Meeting interest sent',
@@ -80,6 +80,13 @@ export interface ReplyItem {
   content?: string | null;
   timeAgo: string;
   likesCount: number;
+}
+
+function toBadgeLabel(label: string) {
+  return label
+    .split(' ')
+    .map((word, i) => (i > 0 && ['to', 'of', 'and'].includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(' ');
 }
 
 function getReplyIntent(replyType: ReplyItem['replyType']) {
@@ -481,7 +488,7 @@ export const FeedPage: React.FC = () => {
                 type="button"
                 disabled={userHasResponded}
                 onClick={() => handleRespondToPost(post.post_id, targetPersonInPost, intentConfig.responseType)}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs max-w-full whitespace-normal transition-colors ${
+                className={`shrink-0 rounded-full px-5 py-2.5 text-sm max-w-full whitespace-normal transition-colors ${
                   userHasResponded ? intentConfig.respondedBtnStyle : intentConfig.responseBtnStyle
                 }`}
               >
@@ -498,73 +505,29 @@ export const FeedPage: React.FC = () => {
             return (
               <div
                 key={post.post_id}
-                className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-card hover:shadow-soft transition-all space-y-4 relative"
+                className="bg-white p-6 sm:p-8 rounded-[2rem] border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all space-y-4 relative"
               >
-                {/* 1. MOBILE POST DESIGN */}
-                <div className="block md:hidden space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4
-                        onClick={() => navigate('/profile')}
-                        className="text-sm font-bold text-slate-900 cursor-pointer hover:text-brand-600 transition-colors"
-                      >
-                        {displayAuthor}
-                      </h4>
-                      <p className="text-xs text-slate-500 font-medium">{displayedReply ? userSubtitle : authorRoleTitle}</p>
-                    </div>
-                    <span className="text-[11px] text-slate-400 font-medium">{displayTime}</span>
-                  </div>
-
-                  <div className="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] ${displayIntent.badgeStyle}`}>
-                      <span>{personal ? '🤝' : displayIntent.intentBadgeIcon}</span>
-                      <span>{displayLabel}</span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="min-w-0 text-xs font-semibold text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
-                        {displayDetails}
-                      </span>
-                      {requestButton}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. DESKTOP POST DESIGN */}
-                <div className="hidden md:flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2.5 min-w-0 flex-1 flex-wrap">
-                    <Avatar
-                      src={displayAvatar}
-                      name={displayAuthor}
+                {/* Header: author + intent badge */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                    <span
                       onClick={() => navigate('/profile')}
-                      className="w-10 h-10 rounded-full ring-2 ring-slate-200 hover:ring-brand-500 transition-all cursor-pointer shrink-0"
-                      title="View Profile"
-                    />
-
-                    <div className="flex items-center gap-2 text-xs leading-tight flex-wrap">
-                      <span
-                        onClick={() => navigate('/profile')}
-                        className="font-bold text-slate-900 text-sm cursor-pointer hover:text-brand-600 transition-colors shrink-0"
-                      >
-                        {displayAuthor}
-                      </span>
-
-                      <span className={`px-2.5 py-1 rounded-md text-xs inline-flex items-center gap-1 shrink-0 ${displayIntent.badgeStyle}`}>
-                        <span>{personal ? '🤝' : displayIntent.intentBadgeIcon}</span>
-                        <span>{displayLabel}</span>
-                      </span>
-
-                      <span className="min-w-0 break-words font-semibold text-slate-700 text-xs">
-                        {displayDetails}
-                      </span>
-                      {requestButton}
-                    </div>
+                      className="text-lg sm:text-xl font-bold text-slate-900 cursor-pointer hover:text-brand-600 transition-colors"
+                    >
+                      {displayAuthor}
+                    </span>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold ${displayIntent.badgeStyle}`}>
+                      <span>{personal ? '🤝' : displayIntent.intentBadgeIcon}</span>
+                      <span>{toBadgeLabel(displayLabel)}</span>
+                    </span>
                   </div>
-
-                  <span className="text-[11px] text-slate-400 font-medium shrink-0">
-                    {displayTime}
-                  </span>
+                  <span className="pt-1.5 text-[11px] text-slate-400 font-medium shrink-0">{displayTime}</span>
                 </div>
+
+                {/* Details */}
+                <p className="text-base sm:text-lg text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
+                  {displayDetails}
+                </p>
 
                 {displayedReply && (
                   <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
@@ -624,92 +587,74 @@ export const FeedPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Responses */}
-                {(isOwnPost || replies.length > 0) && <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  {isOwnPost ? (
-                    /* POST OWNER VIEW: Shows responders summary & View responses button */
-                    <div className="flex items-center justify-between w-full">
-                      <div className="flex items-center gap-2">
-                        {replies.length > 0 ? (
-                          <div className="flex items-center -space-x-2 overflow-hidden">
-                            {replies.slice(0, 3).map((r, idx) => (
-                              <Avatar
-                                key={idx}
-                                src={r.authorAvatar}
-                                name={r.authorName}
-                                className="inline-block h-6 w-6 rounded-full ring-2 ring-white"
-                              />
-                            ))}
-                            {replies.length > 3 && (
-                              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600 ring-2 ring-white">
-                                +{replies.length - 3}
-                              </span>
-                            )}
-                          </div>
-                        ) : null}
-                        <span className="text-xs font-bold text-slate-700">
-                          {intentConfig.ownerSummaryText(replies.length, targetPersonInPost)}
-                        </span>
-                      </div>
-
+                {/* Footer: author avatar | responses summary ... action */}
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Avatar
+                      src={displayAvatar}
+                      name={displayAuthor}
+                      onClick={() => navigate('/profile')}
+                      className="h-11 w-11 shrink-0 rounded-full cursor-pointer"
+                      title="View Profile"
+                    />
+                    <span className="h-8 w-px shrink-0 bg-slate-200" />
+                    {replies.length > 0 && (
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={() =>
                           setCanConnectDrawerPost({
                             id: post.post_id,
                             targetName: targetPersonInPost,
-                            isOwner: true,
+                            isOwner: isOwnPost,
                             intentKey: originalIntentKey,
-                          });
-                        }}
-                        className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs"
+                          })
+                        }
+                        className="flex min-w-0 items-center gap-2 text-left hover:opacity-80 transition-opacity"
                       >
-                        View responses ({replies.length})
+                        <span className="flex shrink-0 items-center -space-x-2">
+                          {replies.slice(0, 3).map((r, idx) => (
+                            <Avatar
+                              key={idx}
+                              src={r.authorAvatar}
+                              name={r.authorName}
+                              className="inline-block h-6 w-6 rounded-full ring-2 ring-white"
+                              title={r.authorName}
+                            />
+                          ))}
+                          {replies.length > 3 && (
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600 ring-2 ring-white">
+                              +{replies.length - 3}
+                            </span>
+                          )}
+                        </span>
+                        <span className="truncate text-xs font-semibold text-slate-600">
+                          {isOwnPost
+                            ? intentConfig.ownerSummaryText(replies.length, targetPersonInPost)
+                            : `${replies.length} ${replies.length === 1 ? 'person reacted' : 'people reacted'}`}
+                        </span>
                       </button>
-                    </div>
+                    )}
+                  </div>
+
+                  {isOwnPost ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCanConnectDrawerPost({
+                          id: post.post_id,
+                          targetName: targetPersonInPost,
+                          isOwner: true,
+                          intentKey: originalIntentKey,
+                        })
+                      }
+                      className="shrink-0 rounded-full bg-slate-950 hover:bg-black px-5 py-2.5 text-sm font-bold text-white transition-colors"
+                    >
+                      View responses ({replies.length})
+                    </button>
                   ) : (
-                    /* Responses from other members */
-                    <div className="flex items-center justify-between w-full">
-                      <div
-                        onClick={() => {
-                          if (replies.length > 0) {
-                            setCanConnectDrawerPost({
-                              id: post.post_id,
-                              targetName: targetPersonInPost,
-                              isOwner: false,
-                              intentKey: originalIntentKey,
-                            });
-                          }
-                        }}
-                        className={`flex items-center gap-2 ${replies.length > 0 ? 'cursor-pointer hover:opacity-80 transition-opacity' : ''}`}
-                      >
-                        {replies.length > 0 ? (
-                          <div className="flex items-center -space-x-2 overflow-hidden">
-                            {replies.slice(0, 3).map((r, idx) => (
-                              <Avatar
-                                key={idx}
-                                src={r.authorAvatar}
-                                name={r.authorName}
-                                className="inline-block h-6 w-6 rounded-full ring-2 ring-white"
-                                title={r.authorName}
-                              />
-                            ))}
-                            {replies.length > 3 && (
-                              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600 ring-2 ring-white">
-                                +{replies.length - 3}
-                              </span>
-                            )}
-                          </div>
-                        ) : null}
-                        {replies.length > 0 && (
-                          <span className="text-xs font-bold text-slate-700">
-                            {replies.length} {replies.length === 1 ? 'person reacted' : 'people reacted'}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                    requestButton
                   )}
-                </div>}
+                </div>
               </div>
             );
           })}
