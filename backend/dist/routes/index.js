@@ -106,6 +106,7 @@ exports.apiRouter.get('/feed/can-connect/:id', FeedController_1.FeedController.g
 exports.apiRouter.get('/feed/can-connect', FeedController_1.FeedController.getCanConnectPaths);
 exports.apiRouter.post('/feed/:id/like', FeedController_1.FeedController.like);
 exports.apiRouter.get('/feed/:id/replies', FeedController_1.FeedController.getReplies);
+exports.apiRouter.get('/feed/:id/contact', FeedController_1.FeedController.getSharedContact);
 exports.apiRouter.post('/feed/:id/reply', FeedController_1.FeedController.createReply);
 // Analytics
 exports.apiRouter.get('/analytics', AnalyticsController_1.AnalyticsController.getOverview);

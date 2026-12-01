@@ -63,6 +63,18 @@ export class FeedController {
     }
   }
 
+  static async getSharedContact(req: Request, res: Response, next: NextFunction) {
+    try {
+      const postId = parseInt(String(req.params.id), 10);
+      if (isNaN(postId)) return sendError(res, 'Invalid post ID', 400);
+      const contact = await FeedRepository.getSharedContact(postId);
+      if (!contact) return sendError(res, 'Connection details are not available', 404);
+      return sendSuccess(res, contact);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   static async getReplies(req: Request, res: Response, next: NextFunction) {
     try {
       const postId = parseInt(String(req.params.id), 10);

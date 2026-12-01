@@ -21,6 +21,7 @@ import { CanConnectDrawer } from '../components/ui/CanConnectDrawer';
 import { ProfilePreviewModal } from '../components/ui/ProfilePreviewModal';
 import { WarmIntroModal } from '../components/ui/WarmIntroModal';
 import { Avatar } from '../components/ui/Avatar';
+import { SharedContactModal } from '../components/ui/SharedContactModal';
 
 // Feature flags for networking card UI
 const SHOW_REACTIONS = false;
@@ -116,6 +117,7 @@ export const FeedPage: React.FC = () => {
   };
 
   // Can Connect Drawer state
+  const [sharedContactPost, setSharedContactPost] = useState<{ id: number; sharedBy: string } | null>(null);
   const [canConnectDrawerPost, setCanConnectDrawerPost] = useState<{
     id: number;
     targetName: string;
@@ -468,7 +470,21 @@ export const FeedPage: React.FC = () => {
               : personal && isOwnPost
                 ? isWantToMeet ? 'want to meet' : 'can connect'
                 : intentConfig.intentLabel;
-            const displayDetails = !displayedReply ? details : displayIntent.intentKey === 'CAN_CONNECT' ? (
+            // A shared public connection: its name is bold and opens the connection's details.
+            const sharedContactName = post.contact_id ? details.split(',')[0] : '';
+            const postDetails = sharedContactName ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSharedContactPost({ id: post.post_id, sharedBy: post.author_name })}
+                  className="font-bold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 transition-colors"
+                >
+                  {sharedContactName}
+                </button>
+                {details.slice(sharedContactName.length)}
+              </>
+            ) : details;
+            const displayDetails = !displayedReply ? postDetails : displayIntent.intentKey === 'CAN_CONNECT' ? (
               <><strong>{post.author_name}</strong> to <strong>{replyTarget}</strong>.</>
             ) : (
               <><strong>{post.author_name}</strong> to connect you to <strong>{replyTarget}</strong>.</>
@@ -635,6 +651,12 @@ export const FeedPage: React.FC = () => {
           })}
         </div>
       )}
+
+      <SharedContactModal
+        postId={sharedContactPost?.id ?? null}
+        sharedBy={sharedContactPost?.sharedBy ?? ''}
+        onClose={() => setSharedContactPost(null)}
+      />
 
       {/* Can Connect / Responses Drawer */}
       <CanConnectDrawer

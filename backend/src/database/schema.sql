@@ -254,8 +254,10 @@ CREATE TABLE IF NOT EXISTS posts (
     content TEXT NOT NULL,
     tags JSON NULL,
     likes_count INT NOT NULL DEFAULT 0,
+    contact_id BIGINT UNSIGNED NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_posts_user (user_id),
+    KEY idx_posts_contact (contact_id),
     CONSTRAINT fk_posts_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

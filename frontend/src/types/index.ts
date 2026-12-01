@@ -251,6 +251,8 @@ export interface Post {
   tags: string[];
   likes_count: number;
   created_at: string;
+  /** Set when the post shares one of the author's public connections. */
+  contact_id?: number | null;
 }
 
 export interface Notification {

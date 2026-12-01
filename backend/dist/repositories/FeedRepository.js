@@ -2,8 +2,47 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FeedRepository = void 0;
 const db_1 = require("../config/db");
+const CONTACT_SHARE_PREFIX = '[can connect you to] ';
 class FeedRepository {
     static repliesTableChecked = false;
+    static contactColumnReady = null;
+    /**
+     * Adds posts.contact_id (links a "can connect you to" post to the public contact it shares)
+     * and backfills it for older posts by matching the contact's name at the start of the post.
+     */
+    static ensureContactColumn() {
+        this.contactColumnReady ??= (async () => {
+            const cols = await (0, db_1.query)(`SELECT COUNT(*) AS n FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'posts' AND COLUMN_NAME = 'contact_id'`);
+            if (Number(cols[0]?.n) === 0) {
+                await (0, db_1.query)(`ALTER TABLE posts ADD COLUMN contact_id BIGINT UNSIGNED NULL, ADD KEY idx_posts_contact (contact_id)`);
+            }
+            await (0, db_1.query)(`UPDATE posts p
+         JOIN contacts c ON c.user_id = p.user_id
+         SET p.contact_id = c.contact_id
+         WHERE p.contact_id IS NULL
+           AND p.content LIKE CONCAT(?, TRIM(CONCAT(c.first_name, IF(c.last_name IN ('', '.'), '', CONCAT(' ', c.last_name)))), '%')`, [CONTACT_SHARE_PREFIX]);
+        })().catch((err) => {
+            this.contactColumnReady = null;
+            console.warn('⚠️ posts.contact_id setup notice:', err);
+        });
+        return this.contactColumnReady;
+    }
+    /** Public details of the contact a feed post shares; null when the post shares none or it is no longer public. */
+    static async getSharedContact(postId) {
+        await this.ensureContactColumn();
+        const rows = await (0, db_1.query)(`SELECT c.contact_id, c.first_name, c.last_name, c.job_title, c.company, c.location,
+              c.website, c.linkedin_url, c.avatar_url, c.relationship_type
+       FROM posts p
+       JOIN contacts c ON c.contact_id = p.contact_id AND c.user_id = p.user_id
+       WHERE p.post_id = ?
+         AND EXISTS (
+           SELECT 1 FROM contact_tags ct JOIN tags t ON t.tag_id = ct.tag_id
+           WHERE ct.contact_id = c.contact_id AND t.name LIKE '%Public%'
+         )
+       LIMIT 1`, [postId]);
+        return rows[0] ?? null;
+    }
     static async ensureRepliesTableExist() {
         if (this.repliesTableChecked)
             return;
@@ -82,6 +121,7 @@ class FeedRepository {
     // the user's own posts that others responded to, and others' posts the user responded to.
     static async listPersonal(userId) {
         await this.ensureRepliesTableExist();
+        await this.ensureContactColumn();
         const posts = await (0, db_1.query)(`SELECT p.*
        FROM posts p
        WHERE (
@@ -100,6 +140,7 @@ class FeedRepository {
         return this.hideRedundantContactShares(posts);
     }
     static async list(userId, limit = 30) {
+        await this.ensureContactColumn();
         // Generic Feed never shows the logged-in user's own posts.
         let rows = await (0, db_1.query)(`SELECT * FROM posts WHERE user_id != ? ORDER BY created_at DESC, post_id DESC LIMIT 100`, [userId]);
         // Auto-generate welcome network posts disabled on TRUNCATE
@@ -162,12 +203,15 @@ class FeedRepository {
         rankedPosts.sort((a, b) => (b.combinedScore || 0) - (a.combinedScore || 0));
         return rankedPosts.slice(0, limit);
     }
-    static async createContactShare(userId, data) {
+    static async createContactShare(userId, contactId, data) {
+        await this.ensureContactColumn();
         return (0, db_1.withTransaction)(async (conn) => {
             // Serialize contact shares by author so concurrent confirmations cannot create two posts.
             await conn.execute('SELECT user_id FROM users WHERE user_id = ? FOR UPDATE', [userId]);
             const [existing] = await conn.execute('SELECT post_id FROM posts WHERE user_id = ? AND BINARY content = ? LIMIT 1', [userId, data.content]);
-            return existing[0]?.post_id ?? this.create(userId, data, conn);
+            const postId = existing[0]?.post_id ?? await this.create(userId, data, conn);
+            await conn.execute('UPDATE posts SET contact_id = ? WHERE post_id = ?', [contactId, postId]);
+            return postId;
         });
     }
     static async create(userId, data, conn) {

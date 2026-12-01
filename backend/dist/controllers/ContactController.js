@@ -130,7 +130,7 @@ class ContactController {
                     const last = contact.last_name && contact.last_name !== '.' ? ` ${contact.last_name}` : '';
                     const name = `${contact.first_name || ''}${last}`.trim();
                     const details = [name, contact.job_title, contact.company].filter(Boolean).join(', ');
-                    await FeedRepository_1.FeedRepository.createContactShare(userId, {
+                    await FeedRepository_1.FeedRepository.createContactShare(userId, contactId, {
                         author_name: user?.display_name || 'Connection Owner',
                         author_title: authorTitle,
                         author_avatar: user?.avatar_url || null,

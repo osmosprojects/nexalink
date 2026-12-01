@@ -123,6 +123,7 @@ apiRouter.get('/feed/can-connect/:id', FeedController.getCanConnectPaths);
 apiRouter.get('/feed/can-connect', FeedController.getCanConnectPaths);
 apiRouter.post('/feed/:id/like', FeedController.like);
 apiRouter.get('/feed/:id/replies', FeedController.getReplies);
+apiRouter.get('/feed/:id/contact', FeedController.getSharedContact);
 apiRouter.post('/feed/:id/reply', FeedController.createReply);
 
 // Analytics
