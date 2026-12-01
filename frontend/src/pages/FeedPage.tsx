@@ -315,7 +315,7 @@ export const FeedPage: React.FC = () => {
           </button>
         </div>
         <p className="text-xs text-slate-500">
-          {personal ? 'Your networking posts and posts you responded to' : 'Share networking requirements, updates, and community connections'}
+          {personal ? 'Posts you responded to, and your posts that others responded to' : 'Share networking requirements, updates, and community connections'}
         </p>
       </div>
 
@@ -427,7 +427,7 @@ export const FeedPage: React.FC = () => {
         <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-2">
           <h3 className="text-base font-bold text-slate-800">No posts in feed</h3>
           <p className="text-xs text-slate-500">
-            {personal ? 'Create a post or respond to one in Generic Feed to see it here.' : 'Share your first requirement or update above.'}
+            {personal ? 'Respond to a post in Generic Feed, or wait for someone to respond to yours, to see it here.' : 'No posts from other members yet.'}
           </p>
         </div>
       ) : (
@@ -622,26 +622,6 @@ export const FeedPage: React.FC = () => {
                       )}
                     </div>
                   </div>
-                )}
-
-                {personal && isOwnPost && replies.length > 0 && (
-                  <ul className="space-y-2 border-t border-slate-100 pt-3">
-                    {replies.map((reply) => {
-                      const target = reply.targetPerson.trim() || targetPersonInPost;
-                      const action = getReplyIntent(reply.replyType) === 'CAN_CONNECT'
-                        ? 'offered to connect you to'
-                        : 'asked you for an introduction to';
-                      return (
-                        <li key={reply.id} className="flex items-center gap-2 text-xs text-slate-700">
-                          <Avatar src={reply.authorAvatar} name={reply.authorName} className="h-6 w-6 shrink-0 rounded-full" />
-                          <div className="min-w-0 break-words">
-                            <p><strong>{reply.authorName}</strong> {action} <strong>{target}</strong>.</p>
-                            {reply.content && <p className="mt-1 whitespace-pre-wrap">{reply.content}</p>}
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
                 )}
 
                 {/* Responses */}

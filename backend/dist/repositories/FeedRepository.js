@@ -78,29 +78,30 @@ class FeedRepository {
         }
         return posts.filter((post) => !hidden.has(post.post_id));
     }
+    // Personal Feed: only posts that involve a response between the user and someone else —
+    // the user's own posts that others responded to, and others' posts the user responded to.
     static async listPersonal(userId) {
         await this.ensureRepliesTableExist();
         const posts = await (0, db_1.query)(`SELECT p.*
        FROM posts p
        WHERE (
          p.user_id = ?
-         AND (
-           p.content LIKE '[wants to meet]%' OR p.content LIKE '[I want to meet]%'
-           OR p.content LIKE '[can connect you to]%' OR p.content LIKE '[I can connect You to]%'
-           OR p.content LIKE '[I can introduce]%'
-         )
-       ) OR EXISTS (
-         SELECT 1 FROM post_replies r WHERE r.post_id = p.post_id AND r.user_id = ?
+         AND EXISTS (SELECT 1 FROM post_replies r WHERE r.post_id = p.post_id AND r.user_id != ?)
+       ) OR (
+         p.user_id != ?
+         AND EXISTS (SELECT 1 FROM post_replies r WHERE r.post_id = p.post_id AND r.user_id = ?)
        )
-       ORDER BY GREATEST(p.created_at, COALESCE((
+       ORDER BY COALESCE((
          SELECT MAX(r.created_at)
          FROM post_replies r
-         WHERE r.post_id = p.post_id AND (p.user_id = ? OR r.user_id = ?)
-       ), p.created_at)) DESC, p.post_id DESC`, [userId, userId, userId, userId]);
+         WHERE r.post_id = p.post_id
+           AND ((p.user_id = ? AND r.user_id != ?) OR r.user_id = ?)
+       ), p.created_at) DESC, p.post_id DESC`, [userId, userId, userId, userId, userId, userId, userId]);
         return this.hideRedundantContactShares(posts);
     }
     static async list(userId, limit = 30) {
-        let rows = await (0, db_1.query)(`SELECT * FROM posts ORDER BY created_at DESC, post_id DESC LIMIT 100`);
+        // Generic Feed never shows the logged-in user's own posts.
+        let rows = await (0, db_1.query)(`SELECT * FROM posts WHERE user_id != ? ORDER BY created_at DESC, post_id DESC LIMIT 100`, [userId]);
         // Auto-generate welcome network posts disabled on TRUNCATE
         /*
         if (rows.length === 0) {
