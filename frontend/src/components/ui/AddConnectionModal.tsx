@@ -937,16 +937,19 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
 
                 <div className="space-y-3 pt-1">
                   {/* Text Input + Add Button */}
-                  <div className="flex items-center gap-2">
-                    <input
-                      enterKeyHint="next"
-                      type="text"
-                      value={networkInput}
-                      onChange={(e) => setNetworkInput(e.target.value)}
-                      ref={networkInputRef}
-                      placeholder="Type network name (e.g. TiE Mumbai, IIT Alumni)..."
-                      className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
-                    />
+                  <div className="flex items-end gap-2">
+                    <label className="flex-1 block text-xs font-bold text-slate-700">
+                      Network Name
+                      <input
+                        enterKeyHint="next"
+                        type="text"
+                        value={networkInput}
+                        onChange={(e) => setNetworkInput(e.target.value)}
+                        ref={networkInputRef}
+                        placeholder="e.g. TiE Mumbai, IIT Alumni"
+                        className="mt-1 w-full px-3.5 py-2 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                      />
+                    </label>
                     <button
                       type="button"
                       onClick={() => {
@@ -1202,38 +1205,50 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       key={row.id}
                       className="grid grid-cols-1 md:grid-cols-12 gap-2 p-2.5 md:p-1.5 bg-slate-50 md:bg-white rounded-xl border border-slate-200/80 items-center animate-fadeIn"
                     >
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.name}
-                        onChange={(e) => updateConnectableRow(row.id, 'name', e.target.value)}
-                        placeholder="e.g. Oliver Bennett"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.company}
-                        onChange={(e) => updateConnectableRow(row.id, 'company', e.target.value)}
-                        placeholder="e.g. Microsoft"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.domain}
-                        onChange={(e) => updateConnectableRow(row.id, 'domain', e.target.value)}
-                        placeholder="e.g. AI, FinTech"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.role}
-                        onChange={(e) => updateConnectableRow(row.id, 'role', e.target.value)}
-                        placeholder="e.g. CTO"
-                        className="col-span-1 md:col-span-2 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
-                      />
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Person Name</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.name}
+                          onChange={(e) => updateConnectableRow(row.id, 'name', e.target.value)}
+                          placeholder="e.g. Oliver Bennett"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Company / Organization</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.company}
+                          onChange={(e) => updateConnectableRow(row.id, 'company', e.target.value)}
+                          placeholder="e.g. Microsoft"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Business Domain / Sector</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.domain}
+                          onChange={(e) => updateConnectableRow(row.id, 'domain', e.target.value)}
+                          placeholder="e.g. AI, FinTech"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-2 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Role / Title</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.role}
+                          onChange={(e) => updateConnectableRow(row.id, 'role', e.target.value)}
+                          placeholder="e.g. CTO"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
                       <div className="col-span-1 flex justify-center pt-1 md:pt-0">
                         <button
                           type="button"
@@ -1295,38 +1310,50 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       key={row.id}
                       className="grid grid-cols-1 md:grid-cols-12 gap-2 p-2.5 md:p-1.5 bg-slate-50 md:bg-white rounded-xl border border-slate-200/80 items-center animate-fadeIn"
                     >
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.name}
-                        onChange={(e) => updateWantToMeetRow(row.id, 'name', e.target.value)}
-                        placeholder="e.g. Maya Laurent, AI Founders"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.company}
-                        onChange={(e) => updateWantToMeetRow(row.id, 'company', e.target.value)}
-                        placeholder="e.g. Google, Seed Startups"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.domain}
-                        onChange={(e) => updateWantToMeetRow(row.id, 'domain', e.target.value)}
-                        placeholder="e.g. SaaS, Venture Capital"
-                        className="col-span-1 md:col-span-3 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
-                      />
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={row.role}
-                        onChange={(e) => updateWantToMeetRow(row.id, 'role', e.target.value)}
-                        placeholder="e.g. CEO, Angel Investor"
-                        className="col-span-1 md:col-span-2 px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
-                      />
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Person Name / Target</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.name}
+                          onChange={(e) => updateWantToMeetRow(row.id, 'name', e.target.value)}
+                          placeholder="e.g. Maya Laurent, AI Founders"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Company / Organization</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.company}
+                          onChange={(e) => updateWantToMeetRow(row.id, 'company', e.target.value)}
+                          placeholder="e.g. Google, Seed Startups"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Business Domain / Sector</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.domain}
+                          onChange={(e) => updateWantToMeetRow(row.id, 'domain', e.target.value)}
+                          placeholder="e.g. SaaS, Venture Capital"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
+                        />
+                      </label>
+                      <label className="col-span-1 md:col-span-2 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                        <span className="mb-1 block md:hidden">Role / Title</span>
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={row.role}
+                          onChange={(e) => updateWantToMeetRow(row.id, 'role', e.target.value)}
+                          placeholder="e.g. CEO, Angel Investor"
+                          className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
+                        />
+                      </label>
                       <div className="col-span-1 flex justify-center pt-1 md:pt-0">
                         <button
                           type="button"
@@ -1371,21 +1398,24 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
 
                 <div className="space-y-2">
                   {personalDetails.map((detail) => (
-                    <div key={detail.id} className="flex items-center gap-2 animate-fadeIn">
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={detail.value}
-                        onChange={(e) =>
-                          setPersonalDetails(
-                            personalDetails.map((d) =>
-                              d.id === detail.id ? { ...d, value: e.target.value } : d
+                    <div key={detail.id} className="flex items-end gap-2 animate-fadeIn">
+                      <label className="flex-1 block text-xs font-bold text-slate-700">
+                        Personal Detail
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={detail.value}
+                          onChange={(e) =>
+                            setPersonalDetails(
+                              personalDetails.map((d) =>
+                                d.id === detail.id ? { ...d, value: e.target.value } : d
+                              )
                             )
-                          )
-                        }
-                        placeholder="e.g. Loves Ethiopian coffee, Son plays competitive tennis"
-                        className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500"
-                      />
+                          }
+                          placeholder="e.g. Loves Ethiopian coffee, Son plays competitive tennis"
+                          className="mt-1 w-full px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
                       <button
                         type="button"
                         onClick={() =>
@@ -1429,21 +1459,24 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
 
                 <div className="space-y-2">
                   {hobbies.map((hobby) => (
-                    <div key={hobby.id} className="flex items-center gap-2 animate-fadeIn">
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={hobby.value}
-                        onChange={(e) =>
-                          setHobbies(
-                            hobbies.map((h) =>
-                              h.id === hobby.id ? { ...h, value: e.target.value } : h
+                    <div key={hobby.id} className="flex items-end gap-2 animate-fadeIn">
+                      <label className="flex-1 block text-xs font-bold text-slate-700">
+                        Interest / Hobby
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={hobby.value}
+                          onChange={(e) =>
+                            setHobbies(
+                              hobbies.map((h) =>
+                                h.id === hobby.id ? { ...h, value: e.target.value } : h
+                              )
                             )
-                          )
-                        }
-                        placeholder="e.g. Golf, Photography, Marathon running"
-                        className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500"
-                      />
+                          }
+                          placeholder="e.g. Golf, Photography, Marathon running"
+                          className="mt-1 w-full px-3 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500"
+                        />
+                      </label>
                       <button
                         type="button"
                         onClick={() => setHobbies(hobbies.filter((h) => h.id !== hobby.id))}
@@ -1492,50 +1525,59 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       key={m.id}
                       className="grid grid-cols-1 sm:grid-cols-12 gap-2 p-2 bg-slate-50 rounded-xl border border-slate-200/80 items-center animate-fadeIn"
                     >
-                      <select
-                        value={m.type}
-                        onChange={(e) =>
-                          setMilestones(
-                            milestones.map((item) =>
-                              item.id === m.id ? { ...item, type: e.target.value as any } : item
+                      <label className="sm:col-span-4 block text-xs font-bold text-slate-700">
+                        Milestone Type
+                        <select
+                          value={m.type}
+                          onChange={(e) =>
+                            setMilestones(
+                              milestones.map((item) =>
+                                item.id === m.id ? { ...item, type: e.target.value as any } : item
+                              )
                             )
-                          )
-                        }
-                        className="sm:col-span-4 px-2 py-1.5 bg-white border border-slate-200 text-xs text-slate-800 rounded-lg outline-none font-medium"
-                      >
-                        <option value="Birthday">🎂 Birthday</option>
-                        <option value="Anniversary / Founding">💍 Anniversary / Founding</option>
-                        <option value="Other Special Milestone">🌟 Other Special Milestone</option>
-                      </select>
+                          }
+                          className="mt-1 w-full px-2 py-1.5 bg-white border border-slate-200 text-xs font-normal text-slate-800 rounded-lg outline-none"
+                        >
+                          <option value="Birthday">🎂 Birthday</option>
+                          <option value="Anniversary / Founding">💍 Anniversary / Founding</option>
+                          <option value="Other Special Milestone">🌟 Other Special Milestone</option>
+                        </select>
+                      </label>
 
-                      <input
-                        enterKeyHint="next"
-                        type="date"
-                        value={m.date}
-                        onChange={(e) =>
-                          setMilestones(
-                            milestones.map((item) =>
-                              item.id === m.id ? { ...item, date: e.target.value } : item
+                      <label className="sm:col-span-4 block text-xs font-bold text-slate-700">
+                        Date
+                        <input
+                          enterKeyHint="next"
+                          type="date"
+                          value={m.date}
+                          onChange={(e) =>
+                            setMilestones(
+                              milestones.map((item) =>
+                                item.id === m.id ? { ...item, date: e.target.value } : item
+                              )
                             )
-                          )
-                        }
-                        className="sm:col-span-4 px-2 py-1.5 bg-white border border-slate-200 text-xs text-slate-800 rounded-lg outline-none"
-                      />
+                          }
+                          className="mt-1 w-full px-2 py-1.5 bg-white border border-slate-200 text-xs font-normal text-slate-800 rounded-lg outline-none"
+                        />
+                      </label>
 
-                      <input
-                        enterKeyHint="next"
-                        type="text"
-                        value={m.note}
-                        onChange={(e) =>
-                          setMilestones(
-                            milestones.map((item) =>
-                              item.id === m.id ? { ...item, note: e.target.value } : item
+                      <label className="sm:col-span-3 block text-xs font-bold text-slate-700">
+                        Note
+                        <input
+                          enterKeyHint="next"
+                          type="text"
+                          value={m.note}
+                          onChange={(e) =>
+                            setMilestones(
+                              milestones.map((item) =>
+                                item.id === m.id ? { ...item, note: e.target.value } : item
+                              )
                             )
-                          )
-                        }
-                        placeholder="e.g. Send a card / plan a wish"
-                        className="sm:col-span-3 px-2 py-1.5 bg-white border border-slate-200 text-xs text-slate-800 rounded-lg outline-none"
-                      />
+                          }
+                          placeholder="e.g. Send a card / plan a wish"
+                          className="mt-1 w-full px-2 py-1.5 bg-white border border-slate-200 text-xs font-normal text-slate-800 rounded-lg outline-none"
+                        />
+                      </label>
 
                       <button
                         type="button"
@@ -1566,14 +1608,17 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                 </div>
 
-                <textarea
-                  enterKeyHint="next"
-                  rows={3}
-                  value={meetingIntelligence}
-                  onChange={(e) => setMeetingIntelligence(e.target.value)}
-                  placeholder="Discussed partnership opportunity, mutual synergies, pricing, timing, next steps..."
-                  className="w-full p-3 bg-slate-50 border border-slate-200 text-xs text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
-                />
+                <label className="block text-xs font-bold text-slate-700">
+                  Meeting Notes
+                  <textarea
+                    enterKeyHint="next"
+                    rows={3}
+                    value={meetingIntelligence}
+                    onChange={(e) => setMeetingIntelligence(e.target.value)}
+                    placeholder="Discussed partnership opportunity, mutual synergies, pricing, timing, next steps..."
+                    className="mt-1 w-full p-3 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+                  />
+                </label>
               </div>
             </div>
 

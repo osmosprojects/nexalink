@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
-import { BottomNav } from './BottomNav';
 import { QuickAddModal } from '../ui/QuickAddModal';
 import { AddConnectionModal } from '../ui/AddConnectionModal';
 import { GlobalSearchModal } from '../ui/GlobalSearchModal';
@@ -206,17 +205,6 @@ export const AppLayout: React.FC = () => {
           />
         </main>
       </div>
-
-      {/* Mobile Bottom Navigation */}
-      <BottomNav
-        onOpenQuickAdd={() => {
-          if (!isProfileComplete) {
-            navigate('/profile');
-            return;
-          }
-          setIsAddPersonOpen(true);
-        }}
-      />
 
       {/* Add New Connection Modal (Add Person / Add to Network) */}
       {isProfileComplete && (

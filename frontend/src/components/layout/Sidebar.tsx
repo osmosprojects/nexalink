@@ -9,7 +9,6 @@ import {
   Target,
   KanbanSquare,
   Calendar,
-  CheckSquare,
   FileText,
   Sparkles,
   Rss,
@@ -37,7 +36,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
     { to: '/feed', label: 'Home', icon: Rss },
     { to: '/connections', label: 'My Network', icon: Users },
     { to: '/discover', label: 'Discover', icon: Compass },
-    { to: '/profile', label: 'Profile', icon: UserCheck },
   ];
 
   const networkingNav = [
@@ -49,8 +47,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
 
   const productivityNav = [
     { to: '/kanban', label: 'Kanban', icon: KanbanSquare },
-    { to: '/calendar', label: 'Calendar', icon: Calendar },
-    { to: '/tasks', label: 'Tasks', icon: CheckSquare },
     { to: '/notes', label: 'Notes', icon: FileText },
   ];
 
