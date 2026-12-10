@@ -26,6 +26,7 @@ const routeTitleMap: Record<string, { title: string; subtitle: string }> = {
   '/notifications': { title: 'Alerts & Reminders', subtitle: 'Timely reminders for follow-ups and meetings' },
   '/profile': { title: 'My Profile', subtitle: 'Complete your identity to unlock all CRM modules' },
   '/settings': { title: 'Settings & Privacy', subtitle: 'System preferences, data export, and security audit logs' },
+  '/admin/users': { title: 'User Access', subtitle: 'Invite users and manage account access' },
 };
 
 export const AppLayout: React.FC = () => {
@@ -63,7 +64,7 @@ export const AppLayout: React.FC = () => {
 
   const path = location.pathname;
   const rawMeta = routeTitleMap[path] || {
-    title: path.startsWith('/connections/') ? 'Contact Detail' : 'SansNetworks',
+    title: path.startsWith('/connections/') ? 'Contact Detail' : 'SansNetwork',
     subtitle: 'Relationship intelligence platform',
   };
   const pageMeta = path === '/profile'
@@ -76,7 +77,7 @@ export const AppLayout: React.FC = () => {
     : rawMeta;
 
   // Enforce Mandatory Profile Completion Guard
-  if (!isLoading && user && !isProfileComplete && path !== '/profile') {
+  if (!isLoading && user && !isProfileComplete && path !== '/profile' && !path.startsWith('/admin/users')) {
     return <Navigate to="/profile" replace />;
   }
 

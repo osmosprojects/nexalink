@@ -27,7 +27,7 @@ export async function runMigrations() {
       path.join(process.cwd(), 'database/schema.sql'),
       path.join(process.cwd(), 'backend/dist/database/schema.sql'),
       path.join(process.cwd(), 'schema.sql'),
-      path.join(process.cwd(), 'nexalink_crm.sql'),
+      path.join(process.cwd(), 'sansnetwork_crm.sql'),
     ];
 
     let schemaSql: string | null = null;
@@ -52,6 +52,36 @@ export async function runMigrations() {
     } catch (e) {
       // Ignore if table/column does not exist yet
     }
+
+    // Add invitation metadata to databases that were created before email access control.
+    const [userColumns] = await connection.query<any[]>(`SHOW COLUMNS FROM users`);
+    const existingColumns = new Set(userColumns.map((column: any) => column.Field));
+    if (!existingColumns.has('phone')) {
+      await connection.query(`ALTER TABLE users ADD COLUMN phone VARCHAR(50) NULL AFTER display_name`);
+    }
+    if (!existingColumns.has('invited_by_admin')) {
+      await connection.query(`ALTER TABLE users ADD COLUMN invited_by_admin TINYINT(1) NOT NULL DEFAULT 0 AFTER phone`);
+    }
+    if (!existingColumns.has('invite_token_hash')) {
+      await connection.query(`ALTER TABLE users ADD COLUMN invite_token_hash CHAR(64) NULL AFTER invited_by_admin`);
+    }
+    if (!existingColumns.has('invite_expires_at')) {
+      await connection.query(`ALTER TABLE users ADD COLUMN invite_expires_at DATETIME NULL AFTER invite_token_hash`);
+    }
+    // Pre-existing active accounts remain eligible for email OTP login after rollout.
+    await connection.query(`UPDATE users SET invited_by_admin = 1 WHERE status = 'active' AND invited_by_admin = 0`);
+
+    await connection.query(`CREATE TABLE IF NOT EXISTS auth_email_otps (
+      otp_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      user_id BIGINT UNSIGNED NOT NULL,
+      otp_hash VARCHAR(255) NOT NULL,
+      expires_at DATETIME NOT NULL,
+      attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+      consumed_at DATETIME NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_auth_otp_user (user_id, expires_at),
+      CONSTRAINT fk_auth_otp_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
   } catch (error) {
     console.error('❌ Migration failed:', error);
     throw error;

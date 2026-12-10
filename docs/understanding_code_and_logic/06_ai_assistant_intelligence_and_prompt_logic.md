@@ -2,7 +2,7 @@
 
 ## 1. Overview & Service Boundary
 
-In NexaLink CRM, AI features are isolated within a dedicated service layer (`backend/src/services/AIService.ts`). The core CRM entities are never tightly coupled to third-party LLM APIs. 
+In SansNetwork CRM, AI features are isolated within a dedicated service layer (`backend/src/services/AIService.ts`). The core CRM entities are never tightly coupled to third-party LLM APIs. 
 
 ### Core Product Principles:
 1. **AI Assists, User Controls:** The AI assistant never automatically dispatches an email, sends a message, or mutates sensitive records. All outputs are presented to the user for review.

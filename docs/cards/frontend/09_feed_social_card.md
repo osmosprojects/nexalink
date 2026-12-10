@@ -9,7 +9,7 @@ The **Networking Feed Card** powers the social and collaborative ecosystem on th
 
 ```text
 +-------------------------------------------------------------+
-| [Avatar]  Sanjeev Sarma — Tech Advisor @ NexaLink           |
+| [Avatar]  Sanjeev Sarma — Tech Advisor @ SansNetwork           |
 |           Posted 2 hours ago • #Growth #AI                  |
 |-------------------------------------------------------------|
 | "Excited to share that our seed portfolio company just      |

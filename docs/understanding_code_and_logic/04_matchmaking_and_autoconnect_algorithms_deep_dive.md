@@ -3,7 +3,7 @@
 ## 1. Overview & Theoretical Foundation
 
 Networking platforms suffer from cold-start fatigue: users do not know whom to reach out to or how to approach them. 
-NexaLink CRM solves this through **Bidirectional Compatibility Algorithms** that pair direct need queries with warm 2nd-degree introductory bridges.
+SansNetwork CRM solves this through **Bidirectional Compatibility Algorithms** that pair direct need queries with warm 2nd-degree introductory bridges.
 
 The matchmaking engine comprises two distinct algorithmic components:
 1. **The AutoConnect Engine:** Real-time tokenized query matching against network bridge candidates.

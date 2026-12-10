@@ -3,7 +3,7 @@ server {
     server_name yourdomain.com www.yourdomain.com;
 
     # Frontend Static SPA Files
-    root /var/www/nexalink/frontend_dist;
+    root /var/www/sansnetwork/frontend_dist;
     index index.html;
 
     # Compression

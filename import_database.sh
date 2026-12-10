@@ -18,13 +18,13 @@ if ! "$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 -e "SELECT 1;" >/dev/null 2>&1; t
     exit 1
 fi
 
-echo "📦 Creating database 'nexalink_crm' if not exists..."
-"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 -e "CREATE DATABASE IF NOT EXISTS \`nexalink_crm\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+echo "📦 Creating database 'sansnetwork_crm' if not exists..."
+"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 -e "CREATE DATABASE IF NOT EXISTS \`sansnetwork_crm\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
-echo "📥 Importing nexalink_crm.sql schema & seed data..."
-"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 nexalink_crm < nexalink_crm.sql
+echo "📥 Importing sansnetwork_crm.sql schema & seed data..."
+"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 sansnetwork_crm < sansnetwork_crm.sql
 
 echo "👤 Importing populate_personas_and_profiles.sql..."
-"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 nexalink_crm < populate_personas_and_profiles.sql
+"$MYSQL_BIN" -u root -h 127.0.0.1 -P 3306 sansnetwork_crm < populate_personas_and_profiles.sql
 
-echo "✅ Database 'nexalink_crm' imported successfully!"
+echo "✅ Database 'sansnetwork_crm' imported successfully!"

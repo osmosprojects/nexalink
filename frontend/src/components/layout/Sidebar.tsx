@@ -13,6 +13,7 @@ import {
   Sparkles,
   Rss,
   Settings,
+  Shield,
   UserCheck,
   UserPlus,
   LogOut,
@@ -77,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
           <img src={brandMark} alt="" className="w-9 h-9 rounded-xl shrink-0" />
           <div className="min-w-0">
             <div className="font-bold text-white tracking-tight text-lg leading-tight">
-              SansNetworks
+              SansNetwork
             </div>
             <p className="text-[11px] text-slate-400 font-medium truncate max-w-[130px]">Relationship Intel</p>
           </div>
@@ -281,6 +282,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             </div>
             {!isProfileComplete && <Lock className="w-3 h-3 text-slate-600" />}
           </NavLink>
+          {user?.email.toLowerCase() === 'sanjeev.sarma@sansnetwork.com' && (
+            <NavLink to="/admin/users" onClick={(e) => handleNavClick(e, '/admin/users')} className={({ isActive }) => `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${isActive ? 'bg-brand-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'}`}>
+              <Shield className="w-4 h-4" /><span>User access</span>
+            </NavLink>
+          )}
         </div>
 
         {/* User Card */}

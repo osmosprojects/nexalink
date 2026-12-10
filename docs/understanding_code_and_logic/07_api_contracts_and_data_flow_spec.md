@@ -2,7 +2,7 @@
 
 ## 1. Overview & Protocol Standard
 
-NexaLink CRM exposes a RESTful JSON HTTP API mounted at `/api`.
+SansNetwork CRM exposes a RESTful JSON HTTP API mounted at `/api`.
 
 ### Core Standards:
 - **Transport:** HTTP / HTTPS

@@ -1,7 +1,7 @@
 # Backend Card: Database & Repository Architecture Card
 
 ## 1. Overview
-The database layer in NexaLink CRM is strictly **SQL-First**: there is no ORM (no Prisma, no Sequelize, no TypeORM). Every database query executes directly through `mysql2/promise` with prepared statements, guaranteeing raw performance, predictable indexing, and complete control over transactional integrity.
+The database layer in SansNetwork CRM is strictly **SQL-First**: there is no ORM (no Prisma, no Sequelize, no TypeORM). Every database query executes directly through `mysql2/promise` with prepared statements, guaranteeing raw performance, predictable indexing, and complete control over transactional integrity.
 
 - **Primary Source Files:**
   - Database Config & Pool: `backend/src/config/db.ts`

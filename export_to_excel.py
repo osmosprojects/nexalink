@@ -5,12 +5,12 @@ from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-excel_path = '/Users/saket/Downloads/NexaLink/nexalink_database_export.xlsx'
-csv_dir = '/Users/saket/Downloads/NexaLink/database_csv_export'
+excel_path = '/Users/saket/Downloads/SansNetwork/sansnetwork_database_export.xlsx'
+csv_dir = '/Users/saket/Downloads/SansNetwork/database_csv_export'
 os.makedirs(csv_dir, exist_ok=True)
 
 # 1. Fetch tables list
-cmd_tables = ['/Applications/XAMPP/xamppfiles/bin/mysql', '-u', 'root', '-B', '-e', 'USE nexalink_crm; SHOW TABLES;']
+cmd_tables = ['/Applications/XAMPP/xamppfiles/bin/mysql', '-u', 'root', '-B', '-e', 'USE sansnetwork_crm; SHOW TABLES;']
 res = subprocess.run(cmd_tables, capture_output=True, text=True)
 tables = [line.strip() for line in res.stdout.strip().split('\n')[1:] if line.strip()]
 
@@ -42,7 +42,7 @@ summary_rows = []
 
 with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
     for tbl in tables:
-        cmd_query = ['/Applications/XAMPP/xamppfiles/bin/mysql', '-u', 'root', '-B', '-e', f'USE nexalink_crm; SELECT * FROM `{tbl}`;']
+        cmd_query = ['/Applications/XAMPP/xamppfiles/bin/mysql', '-u', 'root', '-B', '-e', f'USE sansnetwork_crm; SELECT * FROM `{tbl}`;']
         r = subprocess.run(cmd_query, capture_output=True, text=True)
         raw_lines = [line for line in r.stdout.split('\n') if line]
         

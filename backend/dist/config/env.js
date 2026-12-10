@@ -27,4 +27,11 @@ exports.config = {
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
     aiProvider: process.env.AI_PROVIDER || 'built_in',
     aiApiKey: process.env.AI_API_KEY || '',
+    // Local development and production both default to the existing Sanjeev admin account.
+    adminEmail: (process.env.ADMIN_EMAIL || 'sanjeev.sarma@nexalink.com').toLowerCase().trim(),
+    emailFrom: process.env.EMAIL_FROM || process.env.SMTP_FROM || '',
+    smtpHost: process.env.SMTP_HOST || '',
+    smtpPort: parseInt(process.env.SMTP_PORT || '587', 10),
+    smtpUser: process.env.SMTP_USER || '',
+    smtpPassword: process.env.SMTP_PASSWORD || process.env.SMTP_PASS || '',
 };

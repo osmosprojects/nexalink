@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-**NexaLink CRM** is an AI-powered personal networking and relationship intelligence system. It combines personal CRM capabilities (contacts, meetings, tasks, notes, interactions) with automated matchmaking, warm introduction discovery, and AI messaging coaches.
+**SansNetwork CRM** is an AI-powered personal networking and relationship intelligence system. It combines personal CRM capabilities (contacts, meetings, tasks, notes, interactions) with automated matchmaking, warm introduction discovery, and AI messaging coaches.
 
 The system is architected as a **SQL-First, Micro-Modular Monolith**:
 - **Frontend:** Single Page Application (SPA) built with React 18, Vite, TypeScript, Tailwind CSS, TanStack Query, and Lucide React.

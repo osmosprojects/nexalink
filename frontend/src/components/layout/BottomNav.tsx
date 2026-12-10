@@ -13,6 +13,7 @@ import {
   FileText,
   Rss,
   Settings,
+  Shield,
   UserCheck,
   LogOut,
   MessageSquareShare,
@@ -49,6 +50,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
     { to: '/notes', label: 'Notes', icon: FileText },
     { to: '/profile', label: 'My Profile', icon: UserCheck },
     { to: '/settings', label: 'Settings', icon: Settings },
+    ...(user?.email.toLowerCase() === 'sanjeev.sarma@sansnetwork.com' ? [{ to: '/admin/users', label: 'User access', icon: Shield }] : []),
   ];
 
   const handleNavClick = (e: React.MouseEvent, path: string) => {

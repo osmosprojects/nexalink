@@ -2,7 +2,7 @@
 
 ## 1. Architectural Philosophy: SQL-First Monolith
 
-The backend of NexaLink CRM is architectured on a **SQL-First** foundation without ORMs (Object-Relational Mappers). 
+The backend of SansNetwork CRM is architectured on a **SQL-First** foundation without ORMs (Object-Relational Mappers). 
 
 ### Why No ORM?
 1. **Predictable Query Performance:** No hidden `N+1` query cascades or mysterious join generation.

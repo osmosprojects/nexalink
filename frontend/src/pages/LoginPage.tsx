@@ -1,52 +1,88 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { GoogleOAuthButton } from '../components/auth/GoogleOAuthButton';
-import { RegisterForm } from '../components/auth/RegisterForm';
-import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { api } from '../lib/api';
 import mark from '../assets/login/blue-mark.webp';
 import portrait from '../assets/login/welcome-portrait.webp';
 import './LoginPage.css';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpNotice, setOtpNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [showRecoveryHelp, setShowRecoveryHelp] = useState(false);
-  const [formMode, setFormMode] = useState<'register' | 'sign-in' | null>(null);
-  const cardRef = useRef<HTMLElement>(null);
-  const isRegistering = formMode === 'register';
+  const [searchParams] = useSearchParams();
+  const inviteToken = searchParams.get('invite') || '';
 
   useEffect(() => {
-    if (formMode) cardRef.current?.focus();
-  }, [formMode]);
+    const invitedEmail = searchParams.get('email');
+    if (invitedEmail) setEmail(invitedEmail);
+  }, [searchParams]);
 
-  const { login } = useAuth();
+  const { completeOtpLogin, login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleRequestOtp = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      await api.post('/auth/request-otp', { email });
+      setOtpSent(true);
+      setOtpNotice('');
+    } catch (err: any) {
+      setError(err.message || 'Could not send verification code');
+    } finally { setLoading(false); }
+  };
+
+  const handleResendOtp = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      await api.post('/auth/request-otp', { email });
+      setOtpNotice('OTP resent to your email.');
+      setOtp('');
+    } catch (err: any) {
+      setError(err.message || 'Could not resend verification code');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      const res = await login(email, password, rememberMe);
-      if (res.isComplete) {
-        navigate('/feed');
-      } else {
-        navigate('/profile');
-      }
+      const result = await login(email, password);
+      navigate(result.isComplete ? '/feed' : '/profile');
     } catch (err: any) {
-      setError(err.message || 'Invalid email or password');
+      setError(err.message || 'Could not sign in with password');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await completeOtpLogin(email, otp);
+      navigate(result.isComplete ? '/feed' : '/profile');
+    } catch (err: any) {
+      setError(err.message || 'Could not verify the code');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className={`login-page welcome-login${isRegistering ? ' welcome-login-register' : ''}`}>
+    <main className="login-page welcome-login">
       <div className="welcome-login-art" aria-hidden="true">
         <img src={portrait} alt="" className="welcome-login-portrait" />
       </div>
@@ -65,10 +101,9 @@ export const LoginPage: React.FC = () => {
         </section>
 
         <section
-          ref={cardRef}
           tabIndex={-1}
           className="login-card"
-          aria-label={isRegistering ? 'Create an account' : 'Sign in'}
+          aria-label="Sign in with email code"
         >
           <header className="login-brand welcome-login-card-brand">
             <img src={mark} alt="" />
@@ -77,22 +112,11 @@ export const LoginPage: React.FC = () => {
               <small>Build Meaningful Connections. Grow Together.</small>
             </div>
           </header>
-          {isRegistering ? (
-            <RegisterForm onSignIn={() => setFormMode('sign-in')} />
-          ) : (
-            <>
-              <div className="login-google">
-                <GoogleOAuthButton
-                  buttonText="Continue with Google"
-                  buttonClassName="login-google-button"
-                  onSuccess={(isComplete) => navigate(isComplete ? '/feed' : '/profile')}
-                  onError={setError}
-                />
-              </div>
-              <div className="login-rule login-divider">Or sign in with email</div>
+          <>
+              {!otpSent && <div className="login-rule login-divider">Sign in with your account</div>}
               {error && <p className="login-error" role="alert">{error}</p>}
 
-              <form onSubmit={handleLogin} className="login-form">
+              {!otpSent && <form onSubmit={handlePasswordLogin} className="login-form">
                 <div>
                   <label htmlFor="login-email">Email address</label>
                   <div className="login-field">
@@ -101,7 +125,7 @@ export const LoginPage: React.FC = () => {
                       id="login-email"
                       name="email"
                       type="email"
-                      autoComplete="username"
+                      autoComplete="email"
                       required
                       placeholder="you@company.com"
                       value={email}
@@ -111,40 +135,24 @@ export const LoginPage: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="login-password">Password</label>
-                  <div className="login-field">
-                    <Lock aria-hidden="true" />
-                    <input
-                      id="login-password"
-                      name="password"
-                      type="password"
-                      autoComplete="current-password"
-                      required
-                      placeholder="••••••••"
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                    />
-                  </div>
+                  <div className="login-field"><Lock aria-hidden="true" /><input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(event) => setPassword(event.target.value)} /></div>
                 </div>
-
-                <div className="login-options">
-                  <label><input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} /> Remember me</label>
-                  <button type="button" aria-expanded={showRecoveryHelp} onClick={() => setShowRecoveryHelp(!showRecoveryHelp)}>
-                    Forgot password?
-                  </button>
-                </div>
-                {showRecoveryHelp && (
-                  <p className="login-recovery">Password reset is currently unavailable. Contact your account administrator for help.</p>
-                )}
                 <button type="submit" disabled={loading} className="login-submit">
-                  {loading ? 'Authenticating…' : 'Sign In'} <ArrowRight aria-hidden="true" />
+                  {loading ? 'Signing in…' : 'Sign in with password'} <ArrowRight aria-hidden="true" />
                 </button>
-              </form>
+              </form>}
 
-              <div className="login-membership">
-                <span>Don't have an account?</span> <button type="button" onClick={() => setFormMode('register')} disabled={loading}>Create an account</button>
-              </div>
-            </>
-          )}
+              <section className={`${otpSent ? '' : 'mt-5 border-t border-slate-200 pt-4'}`} aria-label="OTP sign in">
+                {!otpSent && <button type="button" disabled={loading || !email} onClick={handleRequestOtp} className="mb-4 w-full rounded-lg border border-indigo-200 px-4 py-2.5 font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-50">{loading ? 'Sending code…' : 'Sign in with OTP'}</button>}
+                {otpSent && <p className="login-recovery mb-3">{otpNotice || <>Verification code sent to <strong>{email}</strong>. Enter it below to sign in.</>}</p>}
+                {otpSent && <div className="mb-4"><label htmlFor="login-email-otp" className="mb-1.5 block font-semibold">Email address</label><div className="login-field"><Mail aria-hidden="true" /><input id="login-email-otp" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => { setEmail(event.target.value); setOtpSent(false); setOtp(''); }} /></div></div>}
+                {otpSent && <form onSubmit={handleVerify} className="login-form">
+                <div><label htmlFor="login-otp">Verification code</label><div className="login-field"><ShieldCheck aria-hidden="true" /><input id="login-otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="123456" /></div></div>
+                <button type="submit" disabled={loading} className="login-submit">{loading ? 'Verifying…' : 'Verify and sign in'} <ArrowRight aria-hidden="true" /></button>
+                <button type="button" className="login-options" onClick={handleResendOtp} disabled={loading}>{loading ? 'Sending…' : 'Send a new code'}</button>
+              </form>}
+              </section>
+          </>
         </section>
       </div>
 

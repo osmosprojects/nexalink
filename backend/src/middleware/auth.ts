@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/env';
 import { sendError } from '../helpers/response';
+import { query } from '../config/db';
 
 export interface AuthUser {
   userId: number;
@@ -17,7 +18,7 @@ declare global {
   }
 }
 
-export function authMiddleware(req: Request, res: Response, next: NextFunction) {
+export async function authMiddleware(req: Request, res: Response, next: NextFunction) {
   try {
     let token = req.cookies?.token;
 
@@ -30,6 +31,11 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction) 
     }
 
     const decoded = jwt.verify(token, config.jwtSecret) as AuthUser;
+    const rows = await query<any[]>('SELECT status FROM users WHERE user_id = ? LIMIT 1', [decoded.userId]);
+    if (!rows[0] || rows[0].status !== 'active') {
+      res.clearCookie('token');
+      return sendError(res, 'This account is disabled', 403, 'ACCOUNT_DISABLED');
+    }
     req.user = decoded;
     next();
   } catch (error) {

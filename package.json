@@ -1,7 +1,7 @@
 {
-  "name": "sansnetworks",
+  "name": "sansnetwork",
   "version": "1.0.0",
-  "description": "SansNetworks — AI Relationship CRM (React 18 + Node.js + MySQL)",
+  "description": "SansNetwork \u2014 AI Relationship CRM (React 18 + Node.js + MySQL)",
   "main": "backend/dist/server.js",
   "scripts": {
     "build:frontend": "cd frontend && npm install && npm run build",

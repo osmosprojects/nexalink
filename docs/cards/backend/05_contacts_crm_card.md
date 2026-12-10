@@ -1,7 +1,7 @@
 # Backend Card: Contacts CRM Module Card
 
 ## 1. Overview
-The **Contacts CRM Module** forms the relational core of NexaLink. It manages individual contact dossiers, relationship categorization (`mentor`, `client`, `founder`, etc.), relationship health scores (0–100%), and tag associations using prepared statements and SQL transactions.
+The **Contacts CRM Module** forms the relational core of SansNetwork. It manages individual contact dossiers, relationship categorization (`mentor`, `client`, `founder`, etc.), relationship health scores (0–100%), and tag associations using prepared statements and SQL transactions.
 
 - **Primary Source Files:**
   - Controller: `backend/src/controllers/ContactController.ts`

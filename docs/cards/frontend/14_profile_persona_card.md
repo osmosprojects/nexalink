@@ -9,7 +9,7 @@ The **Profile & Persona Cards** appear on the **Profile & Persona Page** (`front
 
 ```text
 +-------------------------------------------------------------+
-| [Avatar]  Sanjeev Sarma — Tech Advisor @ NexaLink           |
+| [Avatar]  Sanjeev Sarma — Tech Advisor @ SansNetwork           |
 |           Bengaluru, India | Strategy & Scaling             |
 |-------------------------------------------------------------|
 | Target Businesses Sought:                                   |
@@ -99,6 +99,6 @@ export interface UserPersona {
 ## 5. Logic & State Handlers
 
 1. **Gated Access Middleware:**
-   - NexaLink enforces profile completeness. If `user_profiles` or `user_personas` is incomplete, the backend middleware `requireProfileCompleteMiddleware` redirects/blocks access to downstream CRM modules.
+   - SansNetwork enforces profile completeness. If `user_profiles` or `user_personas` is incomplete, the backend middleware `requireProfileCompleteMiddleware` redirects/blocks access to downstream CRM modules.
 2. **Taxonomy Ingestion:**
    - Bridges entered in `connectionsOffered` are indexed by the `AutoConnectEngine` to power reciprocal discovery across the network.

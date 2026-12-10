@@ -16,17 +16,20 @@ import { SearchController } from '../controllers/SearchController';
 import { DashboardController } from '../controllers/DashboardController';
 import { authMiddleware } from '../middleware/auth';
 import { requireProfileCompleteMiddleware } from '../middleware/requireProfile';
+import { AccessController, requireAdmin } from '../controllers/AccessController';
 
 export const apiRouter = Router();
 
 // Health Check
 apiRouter.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'SansNetworks API', time: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'SansNetwork API', time: new Date().toISOString() });
 });
 
 // Auth Routes (Public)
 apiRouter.post('/auth/register', AuthController.register);
 apiRouter.post('/auth/login', AuthController.login);
+apiRouter.post('/auth/request-otp', AccessController.requestOtp);
+apiRouter.post('/auth/verify-otp', AccessController.verifyOtp);
 apiRouter.post('/auth/google', AuthController.googleAuth);
 apiRouter.post('/auth/demo-login', AuthController.demoLogin);
 apiRouter.post('/auth/logout', AuthController.logout);
@@ -38,6 +41,12 @@ apiRouter.use(authMiddleware);
 
 // Auth Me (Allowed during onboarding)
 apiRouter.get('/auth/me', AuthController.me);
+apiRouter.get('/admin/access', AccessController.whoAmIAdmin);
+
+// User access administration (Sanjeev only)
+apiRouter.get('/admin/users', requireAdmin, AccessController.listUsers);
+apiRouter.post('/admin/users', requireAdmin, AccessController.inviteUser);
+apiRouter.patch('/admin/users/:id/status', requireAdmin, AccessController.setUserStatus);
 
 // File Uploads
 apiRouter.post('/upload/avatar', UploadController.uploadAvatar);

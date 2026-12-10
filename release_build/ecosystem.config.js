@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: 'nexalink-crm-api',
+      name: 'sansnetwork-crm-api',
       script: './backend/dist/server.js',
       instances: 'max',
       exec_mode: 'cluster',

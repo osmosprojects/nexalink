@@ -68,7 +68,7 @@ export class AIService {
     return {
       purpose,
       tone,
-      subject: `Following up — ${contact.first_name} & ${persona?.persona_name || 'NexaLink'}`,
+      subject: `Following up — ${contact.first_name} & ${persona?.persona_name || 'SansNetwork'}`,
       draft: `Hi ${name},\n\nHope your week is going well at ${company}...`,
       key_points: ['Acknowledged recent milestone', 'Proposed actionable follow-up'],
     };

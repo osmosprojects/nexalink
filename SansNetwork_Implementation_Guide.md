@@ -1,6 +1,6 @@
-# NexaLink CRM — Product & Engineering Implementation Guide
+# SansNetwork CRM — Product & Engineering Implementation Guide
 
-**Project Name:** NexaLink CRM  
+**Project Name:** SansNetwork CRM  
 **Product Tagline:** Build Meaningful Connections. Track Relationships. Achieve Your Goals.  
 **Version:** 1.0  
 **Implementation Target:** React + Node.js tooling + PHP REST API + MySQL  
@@ -13,7 +13,7 @@
 
 ## 1. Product Vision
 
-NexaLink CRM is an AI-powered networking and relationship-management platform designed to help users:
+SansNetwork CRM is an AI-powered networking and relationship-management platform designed to help users:
 
 - Build and organize professional relationships.
 - Discover relevant people and networking opportunities.
@@ -188,7 +188,7 @@ The initial application should contain these modules.
 Use a left sidebar:
 
 ```text
-NexaLink
+SansNetwork
 ────────────────────
 Dashboard
 Discover
@@ -647,7 +647,7 @@ Create a separate contact model if required:
 contacts
 ```
 
-This avoids forcing every networking contact to create a NexaLink account.
+This avoids forcing every networking contact to create a SansNetwork account.
 
 ---
 
@@ -939,7 +939,7 @@ Progress:
 
 # 22. Productivity Tools
 
-NexaLink should include four productivity modules:
+SansNetwork should include four productivity modules:
 
 1. Kanban
 2. Calendar
@@ -3086,7 +3086,7 @@ When modifying database structure, create a migration SQL file.
 Use the following prompt when starting the project in Antigravity.
 
 ```text
-You are the lead full-stack engineer for NexaLink CRM.
+You are the lead full-stack engineer for SansNetwork CRM.
 
 Build a production-oriented networking CRM using:
 
@@ -3120,7 +3120,7 @@ AUTHENTICATION:
 - Never expose OAuth secrets to React
 
 PRODUCT:
-NexaLink CRM is an AI-powered networking and relationship-management platform.
+SansNetwork CRM is an AI-powered networking and relationship-management platform.
 
 Core modules:
 1. Authentication
@@ -3249,7 +3249,7 @@ Do not introduce another backend technology.
 # 90. Antigravity Prompt — Phase 1
 
 ```text
-Implement Phase 1 of NexaLink CRM.
+Implement Phase 1 of SansNetwork CRM.
 
 First inspect the existing React/Node project.
 
@@ -3452,7 +3452,7 @@ Add loading, retry, timeout and safe error handling.
 # 95. Antigravity Prompt — Responsive UI Audit
 
 ```text
-Perform a complete mobile-first UI audit of NexaLink CRM.
+Perform a complete mobile-first UI audit of SansNetwork CRM.
 
 Test every screen conceptually at:
 360px
@@ -3489,7 +3489,7 @@ Do not break desktop layouts while fixing mobile.
 # 96. Antigravity Prompt — Security Audit
 
 ```text
-Perform a security audit of NexaLink CRM.
+Perform a security audit of SansNetwork CRM.
 
 Check:
 - SQL injection
@@ -3694,9 +3694,9 @@ Before calling the first production release complete:
 
 # 101. Product Name
 
-## NexaLink CRM
+## SansNetwork CRM
 
-**Full Name:** NexaLink — AI Networking & Relationship CRM
+**Full Name:** SansNetwork — AI Networking & Relationship CRM
 
 **Tagline:**
 
@@ -3709,13 +3709,13 @@ Before calling the first production release complete:
 **Primary navigation label:**
 
 ```text
-NexaLink
+SansNetwork
 ```
 
 **Browser title:**
 
 ```text
-NexaLink CRM — AI Networking & Relationship Management
+SansNetwork CRM — AI Networking & Relationship Management
 ```
 
 ---
@@ -3804,4 +3804,4 @@ Notifications
 Analytics
 ```
 
-This architecture gives NexaLink a strong foundation while keeping the implementation compatible with a typical PHP/MySQL hosting environment and the existing React/Node development setup.
+This architecture gives SansNetwork a strong foundation while keeping the implementation compatible with a typical PHP/MySQL hosting environment and the existing React/Node development setup.

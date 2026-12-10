@@ -13,7 +13,7 @@ The **AutoConnect Matchmaking Card** is the centerpiece networking engine render
 | Connect with target founders and executives via trusted mutual network bridges  |
 |---------------------------------------------------------------------------------|
 | Candidate Profile:                                                              |
-| [Avatar] Sanjeev Sarma — Strategic Director & Tech Advisor @ NexaLink           |
+| [Avatar] Sanjeev Sarma — Strategic Director & Tech Advisor @ SansNetwork           |
 | Offers Warm Intro to:                                                           |
 | +-----------------------------------------------------------------------------+ |
 | | [Bridge Icon] Rohan Mehta (VP Engineering @ SaaSify Global)                 | |

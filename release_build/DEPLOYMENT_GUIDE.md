@@ -1,6 +1,6 @@
-# NexaLink CRM — Production Deployment & Configuration Guide
+# SansNetwork CRM — Production Deployment & Configuration Guide
 
-This guide covers everything required to deploy the **NexaLink CRM** on any hosting server (cPanel, Shared Hosting with Node.js, VPS with Ubuntu/Debian/CentOS, Nginx/Apache, or Cloud hosting).
+This guide covers everything required to deploy the **SansNetwork CRM** on any hosting server (cPanel, Shared Hosting with Node.js, VPS with Ubuntu/Debian/CentOS, Nginx/Apache, or Cloud hosting).
 
 ---
 
@@ -8,7 +8,7 @@ This guide covers everything required to deploy the **NexaLink CRM** on any host
 
 | Item / Directory | Description |
 | :--- | :--- |
-| `nexalink_crm.sql` | Full MySQL database schema + initial demo dataset & admin account |
+| `sansnetwork_crm.sql` | Full MySQL database schema + initial demo dataset & admin account |
 | `backend/` | Compiled Node.js / Express backend with production `dist/`, `package.json`, `.env.example` |
 | `frontend_dist/` | Production-ready React 18 single-page application (SPA) build with `.htaccess` |
 | `ecosystem.config.js` | PM2 process configuration for high-availability cluster mode |
@@ -17,7 +17,7 @@ This guide covers everything required to deploy the **NexaLink CRM** on any host
 ---
 
 ## 🔑 Default Demo Login Credentials
-- **Email:** `demo@nexalink.com`
+- **Email:** `demo@sansnetwork.example`
 - **Password:** `password123`
 - **Role:** Administrator (`superadmin` access)
 
@@ -27,18 +27,18 @@ This guide covers everything required to deploy the **NexaLink CRM** on any host
 
 ### Option A: Via phpMyAdmin (cPanel / DirectAdmin / Plesk)
 1. Log into your hosting control panel and open **phpMyAdmin** (or **MySQL Databases**).
-2. Create a new database (e.g. `youruser_nexalink`).
+2. Create a new database (e.g. `youruser_sansnetwork`).
 3. Create a MySQL user with a strong password and grant **ALL PRIVILEGES** to the database.
 4. Open phpMyAdmin, select your newly created database, go to the **Import** tab.
-5. Choose file `nexalink_crm.sql` and click **Import** (or **Go**).
+5. Choose file `sansnetwork_crm.sql` and click **Import** (or **Go**).
 
 ### Option B: Via SSH / Terminal
 ```bash
 # Log in to MySQL and create database
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS nexalink_crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS sansnetwork_crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # Import the SQL file
-mysql -u your_db_user -p nexalink_crm < nexalink_crm.sql
+mysql -u your_db_user -p sansnetwork_crm < sansnetwork_crm.sql
 ```
 
 ---
@@ -89,7 +89,7 @@ AI_API_KEY=
 2. Click **Create Application**:
    - **Node.js version:** Select `18.x`, `20.x`, or higher.
    - **Application mode:** `Production`.
-   - **Application root:** `nexalink/backend` (or wherever you uploaded the `backend/` directory).
+   - **Application root:** `sansnetwork/backend` (or wherever you uploaded the `backend/` directory).
    - **Application URL:** your domain or subdomain (e.g. `api.yourdomain.com` or `yourdomain.com`).
    - **Application startup file:** `dist/server.js`.
 3. Click **Create**.
@@ -105,8 +105,8 @@ AI_API_KEY=
 
 #### 1. Upload & Install Backend Dependencies
 ```bash
-# Upload project to /var/www/nexalink
-cd /var/www/nexalink/backend
+# Upload project to /var/www/sansnetwork
+cd /var/www/sansnetwork/backend
 npm install --omit=dev
 ```
 
@@ -116,21 +116,21 @@ npm install --omit=dev
 npm install -g pm2
 
 # Start server using ecosystem configuration
-cd /var/www/nexalink
+cd /var/www/sansnetwork
 pm2 start ecosystem.config.js
 pm2 save
 pm2 startup
 ```
 
 #### 3. Configure Nginx
-Create `/etc/nginx/sites-available/nexalink.conf`:
+Create `/etc/nginx/sites-available/sansnetwork.conf`:
 ```nginx
 server {
     listen 80;
     server_name yourdomain.com www.yourdomain.com;
 
     # Static React Frontend
-    root /var/www/nexalink/frontend_dist;
+    root /var/www/sansnetwork/frontend_dist;
     index index.html;
 
     gzip on;
@@ -158,7 +158,7 @@ server {
 
 Enable and reload Nginx:
 ```bash
-sudo ln -s /etc/nginx/sites-available/nexalink.conf /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/sansnetwork.conf /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -184,7 +184,7 @@ The compiled backend includes a built-in static file handler that will automatic
    npm install --omit=dev
    node dist/server.js
    ```
-5. Visiting `http://your-server-ip:5000` (or your domain) will directly load the full NexaLink CRM frontend and handle all `/api` calls on the same host!
+5. Visiting `http://your-server-ip:5000` (or your domain) will directly load the full SansNetwork CRM frontend and handle all `/api` calls on the same host!
 
 ---
 
@@ -197,16 +197,16 @@ The compiled backend includes a built-in static file handler that will automatic
 | `backend/.env` | `APP_URL` & `FRONTEND_URL` | Configures CORS headers and permitted origins |
 | `backend/.env` | `PORT` | Defines the listening port for Node.js (default `5000`) |
 | `public_html/` (cPanel) or `/var/www/...` (VPS) | Upload contents of `frontend_dist/` + `.htaccess` | Serves client React UI with clean URL routing |
-| MySQL Database | Import `nexalink_crm.sql` | Installs database schema and initial seed data |
+| MySQL Database | Import `sansnetwork_crm.sql` | Installs database schema and initial seed data |
 
 ---
 
 ## ✅ Post-Deployment Verification Checklist
 
 1. **Check Database Connection:** View Node.js logs (`pm2 logs` or cPanel error logs) to verify:
-   `🚀 NexaLink CRM Server running at http://localhost:5000`
+   `🚀 SansNetwork CRM Server running at http://localhost:5000`
 2. **Visit the Frontend:** Navigate to your website URL in browser.
-3. **Login:** Log in with `demo@nexalink.com` / `password123`.
+3. **Login:** Log in with `demo@sansnetwork.example` / `password123`.
 4. **Test Core Features:**
    - Add a contact in Contacts tab
    - Create a Goal & Task in Goals/Kanban view

@@ -2,7 +2,6 @@ import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout';
 import { LoginPage } from '../pages/LoginPage';
-import { RegisterPage } from '../pages/RegisterPage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { DiscoverPage } from '../pages/DiscoverPage';
 import { ContactsPage } from '../pages/ContactsPage';
@@ -20,6 +19,7 @@ import { AnalyticsPage } from '../pages/AnalyticsPage';
 import { NotificationsPage } from '../pages/NotificationsPage';
 import { ProfilePage } from '../pages/ProfilePage';
 import { SettingsPage } from '../pages/SettingsPage';
+import { AdminUsersPage } from '../pages/AdminUsersPage';
 import { useAuth } from '../context/AuthContext';
 
 // Protected Route Guard
@@ -46,10 +46,7 @@ export const router = createBrowserRouter([
     path: '/login',
     element: <LoginPage />,
   },
-  {
-    path: '/register',
-    element: <RegisterPage />,
-  },
+  { path: '/register', element: <Navigate to="/login" replace /> },
   {
     path: '/',
     element: (
@@ -145,6 +142,10 @@ export const router = createBrowserRouter([
       {
         path: 'settings',
         element: <SettingsPage />,
+      },
+      {
+        path: 'admin/users',
+        element: <AdminUsersPage />,
       },
       {
         path: '*',

@@ -2,7 +2,7 @@
 
 ## 1. Frontend Architecture Overview
 
-The frontend of NexaLink CRM is built as a responsive Single Page Application (SPA) prioritizing mobile ergonomics, instantaneous screen transitions, and optimistic state updates.
+The frontend of SansNetwork CRM is built as a responsive Single Page Application (SPA) prioritizing mobile ergonomics, instantaneous screen transitions, and optimistic state updates.
 
 ### Core Technology Stack
 - **Framework & Runtime:** React 18 with TypeScript.
@@ -40,7 +40,7 @@ frontend/src/
 
 ## 3. Server-State Management with TanStack Query
 
-Instead of synchronizing database models into heavyweight client stores, NexaLink leverages TanStack Query as the single source of truth for remote state.
+Instead of synchronizing database models into heavyweight client stores, SansNetwork leverages TanStack Query as the single source of truth for remote state.
 
 ### A. Declarative Data Fetching Pattern
 ```tsx

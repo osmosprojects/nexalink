@@ -1,5 +1,5 @@
-import bcrypt from 'bcryptjs';
 import mysql from 'mysql2/promise';
+import { randomBytes, createHash } from 'crypto';
 import { config } from '../config/env';
 
 export async function runSeeds() {
@@ -36,28 +36,27 @@ export async function runSeeds() {
     await connection.query('TRUNCATE TABLE users;');
     await connection.query('SET FOREIGN_KEY_CHECKS = 1;');
 
-    const passwordHash = await bcrypt.hash('password123', 10);
 
     const usersToSeed = [
       {
         name: 'Sanjeev Sarma',
-        email: 'sanjeev.sarma@nexalink.com',
+        email: config.adminEmail,
         avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
         headline: 'Strategic Director & Tech Advisor',
         bio: 'Building high-growth teams and strategic partnerships.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Director of Strategy',
         location: 'Mumbai, India',
         industry: 'Technology / SaaS',
         persona: 'Strategic Leader',
       },
-      {
+      ...(process.env.NODE_ENV === 'production' ? [] : [{
         name: 'Geeta Rathod',
-        email: 'geeta.rathod@nexalink.com',
+        email: 'geeta.rathod@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
         headline: 'VP of People & Culture',
         bio: 'Passionate about talent, leadership, and high-trust organizations.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'VP of People',
         location: 'Bengaluru, India',
         industry: 'Human Resources / Talent',
@@ -65,23 +64,23 @@ export async function runSeeds() {
       },
       {
         name: 'Vinay Mishra',
-        email: 'vinay.mishra@nexalink.com',
+        email: 'vinay.mishra@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
         headline: 'Lead Solutions Architect',
         bio: 'Designing scalable cloud architecture and enterprise systems.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Lead Solutions Architect',
         location: 'Delhi, India',
         industry: 'Cloud Architecture',
         persona: 'Technical Architect',
-      },
-      {
+      }]),
+      ...(process.env.NODE_ENV === 'production' ? [] : [{
         name: 'Abhinav N',
-        email: 'abhinav.n@nexalink.com',
+        email: 'abhinav.n@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
         headline: 'Senior Product Manager',
         bio: 'Crafting user-centric products and leading agile delivery.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Senior Product Manager',
         location: 'Hyderabad, India',
         industry: 'Product Management',
@@ -89,11 +88,11 @@ export async function runSeeds() {
       },
       {
         name: 'Devyani',
-        email: 'devyani@nexalink.com',
+        email: 'devyani@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
         headline: 'Head of Design & UX',
         bio: 'Creating intuitive, accessible, and delight-driven product experiences.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Head of Design',
         location: 'Pune, India',
         industry: 'Product Design / UX',
@@ -101,11 +100,11 @@ export async function runSeeds() {
       },
       {
         name: 'Abhishek Tiwari',
-        email: 'abhishek.tiwari@nexalink.com',
+        email: 'abhishek.tiwari@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80',
         headline: 'Senior Engineering Manager',
         bio: 'Leading engineering teams building mission-critical platforms.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Senior Engineering Manager',
         location: 'Bengaluru, India',
         industry: 'Software Engineering',
@@ -113,11 +112,11 @@ export async function runSeeds() {
       },
       {
         name: 'Hitesh Mishra',
-        email: 'hitesh.mishra@nexalink.com',
+        email: 'hitesh.mishra@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
         headline: 'Head of Business Development',
         bio: 'Driving strategic revenue growth and channel partnerships.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Head of Business Development',
         location: 'Gurugram, India',
         industry: 'Business Development',
@@ -125,23 +124,25 @@ export async function runSeeds() {
       },
       {
         name: 'Mayur Tiwari',
-        email: 'mayur.tiwari@nexalink.com',
+        email: 'mayur.tiwari@sansnetwork.com',
         avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80',
         headline: 'Operations & Growth Lead',
         bio: 'Optimizing cross-functional operations and execution speed.',
-        company: 'SansNetworks Enterprise',
+        company: 'SansNetwork Enterprise',
         role: 'Operations & Growth Lead',
         location: 'Noida, India',
         industry: 'Operations & Growth',
         persona: 'Operations Architect',
-      },
+      }]),
     ];
 
     for (const u of usersToSeed) {
+      const inviteToken = randomBytes(32).toString('hex');
+      const inviteHash = createHash('sha256').update(inviteToken).digest('hex');
       const [res]: any = await connection.execute(
-        `INSERT INTO users (email, password_hash, display_name, avatar_url, status)
-         VALUES (?, ?, ?, ?, ?)`,
-        [u.email, passwordHash, u.name, u.avatar, 'active']
+        `INSERT INTO users (email, password_hash, display_name, avatar_url, status, invited_by_admin, invite_token_hash, invite_expires_at)
+         VALUES (?, NULL, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 3650 DAY))`,
+        [u.email, u.name, u.avatar, 'active', u.email === config.adminEmail ? 0 : 1, inviteHash]
       );
       const uid = res.insertId;
 

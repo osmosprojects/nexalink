@@ -1,8 +1,8 @@
-# SansNetworks — AI Networking & Relationship Platform
+# SansNetwork — AI Networking & Relationship Platform
 
 > **Build Meaningful Connections. Track Relationships. Achieve Your Goals.**
 
-SansNetworks is an AI-powered personal networking and relationship-management platform developed completely using **React + TypeScript + Tailwind CSS** on the frontend and **Node.js + Express + MySQL (SQL-First)** on the backend.
+SansNetwork is an AI-powered personal networking and relationship-management platform developed completely using **React + TypeScript + Tailwind CSS** on the frontend and **Node.js + Express + MySQL (SQL-First)** on the backend.
 
 ---
 
@@ -39,7 +39,7 @@ Then open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
 ## 🔑 Demo Login Credentials
 
-- **Email:** `demo@nexalink.com`
+- **Email:** `demo@sansnetwork.example`
 - **Password:** `password123`
 - Or simply click the **"1-Click Demo"** button on the Login page!
 
