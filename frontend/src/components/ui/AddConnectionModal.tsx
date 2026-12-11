@@ -591,7 +591,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
               <UserPlus className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+              <h2 className="text-lg font-bold text-slate-900 truncate">
                 {contactToEdit ? 'Edit Profile' : 'Add to Network'}
               </h2>
               <p className="text-xs text-slate-500 truncate mt-0.5">
@@ -618,7 +618,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
             </div>
 
             <div className="space-y-1 max-w-md">
-              <h3 className="text-xl font-black text-slate-900">✓ Connection Added</h3>
+              <h3 className="text-lg font-black text-slate-900">✓ Connection Added</h3>
               <p className="text-sm font-bold text-slate-800">
                 {fullName}
               </p>
@@ -647,7 +647,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
               <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 space-y-1.5 shadow-2xs">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="font-bold text-slate-900">{user?.displayName || 'Abhishek Tiwari'}</span>
-                  <span className="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold rounded-full text-[10px] flex items-center gap-1 border border-amber-200">
+                  <span className="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold rounded-full text-2xs flex items-center gap-1 border border-amber-200">
                     <span>🌟</span>
                     <span>can connect</span>
                   </span>
@@ -799,7 +799,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">Connection Type</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Select visibility for this connection
                     </p>
                   </div>
@@ -820,7 +820,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     <span>🌐</span>
                     <span>Public Connection</span>
                   </div>
-                  <span className="text-[10px] text-slate-500 block mt-0.5 font-normal">
+                  <span className="text-2xs text-slate-500 block mt-0.5 font-normal">
                     Visible to network & eligible for feed sharing
                   </span>
                 </button>
@@ -838,7 +838,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     <span>🔒</span>
                     <span>Private Connection</span>
                   </div>
-                  <span className="text-[10px] text-slate-500 block mt-0.5 font-normal">
+                  <span className="text-2xs text-slate-500 block mt-0.5 font-normal">
                     Private only to your CRM
                   </span>
                 </button>
@@ -855,7 +855,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">1. Relationship Status</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Set your relationship temperature with this person
                     </p>
                   </div>
@@ -876,7 +876,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       <span>🔥</span>
                       <span>Hot</span>
                     </div>
-                    <span className="text-[10px] text-slate-500 block mt-0.5 font-normal">
+                    <span className="text-2xs text-slate-500 block mt-0.5 font-normal">
                       Active & close
                     </span>
                   </button>
@@ -895,7 +895,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       <span>☀️</span>
                       <span>Warm</span>
                     </div>
-                    <span className="text-[10px] text-slate-500 block mt-0.5 font-normal">
+                    <span className="text-2xs text-slate-500 block mt-0.5 font-normal">
                       Regular contact
                     </span>
                   </button>
@@ -914,7 +914,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       <span>❄️</span>
                       <span>Cold</span>
                     </div>
-                    <span className="text-[10px] text-slate-500 block mt-0.5 font-normal">
+                    <span className="text-2xs text-slate-500 block mt-0.5 font-normal">
                       Needs touch
                     </span>
                   </button>
@@ -929,7 +929,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">2. Network Membership</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Are they part of any other network/community?
                     </p>
                   </div>
@@ -965,7 +965,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
 
                   {networkDuplicateWarning && (
-                    <p className="text-[11px] font-bold text-amber-600 animate-fadeIn">
+                    <p className="text-2xs font-bold text-amber-600 animate-fadeIn">
                       Network already added.
                     </p>
                   )}
@@ -973,7 +973,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   {/* Added Network Chips Display Below Text Input */}
                   <div className="flex flex-wrap gap-2 pt-1 min-h-[32px]">
                     {networks.length === 0 ? (
-                      <p className="text-[11px] text-slate-400 italic">No networks added yet.</p>
+                      <p className="text-2xs text-slate-400 italic">No networks added yet.</p>
                     ) : (
                       networks.map((net) => (
                         <span
@@ -1005,7 +1005,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                 </div>
                 <div>
                   <h3 className="text-xs font-bold text-slate-900">3. Professional Information</h3>
-                  <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                  <p className="text-2xs text-slate-500 leading-none mt-0.5">
                     Basic details about this person
                   </p>
                 </div>
@@ -1035,7 +1035,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     }`}
                   />
                   {errors.fullName && (
-                    <p className="text-[11px] font-bold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-bold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3 shrink-0" />
                       <span>{errors.fullName}</span>
                     </p>
@@ -1063,7 +1063,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     }`}
                   />
                   {errors.phone && (
-                    <p className="text-[11px] font-bold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-bold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3 shrink-0" />
                       <span>{errors.phone}</span>
                     </p>
@@ -1091,7 +1091,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     }`}
                   />
                   {errors.email && (
-                    <p className="text-[11px] font-bold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-bold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3 shrink-0" />
                       <span>{errors.email}</span>
                     </p>
@@ -1169,7 +1169,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">4. People They Can Connect You With</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Add people they can introduce you to
                     </p>
                   </div>
@@ -1192,7 +1192,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
               ) : (
                 <div className="space-y-2.5">
                   {/* Desktop Column Header */}
-                  <div className="hidden md:grid grid-cols-12 gap-2 text-[11px] font-bold text-slate-500 px-1">
+                  <div className="hidden md:grid grid-cols-12 gap-2 text-2xs font-bold text-slate-500 px-1">
                     <span className="col-span-3">Person Name</span>
                     <span className="col-span-3">Company / Organization</span>
                     <span className="col-span-3">Business Domain / Sector</span>
@@ -1205,7 +1205,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       key={row.id}
                       className="grid grid-cols-1 md:grid-cols-12 gap-2 p-2.5 md:p-1.5 bg-slate-50 md:bg-white rounded-xl border border-slate-200/80 items-center animate-fadeIn"
                     >
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Person Name</span>
                         <input
                           enterKeyHint="next"
@@ -1216,7 +1216,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Company / Organization</span>
                         <input
                           enterKeyHint="next"
@@ -1227,7 +1227,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Business Domain / Sector</span>
                         <input
                           enterKeyHint="next"
@@ -1238,7 +1238,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-2 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-2 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Role / Title</span>
                         <input
                           enterKeyHint="next"
@@ -1274,7 +1274,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">5. People They Want to Meet</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Specify who this connection is looking to meet or connect with
                     </p>
                   </div>
@@ -1297,7 +1297,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
               ) : (
                 <div className="space-y-2.5">
                   {/* Desktop Column Header */}
-                  <div className="hidden md:grid grid-cols-12 gap-2 text-[11px] font-bold text-slate-500 px-1">
+                  <div className="hidden md:grid grid-cols-12 gap-2 text-2xs font-bold text-slate-500 px-1">
                     <span className="col-span-3">Person Name / Target</span>
                     <span className="col-span-3">Company / Organization</span>
                     <span className="col-span-3">Business Domain / Sector</span>
@@ -1310,7 +1310,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                       key={row.id}
                       className="grid grid-cols-1 md:grid-cols-12 gap-2 p-2.5 md:p-1.5 bg-slate-50 md:bg-white rounded-xl border border-slate-200/80 items-center animate-fadeIn"
                     >
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Person Name / Target</span>
                         <input
                           enterKeyHint="next"
@@ -1321,7 +1321,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Company / Organization</span>
                         <input
                           enterKeyHint="next"
@@ -1332,7 +1332,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-3 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-3 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Business Domain / Sector</span>
                         <input
                           enterKeyHint="next"
@@ -1343,7 +1343,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                           className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 text-xs font-normal text-slate-900 rounded-lg outline-none focus:bg-white focus:border-amber-500"
                         />
                       </label>
-                      <label className="col-span-1 md:col-span-2 block text-[11px] font-semibold text-slate-600 md:text-xs">
+                      <label className="col-span-1 md:col-span-2 block text-2xs font-semibold text-slate-600 md:text-xs">
                         <span className="mb-1 block md:hidden">Role / Title</span>
                         <input
                           enterKeyHint="next"
@@ -1381,7 +1381,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                     <div>
                       <h3 className="text-xs font-bold text-slate-900">6. Personal Details</h3>
-                      <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                      <p className="text-2xs text-slate-500 leading-none mt-0.5">
                         Notes about their personal life, family, preferences, etc.
                       </p>
                     </div>
@@ -1428,7 +1428,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                   ))}
                   {personalDetails.length === 0 && (
-                    <p className="text-[11px] text-slate-400 italic">No personal details added yet.</p>
+                    <p className="text-2xs text-slate-400 italic">No personal details added yet.</p>
                   )}
                 </div>
               </div>
@@ -1442,7 +1442,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                     <div>
                       <h3 className="text-xs font-bold text-slate-900">6. Interests / Hobbies</h3>
-                      <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                      <p className="text-2xs text-slate-500 leading-none mt-0.5">
                         Their interests and hobbies to build a personal connection
                       </p>
                     </div>
@@ -1487,7 +1487,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                   ))}
                   {hobbies.length === 0 && (
-                    <p className="text-[11px] text-slate-400 italic">No hobbies added yet.</p>
+                    <p className="text-2xs text-slate-400 italic">No hobbies added yet.</p>
                   )}
                 </div>
               </div>
@@ -1504,7 +1504,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                     <div>
                       <h3 className="text-xs font-bold text-slate-900">7. Important Dates / Milestones</h3>
-                      <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                      <p className="text-2xs text-slate-500 leading-none mt-0.5">
                         Birthdays, anniversaries, or other important milestones
                       </p>
                     </div>
@@ -1589,7 +1589,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                     </div>
                   ))}
                   {milestones.length === 0 && (
-                    <p className="text-[11px] text-slate-400 italic">No milestones added yet.</p>
+                    <p className="text-2xs text-slate-400 italic">No milestones added yet.</p>
                   )}
                 </div>
               </div>
@@ -1602,7 +1602,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">8. Meeting Summary</h3>
-                    <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                    <p className="text-2xs text-slate-500 leading-none mt-0.5">
                       Key points from your conversations
                     </p>
                   </div>
@@ -1630,7 +1630,7 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
                 </div>
                 <div>
                   <h3 className="text-xs font-bold text-slate-900">9. Next Action / Follow-up</h3>
-                  <p className="text-[11px] text-slate-500 leading-none mt-0.5">
+                  <p className="text-2xs text-slate-500 leading-none mt-0.5">
                     Set a reminder for your next follow-up
                   </p>
                 </div>
@@ -1756,12 +1756,12 @@ export const AddConnectionModal: React.FC<AddConnectionModalProps> = ({
               <p className="text-xs font-bold text-slate-900">
                 {possibleDuplicate.first_name} {possibleDuplicate.last_name}
               </p>
-              <p className="text-[11px] text-slate-600 font-medium">
+              <p className="text-2xs text-slate-600 font-medium">
                 {possibleDuplicate.job_title ? `${possibleDuplicate.job_title} · ` : ''}
                 {possibleDuplicate.company || 'Personal Contact'}
               </p>
               {possibleDuplicate.email && (
-                <p className="text-[11px] text-slate-500">{possibleDuplicate.email}</p>
+                <p className="text-2xs text-slate-500">{possibleDuplicate.email}</p>
               )}
             </div>
 

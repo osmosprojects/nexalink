@@ -457,3 +457,31 @@
 @media (max-width: 900px) {
   .welcome-login-register .login-description { display: none; }
 }
+
+/* Sign-in card */
+.signin-heading { font-size: 1.35rem; font-weight: 750; letter-spacing: -.02em; text-align: center; }
+.signin-sub { margin: .35rem 0 1.1rem; color: var(--login-muted); font-size: .9rem; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+.signin-banner { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: 1rem; padding: .7rem .85rem; border: 1px solid #cfe0fb; border-radius: .75rem; background: #edf4ff; font-size: .85rem; line-height: 1.45; }
+.signin-banner svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .05rem; color: var(--login-accent); }
+.signin-banner-error { border-color: #fecdd3; background: #fff1f3; color: #9f1239; }
+.signin-banner-error svg { color: #be123c; }
+.login-field .signin-reveal { position: absolute; top: 50%; right: .5rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; transform: translateY(-50%); border-radius: .5rem; }
+.login-field .signin-reveal svg { position: static; transform: none; }
+.login-field input[name="password"] { padding-right: 3rem; }
+.otp { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+.otp-input { position: absolute; inset: 0; z-index: 1; width: 100%; opacity: 0; font-size: 1rem; cursor: text; }
+.otp-box { display: grid; place-items: center; height: 3.25rem; border: 1px solid var(--login-line); border-radius: .75rem; background: #edf3fc; font-size: 1.4rem; font-weight: 750; }
+.otp-input:focus-visible ~ .otp-box-current { border-color: #0643cb; box-shadow: 0 0 0 3px #0643cb33; background: #fff; }
+.signin-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .875rem; font-weight: 700; }
+.signin-links:has(button + button) { justify-content: space-between; }
+.signin-links button { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.5rem; color: var(--login-accent); }
+.signin-links button:hover:not(:disabled) { text-decoration: underline; }
+.signin-links svg { width: 1rem; height: 1rem; }
+.login-page .signin-links button:disabled { cursor: default; color: var(--login-muted); }
+.login-page .login-submit:disabled { cursor: default; }
+.signin-footnote { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--login-line); color: var(--login-muted); font-size: .8rem; text-align: center; }
+
+.signin-google { margin-top: .75rem; }
+.signin-or { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; color: var(--login-muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; }
+.signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--login-line); }
+.signin-google-button { display: flex; justify-content: center; min-height: 2.75rem; }

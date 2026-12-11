@@ -28,6 +28,23 @@ export default {
           900: '#0F172A',
         }
       },
+      // One type scale for the whole app. Several Tailwind names deliberately share a size
+      // so that every module renders the same text the same way. Change sizes here only.
+      fontSize: {
+        '2xs': ['0.75rem', { lineHeight: '1rem' }],      // 12px: labels, badges, timestamps
+        xs: ['0.875rem', { lineHeight: '1.25rem' }],     // 14px: body text, inputs, buttons
+        sm: ['0.875rem', { lineHeight: '1.25rem' }],     // 14px
+        base: ['1rem', { lineHeight: '1.5rem' }],        // 16px: section and card titles
+        lg: ['1rem', { lineHeight: '1.5rem' }],          // 16px
+        xl: ['1.25rem', { lineHeight: '1.75rem' }],      // 20px: page titles
+        '2xl': ['1.5rem', { lineHeight: '2rem' }],       // 24px: large figures
+        '3xl': ['1.5rem', { lineHeight: '2rem' }],       // 24px
+        '4xl': ['1.5rem', { lineHeight: '2rem' }],       // 24px
+      },
+      fontWeight: {
+        extrabold: '700',
+        black: '700',
+      },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },

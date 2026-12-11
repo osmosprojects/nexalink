@@ -122,7 +122,7 @@ export const AIAssistantPage: React.FC = () => {
           <Sparkles className="w-3.5 h-3.5" />
           <span>SansNetwork Intelligence Engine</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-black">AI Networking Studio</h2>
+        <h2 className="text-xl font-black">AI Networking Studio</h2>
         <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-medium">
           Context-aware AI assistance designed to prepare high-signal conversations, draft authentic outreach, and summarize meeting outcomes without ever acting autonomously.
         </p>
@@ -212,20 +212,20 @@ export const AIAssistantPage: React.FC = () => {
                   <h4 className="text-sm font-bold text-slate-900">
                     Strategy for {conversationResult.contact_name}
                   </h4>
-                  <span className="text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
+                  <span className="text-2xs uppercase font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
                     AI Suggestion
                   </span>
                 </div>
 
                 <div>
-                  <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Suggested Conversation Starter</h5>
+                  <h5 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Suggested Conversation Starter</h5>
                   <p className="mt-1 p-3.5 bg-purple-50 text-purple-950 rounded-2xl border border-purple-100 font-medium text-xs leading-relaxed">
                     "{conversationResult.opener}"
                   </p>
                 </div>
 
                 <div>
-                  <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">High-Signal Discussion Questions</h5>
+                  <h5 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">High-Signal Discussion Questions</h5>
                   <div className="mt-2 space-y-2">
                     {conversationResult.discussion_questions.map((q: string, i: number) => (
                       <div key={i} className="p-3 bg-slate-50 rounded-2xl border border-slate-200/60 text-xs font-semibold text-slate-800">
@@ -237,12 +237,12 @@ export const AIAssistantPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-100">
-                    <h5 className="text-[10px] font-bold text-emerald-800 uppercase">Suggested Next Step</h5>
+                    <h5 className="text-2xs font-bold text-emerald-800 uppercase">Suggested Next Step</h5>
                     <p className="text-xs text-emerald-900 mt-1 font-medium">{conversationResult.suggested_follow_up}</p>
                   </div>
 
                   <div className="p-3.5 bg-rose-50 rounded-2xl border border-rose-100">
-                    <h5 className="text-[10px] font-bold text-rose-800 uppercase">Topics to Avoid</h5>
+                    <h5 className="text-2xs font-bold text-rose-800 uppercase">Topics to Avoid</h5>
                     <ul className="text-xs text-rose-900 mt-1 list-disc list-inside font-medium">
                       {conversationResult.topics_to_avoid.map((t: string, idx: number) => (
                         <li key={idx}>{t}</li>
@@ -359,7 +359,7 @@ export const AIAssistantPage: React.FC = () => {
 
                 {draftResult.subject && (
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Subject</label>
+                    <label className="block text-2xs font-bold text-slate-400 uppercase tracking-wider mb-1">Subject</label>
                     <input
                       type="text"
                       value={draftResult.subject}
@@ -370,7 +370,7 @@ export const AIAssistantPage: React.FC = () => {
                 )}
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Body</label>
+                  <label className="block text-2xs font-bold text-slate-400 uppercase tracking-wider mb-1">Body</label>
                   <textarea
                     rows={8}
                     value={draftResult.draft}
@@ -434,20 +434,20 @@ export const AIAssistantPage: React.FC = () => {
               <div className="bg-white p-6 sm:p-8 rounded-3xl border border-purple-200 shadow-card space-y-5 animate-slideUp">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <h4 className="text-sm font-bold text-slate-900">Structured Meeting Summary</h4>
-                  <span className="text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span className="text-2xs uppercase font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                     Follow-up: {summaryResult.suggested_follow_up_date}
                   </span>
                 </div>
 
                 <div>
-                  <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Executive Summary</h5>
+                  <h5 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Executive Summary</h5>
                   <p className="text-xs text-slate-700 mt-1 font-medium bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
                     {summaryResult.summary}
                   </p>
                 </div>
 
                 <div>
-                  <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Key Takeaways</h5>
+                  <h5 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Key Takeaways</h5>
                   <ul className="mt-1 space-y-1.5 text-xs text-slate-800 font-semibold list-disc list-inside">
                     {summaryResult.key_takeaways.map((t: string, i: number) => (
                       <li key={i}>{t}</li>
@@ -456,12 +456,12 @@ export const AIAssistantPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Action Items</h5>
+                  <h5 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Action Items</h5>
                   <div className="mt-2 space-y-2">
                     {summaryResult.action_items.map((act: any, i: number) => (
                       <div key={i} className="p-3 bg-purple-50 rounded-xl border border-purple-100 flex items-center justify-between text-xs">
                         <span className="font-bold text-purple-950">{act.task}</span>
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-purple-200 text-purple-800">
+                        <span className="text-2xs font-extrabold uppercase px-2 py-0.5 rounded bg-purple-200 text-purple-800">
                           Due in {act.due_days} days
                         </span>
                       </div>
@@ -490,10 +490,10 @@ export const AIAssistantPage: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                    <span className="text-2xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
                       {ins.insight_type}
                     </span>
-                    <span className={`text-[10px] font-bold uppercase ${ins.urgency === 'high' ? 'text-rose-600' : 'text-amber-600'}`}>
+                    <span className={`text-2xs font-bold uppercase ${ins.urgency === 'high' ? 'text-rose-600' : 'text-amber-600'}`}>
                       {ins.urgency} priority
                     </span>
                   </div>

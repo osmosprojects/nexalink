@@ -95,7 +95,7 @@ export const GoalsPage: React.FC = () => {
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">{goal.title}</h4>
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        <span className="text-2xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                           {goal.goal_type}
                         </span>
                       </div>
@@ -135,7 +135,7 @@ export const GoalsPage: React.FC = () => {
 
                 {/* Footer Controls */}
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400 font-medium">
+                  <span className="text-2xs text-slate-400 font-medium">
                     Deadline: {formatDate(goal.end_date, 'short')}
                   </span>
                   <button

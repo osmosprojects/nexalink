@@ -423,7 +423,7 @@ export const CalendarPage: React.FC = () => {
 
           {/* Filters Bar */}
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <div className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 text-slate-600 rounded-xl border border-slate-200/80 text-[11px] font-bold uppercase tracking-wider shrink-0">
+            <div className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 text-slate-600 rounded-xl border border-slate-200/80 text-2xs font-bold uppercase tracking-wider shrink-0">
               <Filter className="w-3.5 h-3.5 text-slate-500 shrink-0" />
               <span>Filter:</span>
             </div>
@@ -474,7 +474,7 @@ export const CalendarPage: React.FC = () => {
       {viewMode === 'month' && (
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden">
           {/* Day of Week Headers */}
-          <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-100 text-center text-[11px] font-bold text-slate-400 uppercase tracking-wider py-3">
+          <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-100 text-center text-2xs font-bold text-slate-400 uppercase tracking-wider py-3">
             <div>Mon</div>
             <div>Tue</div>
             <div>Wed</div>
@@ -529,7 +529,7 @@ export const CalendarPage: React.FC = () => {
                       <div
                         key={evt.id}
                         onClick={() => setSelectedEvent(evt)}
-                        className={`p-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer shadow-2xs hover:scale-[1.02] flex items-center justify-between gap-1 ${evt.colorBg} ${evt.colorText} ${evt.colorBorder}`}
+                        className={`p-1.5 rounded-xl border text-2xs font-bold transition-all cursor-pointer shadow-2xs hover:scale-[1.02] flex items-center justify-between gap-1 ${evt.colorBg} ${evt.colorText} ${evt.colorBorder}`}
                         title={`${evt.type.toUpperCase()}: ${evt.contact_name || evt.title} (${evt.timeStr})`}
                       >
                         <div className="min-w-0 flex items-center gap-1">
@@ -538,7 +538,7 @@ export const CalendarPage: React.FC = () => {
                             {evt.contact_name || evt.title}
                           </span>
                         </div>
-                        <span className="text-[9px] uppercase px-1 py-0.2 rounded bg-white/70 font-extrabold shrink-0 border border-black/5">
+                        <span className="text-2xs uppercase px-1 py-0.2 rounded bg-white/70 font-extrabold shrink-0 border border-black/5">
                           {evt.type.toUpperCase()}
                         </span>
                       </div>
@@ -548,7 +548,7 @@ export const CalendarPage: React.FC = () => {
                   {day.events.length > 3 && (
                     <button
                       onClick={() => setSelectedEvent(day.events[3])}
-                      className="w-full text-center text-[10px] font-bold text-brand-600 hover:underline py-0.5"
+                      className="w-full text-center text-2xs font-bold text-brand-600 hover:underline py-0.5"
                     >
                       +{day.events.length - 3} more
                     </button>
@@ -604,10 +604,10 @@ export const CalendarPage: React.FC = () => {
                           <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
                             {evt.title}
                           </h4>
-                          <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border uppercase ${evt.colorBg} ${evt.colorText} ${evt.colorBorder}`}>
+                          <span className={`text-2xs font-extrabold px-2 py-0.5 rounded-full border uppercase ${evt.colorBg} ${evt.colorText} ${evt.colorBorder}`}>
                             {evt.type}
                           </span>
-                          <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${evt.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                          <span className={`text-2xs font-extrabold px-2 py-0.5 rounded-full border ${evt.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
                             {evt.status === 'completed' ? '✓ Completed' : 'Scheduled'}
                           </span>
                         </div>
@@ -651,10 +651,10 @@ export const CalendarPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${selectedEvent.colorBg} ${selectedEvent.colorText} ${selectedEvent.colorBorder}`}>
+                    <span className={`text-2xs font-extrabold uppercase px-2 py-0.5 rounded-full border ${selectedEvent.colorBg} ${selectedEvent.colorText} ${selectedEvent.colorBorder}`}>
                       {selectedEvent.type}
                     </span>
-                    <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${selectedEvent.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                    <span className={`text-2xs font-extrabold px-2 py-0.5 rounded-full border ${selectedEvent.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
                       {selectedEvent.status === 'completed' ? '✓ Completed' : 'Scheduled'}
                     </span>
                   </div>
@@ -675,7 +675,7 @@ export const CalendarPage: React.FC = () => {
             {/* Person Card */}
             {selectedEvent.contact_name && (
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Networking Person</span>
+                <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Networking Person</span>
                 <p className="text-sm font-bold text-slate-900">{selectedEvent.contact_name}</p>
                 <p className="text-xs text-slate-500 font-medium">
                   {selectedEvent.contact_role || 'Professional'} {selectedEvent.contact_company ? `· ${selectedEvent.contact_company}` : ''}
@@ -686,11 +686,11 @@ export const CalendarPage: React.FC = () => {
             {/* Interaction Metadata Grid */}
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Date</span>
+                <span className="text-2xs uppercase font-bold text-slate-400 block mb-0.5">Date</span>
                 <span className="font-bold text-slate-900">{formatDate(selectedEvent.date.toISOString(), 'long')}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Time</span>
+                <span className="text-2xs uppercase font-bold text-slate-400 block mb-0.5">Time</span>
                 <span className="font-bold text-slate-900">{selectedEvent.timeStr}</span>
               </div>
             </div>
@@ -698,7 +698,7 @@ export const CalendarPage: React.FC = () => {
             {/* Summary & Notes */}
             {selectedEvent.summary && (
               <div className="space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Notes & Key Takeaways</span>
+                <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Notes & Key Takeaways</span>
                 <p className="text-xs text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 font-normal leading-relaxed whitespace-pre-wrap">
                   {selectedEvent.summary}
                 </p>

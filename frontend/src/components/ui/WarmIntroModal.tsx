@@ -64,7 +64,7 @@ export const WarmIntroModal: React.FC<WarmIntroModalProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>Warm Intro Facilitator</span>
             </div>
-            <h3 className="text-xl font-black">Request Warm Intro</h3>
+            <h3 className="text-lg font-black">Request Warm Intro</h3>
             <p className="text-xs text-slate-300">
               Ask your mutual bridge contact for an introduction to {user.recommended_name}.
             </p>
@@ -93,7 +93,7 @@ export const WarmIntroModal: React.FC<WarmIntroModalProps> = ({
                   className="w-12 h-12 rounded-2xl ring-2 ring-purple-200 shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded uppercase tracking-wide">
+                  <span className="text-2xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded uppercase tracking-wide">
                     Target Lead
                   </span>
                   <h4 className="text-sm font-bold text-slate-900 truncate mt-0.5">{user.recommended_name}</h4>
@@ -105,7 +105,7 @@ export const WarmIntroModal: React.FC<WarmIntroModalProps> = ({
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
                   <span>Intro Context Note</span>
-                  <span className="text-[10px] text-slate-400 font-normal">Editable</span>
+                  <span className="text-2xs text-slate-400 font-normal">Editable</span>
                 </label>
                 <textarea
                   rows={6}

@@ -103,7 +103,7 @@ export const CanConnectDrawer: React.FC<CanConnectDrawerProps> = ({
               {drawerSubtitle}
             </p>
             {!isLoading && !isError && people.length > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-2 rounded-full text-[11px] font-bold bg-brand-50 text-brand-700 border border-brand-200">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 mt-2 rounded-full text-2xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
                 <Users className="w-3 h-3" />
                 {isWantToMeet
                   ? `${people.length} ${people.length === 1 ? 'person can help connect' : 'people can help connect'}`
@@ -200,7 +200,7 @@ export const CanConnectDrawer: React.FC<CanConnectDrawerProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-600 flex-wrap">
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 text-2xs font-semibold text-slate-600 flex-wrap">
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
                     <Users className="w-3 h-3" />
                     {person.mutualConnectionsCount} mutual connection{person.mutualConnectionsCount === 1 ? '' : 's'}

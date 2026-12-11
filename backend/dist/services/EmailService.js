@@ -54,7 +54,7 @@ class EmailService {
             subject,
             text,
             html,
-            headers: { 'X-Mailer': 'NexaLink' },
+            headers: { 'X-Mailer': 'SansNetwork' },
         });
     }
 }

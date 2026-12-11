@@ -128,7 +128,7 @@ export const TasksPage: React.FC = () => {
                     <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{task.description}</p>
                   )}
                   {task.contact_name && (
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-2xs text-slate-500 mt-0.5">
                       Linked to{' '}
                       <button
                         onClick={() => navigate(`/connections/${task.contact_id}`)}
@@ -142,12 +142,12 @@ export const TasksPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="hidden sm:flex items-center gap-1 text-[11px] text-slate-400 font-medium">
+                <span className="hidden sm:flex items-center gap-1 text-2xs text-slate-400 font-medium">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{formatDate(task.due_date, 'short')}</span>
                 </span>
                 <span
-                  className={`text-[9px] uppercase font-extrabold px-2 py-0.5 rounded-md ${
+                  className={`text-2xs uppercase font-extrabold px-2 py-0.5 rounded-md ${
                     task.priority === 'urgent' ? 'bg-rose-100 text-rose-800' :
                     task.priority === 'high' ? 'bg-amber-100 text-amber-800' :
                     'bg-slate-100 text-slate-700'

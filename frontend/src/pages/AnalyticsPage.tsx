@@ -67,25 +67,25 @@ export const AnalyticsPage: React.FC = () => {
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-card">
           <span className="text-xs font-semibold text-slate-500">Total Network Size</span>
           <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{stats?.total_contacts || 0}</p>
-          <p className="text-[11px] text-emerald-600 font-bold mt-0.5">Active Connections</p>
+          <p className="text-2xs text-emerald-600 font-bold mt-0.5">Active Connections</p>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-card">
           <span className="text-xs font-semibold text-slate-500">Total Interactions Logged</span>
           <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{stats?.total_interactions || 0}</p>
-          <p className="text-[11px] text-purple-600 font-bold mt-0.5">Touchpoints Recorded</p>
+          <p className="text-2xs text-purple-600 font-bold mt-0.5">Touchpoints Recorded</p>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-card">
           <span className="text-xs font-semibold text-slate-500">Goal Completion Rate</span>
           <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{stats?.goal_completion_rate || 0}%</p>
-          <p className="text-[11px] text-brand-600 font-bold mt-0.5">Milestones on Track</p>
+          <p className="text-2xs text-brand-600 font-bold mt-0.5">Milestones on Track</p>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-card">
           <span className="text-xs font-semibold text-slate-500">Follow-up Adherence</span>
           <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">94%</p>
-          <p className="text-[11px] text-amber-600 font-bold mt-0.5">&lt; 48h Response Time</p>
+          <p className="text-2xs text-amber-600 font-bold mt-0.5">&lt; 48h Response Time</p>
         </div>
       </div>
 
@@ -107,8 +107,8 @@ export const AnalyticsPage: React.FC = () => {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} />
+                <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} />
+                <YAxis stroke="#94A3B8" fontSize={12} />
                 <Tooltip />
                 <Area type="monotone" dataKey="interactions" stroke="#2563EB" strokeWidth={2.5} fillOpacity={1} fill="url(#colorInter)" />
               </AreaChart>
@@ -126,8 +126,8 @@ export const AnalyticsPage: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={interaction_types}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                <XAxis dataKey="type" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={11} />
+                <XAxis dataKey="type" stroke="#94A3B8" fontSize={12} />
+                <YAxis stroke="#94A3B8" fontSize={12} />
                 <Tooltip />
                 <Bar dataKey="count" fill="#7C3AED" radius={[8, 8, 0, 0]} />
               </BarChart>
@@ -174,8 +174,8 @@ export const AnalyticsPage: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart layout="vertical" data={relationship_types}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                <XAxis type="number" stroke="#94A3B8" fontSize={11} />
-                <YAxis dataKey="relationship_type" type="category" stroke="#94A3B8" fontSize={11} width={80} />
+                <XAxis type="number" stroke="#94A3B8" fontSize={12} />
+                <YAxis dataKey="relationship_type" type="category" stroke="#94A3B8" fontSize={12} width={80} />
                 <Tooltip />
                 <Bar dataKey="count" fill="#06B6D4" radius={[0, 8, 8, 0]} />
               </BarChart>

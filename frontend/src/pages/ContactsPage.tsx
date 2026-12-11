@@ -153,7 +153,7 @@ export const ContactsPage: React.FC = () => {
           </div>
 
           {/* Follow-up Due toggle & Sort */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
             <button
               onClick={() => setFollowUpDue(!followUpDue)}
               className={`w-full text-xs py-2.5 px-2 rounded-xl border font-semibold flex items-center justify-center gap-1 transition-colors whitespace-nowrap ${
@@ -239,17 +239,17 @@ export const ContactsPage: React.FC = () => {
                         <p className="text-xs text-slate-500 truncate font-medium mt-0.5" title={contact.job_title || 'Professional'}>
                           {contact.job_title || 'Professional'}
                         </p>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5" title={contact.company || 'Network'}>
+                        <p className="text-2xs text-slate-400 truncate mt-0.5" title={contact.company || 'Network'}>
                           {contact.company || 'Network'}
                         </p>
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase ${badge.bg}`}>
+                      <span className={`text-2xs font-bold px-2 py-0.5 rounded-full border uppercase ${badge.bg}`}>
                         {badge.label}
                       </span>
                       <span
-                        className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${
+                        className={`text-2xs font-extrabold px-2 py-0.5 rounded-full border ${
                           isPublic
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                             : 'bg-slate-100 text-slate-600 border-slate-200'
@@ -262,7 +262,7 @@ export const ContactsPage: React.FC = () => {
 
                   {/* Relationship Strength Bar */}
                   <div className="mt-3.5 space-y-1">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-2xs">
                       <span className="text-slate-500 font-medium">Relationship Strength</span>
                       <span className="font-bold text-brand-700">{contact.relationship_strength}/100</span>
                     </div>
@@ -285,7 +285,7 @@ export const ContactsPage: React.FC = () => {
                         return (
                           <span
                             key={t.tag_id}
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-md border flex items-center gap-1 ${
+                            className={`text-2xs font-bold px-2 py-0.5 rounded-md border flex items-center gap-1 ${
                               rawName.includes('Hot') || rawName.includes('🔥')
                                 ? 'bg-rose-50 text-rose-700 border-rose-200'
                                 : rawName.includes('Warm') || rawName.includes('☀️')
@@ -300,7 +300,7 @@ export const ContactsPage: React.FC = () => {
                         );
                       })}
                       {contact.tags.length > 4 && (
-                        <span className="text-[10px] text-slate-400 font-medium">
+                        <span className="text-2xs text-slate-400 font-medium">
                           +{contact.tags.length - 4}
                         </span>
                       )}
@@ -309,7 +309,7 @@ export const ContactsPage: React.FC = () => {
                 </div>
 
                 {/* Footer Metadata */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-500">
                   <span className="flex items-center gap-1 font-medium">
                     <Clock className="w-3 h-3 text-slate-400" />
                     <span>Last: {formatDate(contact.last_interaction_at, 'relative')}</span>
@@ -357,12 +357,12 @@ export const ContactsPage: React.FC = () => {
                           />
                           <div>
                             <p className="font-bold text-slate-900">{formatFullName(c.first_name, c.last_name)}</p>
-                            <p className="text-[11px] text-slate-500">{c.job_title} · {c.company}</p>
+                            <p className="text-2xs text-slate-500">{c.job_title} · {c.company}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-4">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${badge.bg}`}>
+                        <span className={`text-2xs font-bold px-2 py-0.5 rounded-full border ${badge.bg}`}>
                           {badge.label}
                         </span>
                       </td>

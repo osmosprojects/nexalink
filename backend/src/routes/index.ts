@@ -1,4 +1,7 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { config } from '../config/env';
+import { GoogleAuthController } from '../controllers/GoogleAuthController';
 import { AuthController } from '../controllers/AuthController';
 import { ProfileController } from '../controllers/ProfileController';
 import { ContactController } from '../controllers/ContactController';
@@ -28,9 +31,18 @@ apiRouter.get('/health', (req, res) => {
 // Auth Routes (Public)
 apiRouter.post('/auth/register', AuthController.register);
 apiRouter.post('/auth/login', AuthController.login);
-apiRouter.post('/auth/request-otp', AccessController.requestOtp);
+// Sign-up is open, so cap how many emails one network address can trigger.
+const signInLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many sign-in attempts. Please try again later.' } },
+});
+apiRouter.get('/auth/config', (_req, res) => res.json({ success: true, data: { googleClientId: config.googleClientId || null } }));
+apiRouter.post('/auth/request-otp', signInLimiter, AccessController.requestOtp);
 apiRouter.post('/auth/verify-otp', AccessController.verifyOtp);
-apiRouter.post('/auth/google', AuthController.googleAuth);
+apiRouter.post('/auth/google', GoogleAuthController.signIn);
 apiRouter.post('/auth/demo-login', AuthController.demoLogin);
 apiRouter.post('/auth/logout', AuthController.logout);
 
@@ -47,6 +59,7 @@ apiRouter.get('/admin/access', AccessController.whoAmIAdmin);
 apiRouter.get('/admin/users', requireAdmin, AccessController.listUsers);
 apiRouter.post('/admin/users', requireAdmin, AccessController.inviteUser);
 apiRouter.patch('/admin/users/:id/status', requireAdmin, AccessController.setUserStatus);
+apiRouter.post('/admin/users/:id/resend-invite', requireAdmin, AccessController.resendInvite);
 
 // File Uploads
 apiRouter.post('/upload/avatar', UploadController.uploadAvatar);

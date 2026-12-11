@@ -11,6 +11,12 @@ export interface ApiResponse<T = any> {
   meta?: any;
 }
 
+export class ApiError extends Error {
+  constructor(message: string, public code?: string, public details?: any) {
+    super(message);
+  }
+}
+
 class ApiClient {
   private getHeaders(customHeaders?: HeadersInit): HeadersInit {
     const token = localStorage.getItem('token');
@@ -41,7 +47,7 @@ class ApiClient {
         localStorage.removeItem('user');
         window.location.href = '/login';
       }
-      throw new Error(data.error?.message || 'Request failed');
+      throw new ApiError(data.error?.message || 'Request failed', data.error?.code, data.error?.details);
     }
 
     return data.data as T;

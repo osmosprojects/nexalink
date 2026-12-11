@@ -37,8 +37,6 @@ export const RegisterForm: React.FC<{ onSignIn?: () => void }> = ({ onSignIn }) 
     <>
       <div className="login-google">
         <GoogleOAuthButton
-          buttonText="Sign up with Google"
-          buttonClassName="login-google-button"
           onSuccess={(isComplete) => navigate(isComplete ? '/feed' : '/profile')}
           onError={setError}
         />

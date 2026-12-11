@@ -128,7 +128,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           {/* CONTACTS */}
           {results.contacts.length > 0 && (
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+              <div className="flex items-center gap-1.5 text-2xs font-bold text-slate-400 uppercase tracking-wider px-2">
                 <Users className="w-3.5 h-3.5" />
                 <span>Contacts ({results.contacts.length})</span>
               </div>
@@ -152,7 +152,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                         <p className="text-xs font-bold text-slate-800 group-hover:text-brand-700">
                           {formatFullName(c.first_name, c.last_name)}
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-2xs text-slate-500">
                           {c.job_title ? `${c.job_title} · ` : ''}{c.company || 'Personal Contact'}
                         </p>
                       </div>
@@ -167,7 +167,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           {/* INTERACTIONS */}
           {results.interactions.length > 0 && (
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+              <div className="flex items-center gap-1.5 text-2xs font-bold text-slate-400 uppercase tracking-wider px-2">
                 <MessageSquareShare className="w-3.5 h-3.5" />
                 <span>Interactions ({results.interactions.length})</span>
               </div>
@@ -183,7 +183,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                   >
                     <div>
                       <p className="text-xs font-semibold text-slate-800 group-hover:text-purple-700">{i.title}</p>
-                      <p className="text-[11px] text-slate-500">With {i.contact_name} · {i.interaction_type}</p>
+                      <p className="text-2xs text-slate-500">With {i.contact_name} · {i.interaction_type}</p>
                     </div>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-600 transition-colors" />
                   </div>
@@ -195,7 +195,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           {/* TASKS */}
           {results.tasks.length > 0 && (
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+              <div className="flex items-center gap-1.5 text-2xs font-bold text-slate-400 uppercase tracking-wider px-2">
                 <CheckSquare className="w-3.5 h-3.5" />
                 <span>Tasks ({results.tasks.length})</span>
               </div>
@@ -213,7 +213,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                       <span className={`w-2 h-2 rounded-full ${t.status === 'done' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                       <p className="text-xs font-semibold text-slate-800">{t.title}</p>
                     </div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400">{t.priority}</span>
+                    <span className="text-2xs uppercase font-bold text-slate-400">{t.priority}</span>
                   </div>
                 ))}
               </div>
@@ -223,7 +223,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           {/* NOTES */}
           {results.notes.length > 0 && (
             <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+              <div className="flex items-center gap-1.5 text-2xs font-bold text-slate-400 uppercase tracking-wider px-2">
                 <FileText className="w-3.5 h-3.5" />
                 <span>Notes ({results.notes.length})</span>
               </div>
@@ -238,7 +238,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     className="p-2.5 rounded-2xl hover:bg-amber-50/70 cursor-pointer border border-transparent hover:border-amber-100 transition-all"
                   >
                     <p className="text-xs font-semibold text-slate-800">{n.title}</p>
-                    <p className="text-[11px] text-slate-500 truncate">{n.content}</p>
+                    <p className="text-2xs text-slate-500 truncate">{n.content}</p>
                   </div>
                 ))}
               </div>

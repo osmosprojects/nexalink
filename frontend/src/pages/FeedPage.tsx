@@ -283,9 +283,9 @@ export const FeedPage: React.FC = () => {
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6 pb-12">
-      <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <nav aria-label="Feed views" className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+      <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <nav aria-label="Feed views" className="flex min-w-0 flex-1 gap-1 rounded-xl bg-slate-100 p-1 sm:flex-none">
             {[
               { label: 'Generic Feed', to: '/feed', active: !personal },
               { label: 'Personal Feed', to: '/feed?view=personal', active: personal },
@@ -294,7 +294,7 @@ export const FeedPage: React.FC = () => {
                 key={to}
                 to={to}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                className={`flex-1 whitespace-nowrap rounded-lg px-2 py-2 text-center text-xs font-semibold transition-colors max-[359px]:text-2xs sm:px-3 ${
                   active ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -615,7 +615,7 @@ export const FeedPage: React.FC = () => {
                             />
                           ))}
                           {replies.length > 3 && (
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600 ring-2 ring-white">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-2xs font-bold text-slate-600 ring-2 ring-white">
                               +{replies.length - 3}
                             </span>
                           )}

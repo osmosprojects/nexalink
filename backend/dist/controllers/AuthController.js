@@ -13,27 +13,9 @@ const env_1 = require("../config/env");
 const response_1 = require("../helpers/response");
 const audit_1 = require("../middleware/audit");
 class AuthController {
-    static async register(req, res, next) {
-        try {
-            const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-            const displayName = typeof req.body.displayName === 'string' ? req.body.displayName.trim() : '';
-            const password = typeof req.body.password === 'string' ? req.body.password : '';
-            if (!email || !displayName || !password)
-                return (0, response_1.sendError)(res, 'Name, email, and password are required', 400);
-            const existing = await (0, db_1.query)('SELECT user_id FROM users WHERE email = ? LIMIT 1', [email]);
-            if (existing)
-                return (0, response_1.sendError)(res, 'An account with this email already exists', 409, 'EMAIL_EXISTS');
-            const passwordHash = await bcryptjs_1.default.hash(password, 10);
-            const result = await (0, db_1.query)(`INSERT INTO users (email, password_hash, display_name, status, invited_by_admin) VALUES (?, ?, ?, 'active', 1)`, [email, passwordHash, displayName]);
-            const userId = result.insertId;
-            await ProfileRepository_1.ProfileRepository.upsertProfile(userId, { headline: 'Professional Networker', bio: 'Welcome to NexaLink!' });
-            await ProfileRepository_1.ProfileRepository.upsertPersona(userId, { persona_name: 'Strategic Networker', communication_style: 'Concise & Strategic' });
-            await (0, audit_1.logAudit)(req, 'USER_REGISTERED', 'user', userId);
-            return (0, response_1.sendSuccess)(res, { userId, email, displayName }, 201);
-        }
-        catch (err) {
-            next(err);
-        }
+    static async register(_req, res) {
+        // Accounts are created only once the email is proven (code or Google), so nobody can claim another's address.
+        return (0, response_1.sendError)(res, 'Create your account with an email code or Google.', 403, 'REGISTER_DISABLED');
     }
     static async login(req, res, next) {
         try {
@@ -94,14 +76,6 @@ class AuthController {
                 persona,
                 isProfileComplete: isComplete,
             });
-        }
-        catch (err) {
-            next(err);
-        }
-    }
-    static async googleAuth(req, res, next) {
-        try {
-            return (0, response_1.sendError)(res, 'Use the email verification code to sign in.', 403, 'OTP_LOGIN_REQUIRED');
         }
         catch (err) {
             next(err);

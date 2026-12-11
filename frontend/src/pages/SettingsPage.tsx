@@ -90,7 +90,7 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center justify-between pt-3">
             <div>
               <p className="font-bold text-slate-800">Public Profile Visibility</p>
-              <p className="text-slate-500 text-[11px]">Allow peer network members to view your headline and skills.</p>
+              <p className="text-slate-500 text-2xs">Allow peer network members to view your headline and skills.</p>
             </div>
             <input
               type="checkbox"
@@ -103,7 +103,7 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center justify-between pt-3">
             <div>
               <p className="font-bold text-slate-800">Discoverability in Recommendations</p>
-              <p className="text-slate-500 text-[11px]">Allow the AI matchmaker to suggest you to founders and peers.</p>
+              <p className="text-slate-500 text-2xs">Allow the AI matchmaker to suggest you to founders and peers.</p>
             </div>
             <input
               type="checkbox"
@@ -116,7 +116,7 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center justify-between pt-3">
             <div>
               <p className="font-bold text-slate-800">AI Context & Assistant Usage</p>
-              <p className="text-slate-500 text-[11px]">Enable smart conversation prep and automated follow-up drafting.</p>
+              <p className="text-slate-500 text-2xs">Enable smart conversation prep and automated follow-up drafting.</p>
             </div>
             <input
               type="checkbox"

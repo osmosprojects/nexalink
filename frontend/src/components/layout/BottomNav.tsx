@@ -21,6 +21,7 @@ import {
   Lock
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useIsAdmin } from '../../lib/useIsAdmin';
 import { Avatar } from '../ui/Avatar';
 
 interface BottomNavProps {
@@ -30,6 +31,7 @@ interface BottomNavProps {
 export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
   const [showMoreDrawer, setShowMoreDrawer] = useState(false);
   const { user, profile, isProfileComplete, logout } = useAuth();
+  const isAdmin = useIsAdmin();
   const navigate = useNavigate();
 
   const primaryTabs = [
@@ -50,7 +52,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
     { to: '/notes', label: 'Notes', icon: FileText },
     { to: '/profile', label: 'My Profile', icon: UserCheck },
     { to: '/settings', label: 'Settings', icon: Settings },
-    ...(user?.email.toLowerCase() === 'sanjeev.sarma@sansnetwork.com' ? [{ to: '/admin/users', label: 'User access', icon: Shield }] : []),
+    ...(isAdmin ? [{ to: '/admin/users', label: 'User access', icon: Shield }] : []),
   ];
 
   const handleNavClick = (e: React.MouseEvent, path: string) => {
@@ -107,7 +109,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
                   <div className="relative">
                     <Icon className="w-5 h-5 mb-0.5" />
                   </div>
-                  <span className="whitespace-nowrap text-[10px]">{tab.label}</span>
+                  <span className="whitespace-nowrap text-2xs">{tab.label}</span>
                 </NavLink>
               );
             })}
@@ -120,7 +122,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
               }`}
             >
               <Menu className="w-5 h-5 mb-0.5" />
-              <span className="text-[10px]">More</span>
+              <span className="text-2xs">More</span>
             </button>
           </>
         )}

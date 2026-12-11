@@ -172,7 +172,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* Member Main Title */}
           <div className="space-y-1 min-w-0">
-            <h3 className="text-xl font-extrabold text-slate-900 flex items-center gap-2 truncate">
+            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2 truncate">
               <span>{displayName}</span>
               <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 inline" />
             </h3>
@@ -182,7 +182,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <MapPin className="w-3.5 h-3.5 text-slate-400" />
                 <span>{currentCity}</span>
               </span>
-              <span className="flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-100 px-2.5 py-0.5 rounded-md text-[11px] font-bold">
+              <span className="flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-100 px-2.5 py-0.5 rounded-md text-2xs font-bold">
                 <Compass className="w-3 h-3 text-purple-600" />
                 <span>{domain}</span>
               </span>
@@ -208,7 +208,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span>Why You Match</span>
                 </span>
-                <span className="text-purple-700 font-extrabold bg-purple-100 px-2.5 py-0.5 rounded-full text-[11px]">
+                <span className="text-purple-700 font-extrabold bg-purple-100 px-2.5 py-0.5 rounded-full text-2xs">
                   {user.score || 85}% Synergy
                 </span>
               </div>
@@ -225,29 +225,29 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 1: PERSONAL & PROFESSIONAL IDENTITY */}
           <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-4">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2.5">
               <User className="w-4 h-4 text-purple-600" />
               <span>Personal & Professional Identity</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 block uppercase">Brand / Company Name</span>
+                <span className="text-2xs font-bold text-slate-400 block uppercase">Brand / Company Name</span>
                 <span className="font-extrabold text-slate-900">{company}</span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 block uppercase">Role</span>
+                <span className="text-2xs font-bold text-slate-400 block uppercase">Role</span>
                 <span className="font-extrabold text-slate-900">{role}</span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 block uppercase">Domain</span>
+                <span className="text-2xs font-bold text-slate-400 block uppercase">Domain</span>
                 <span className="font-extrabold text-slate-900">{domain}</span>
               </div>
             </div>
 
             {/* Services We Offer */}
             <div className="pt-2 border-t border-slate-200/70 space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Services We Offer</span>
+              <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Services We Offer</span>
               <p className="text-xs text-slate-700 leading-relaxed font-normal bg-white p-3 rounded-xl border border-slate-200/80">
                 {bio}
               </p>
@@ -255,7 +255,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
             {/* Social & Web Profiles */}
             <div className="pt-2 border-t border-slate-200/70 space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Social & Web Profiles</span>
+              <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Social & Web Profiles</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {email && (
                   <div className="flex items-center gap-2 text-slate-700 bg-white p-2 rounded-xl border border-slate-200/60">
@@ -291,17 +291,17 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 2: NETWORKING LOCATIONS */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
               <MapPin className="w-4 h-4 text-emerald-600" />
               <span>Networking Locations</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold block uppercase">I am in city</span>
+                <span className="text-2xs text-slate-400 font-bold block uppercase">I am in city</span>
                 <span className="font-bold text-slate-800">{currentCity}</span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold block uppercase">I am looking to network with people in</span>
+                <span className="text-2xs text-slate-400 font-bold block uppercase">I am looking to network with people in</span>
                 <span className="font-bold text-slate-800">
                   {targetCities.length > 0 ? targetCities.join(', ') : 'Open to global networking'}
                 </span>
@@ -311,7 +311,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 3: NETWORKING GROUPS */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
               <Users className="w-4 h-4 text-blue-600" />
               <span>Networking Groups ({networkingGroups.length})</span>
             </h4>
@@ -333,7 +333,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             
             {/* Hobbies */}
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-              <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+              <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
                 <Heart className="w-4 h-4 text-rose-500" />
                 <span>Hobbies ({hobbies.length})</span>
               </h4>
@@ -352,7 +352,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
             {/* Focus Interests */}
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-              <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+              <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
                 <Compass className="w-4 h-4 text-purple-600" />
                 <span>Interests ({interests.length})</span>
               </h4>
@@ -373,7 +373,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 6: NETWORKING OBJECTIVES */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
               <Zap className="w-4 h-4 text-amber-500" />
               <span>Networking Objectives</span>
             </h4>
@@ -392,7 +392,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 7: TARGET INDUSTRIES & BUSINESSES */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
               <Building2 className="w-4 h-4 text-blue-600" />
               <span>Target Industries & Businesses</span>
             </h4>
@@ -411,19 +411,19 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* SECTION 8: NETWORKING GOALS (Target Frequency & Quantity) */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
-            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
+            <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2.5">
               <Target className="w-4 h-4 text-emerald-600" />
               <span>Networking Goals</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold block uppercase">Goal Frequency</span>
+                <span className="text-2xs text-slate-400 font-bold block uppercase">Goal Frequency</span>
                 <span className="font-bold text-slate-800 capitalize">
                   {fullProfile?.networkingTargetPeriod || user?.networkingTargetPeriod || 'Weekly'} Target
                 </span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-0.5">
-                <span className="text-[10px] text-slate-400 font-bold block uppercase">Target New Connections</span>
+                <span className="text-2xs text-slate-400 font-bold block uppercase">Target New Connections</span>
                 <span className="font-bold text-slate-800">
                   {fullProfile?.networkingNewConnections || user?.networkingNewConnections || 5} new connections
                 </span>
@@ -434,11 +434,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {/* SECTION 9: CONNECTION BRIDGES OFFERED */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <h4 className="text-2xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <Link2 className="w-4 h-4 text-indigo-600" />
                 <span>Connection Bridges ({connectionsOffered.length})</span>
               </h4>
-              <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">
+              <span className="text-2xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">
                 Warm Introductions
               </span>
             </div>
@@ -447,7 +447,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <div className="text-center py-6 bg-slate-50 rounded-xl border border-slate-200/70 p-4 space-y-1">
                 <Link2 className="w-6 h-6 text-slate-300 mx-auto" />
                 <p className="text-xs font-bold text-slate-600">No Connection Bridges Published</p>
-                <p className="text-[11px] text-slate-400">This member hasn't listed specific warm introduction contacts yet.</p>
+                <p className="text-2xs text-slate-400">This member hasn't listed specific warm introduction contacts yet.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3 pt-1">
@@ -455,19 +455,19 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <div key={idx} className="bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100 space-y-2 hover:border-indigo-300 transition-all">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h5 className="font-extrabold text-slate-900 text-xs sm:text-sm">
+                        <h5 className="text-sm font-extrabold text-slate-900">
                           {bridge.personName || bridge.name || 'Warm Contact'}
                         </h5>
                         <p className="text-xs font-semibold text-slate-700 mt-0.5">
                           {bridge.role || bridge.jobTitle || 'Executive'} {bridge.orgName ? `• ${bridge.orgName}` : ''}
                         </p>
                       </div>
-                      <span className="px-2.5 py-1 bg-purple-100 text-purple-800 rounded-lg text-[10px] font-extrabold uppercase shrink-0">
+                      <span className="px-2.5 py-1 bg-purple-100 text-purple-800 rounded-lg text-2xs font-extrabold uppercase shrink-0">
                         {bridge.businessDomain || bridge.domain || 'Technology'}
                       </span>
                     </div>
 
-                    <div className="pt-2 border-t border-indigo-100/80 flex flex-wrap items-center justify-between text-[11px] text-slate-600 gap-2 font-medium">
+                    <div className="pt-2 border-t border-indigo-100/80 flex flex-wrap items-center justify-between text-2xs text-slate-600 gap-2 font-medium">
                       {bridge.city && (
                         <span className="flex items-center gap-1">
                           <MapPin className="w-3 h-3 text-slate-400" />

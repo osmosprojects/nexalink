@@ -86,7 +86,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
                 <span>{person.company}</span>
               </p>
               {person.location && (
-                <p className="text-[11px] text-slate-400 font-medium flex items-center gap-1.5 truncate">
+                <p className="text-2xs text-slate-400 font-medium flex items-center gap-1.5 truncate">
                   <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <span>{person.location}</span>
                 </p>
@@ -96,7 +96,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
 
           {/* Networking Relationship Context Badges */}
           <div className="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/80 space-y-3">
-            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+            <h4 className="text-2xs font-bold text-slate-800 uppercase tracking-wider">
               Connection Context
             </h4>
 
@@ -118,7 +118,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
           {/* Bio / Details */}
           {person.bio && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <h4 className="text-2xs font-bold text-slate-800 uppercase tracking-wider">
                 About & Overview
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed font-medium bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60">

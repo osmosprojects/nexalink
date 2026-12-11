@@ -785,7 +785,7 @@ export const ProfilePage: React.FC = () => {
             <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight">My Profile</h1>
+            <h1 className="text-xl font-bold tracking-tight">My Profile</h1>
             <p className="text-xs sm:text-sm text-blue-100 font-medium">
               {isCompletedUser
                 ? 'Your networking identity & preferences are active and synced'
@@ -897,11 +897,11 @@ export const ProfilePage: React.FC = () => {
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-900 leading-tight">Profile Photo</h2>
                 {collapsedBlocks['photo'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {avatarUrl ? '✓ Photo added' : 'No photo uploaded'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Add a clear photo of yourself.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Add a clear photo of yourself.</p>
                 )}
               </div>
             </div>
@@ -942,7 +942,7 @@ export const ProfilePage: React.FC = () => {
                       </button>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-400 font-medium">
+                  <p className="text-2xs text-slate-400 font-medium">
                     PNG, JPG, WEBP, AVIF, SVG, HEIC or GIF • Max 5 MB
                   </p>
                 </div>
@@ -976,20 +976,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span>Networking Groups</span>
                   {validationErrors.groups && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['groups'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {networkingGroups.length > 0
                       ? (networkingGroups.length <= 2 ? networkingGroups.join(' · ') : `${networkingGroups.slice(0, 2).join(' · ')} +${networkingGroups.length - 2}`)
                       : '0 groups'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Manage your networking group memberships, chapters, or clubs.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Manage your networking group memberships, chapters, or clubs.</p>
                 )}
               </div>
             </div>
@@ -1036,7 +1036,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Networking Groups ({networkingGroups.length})</h3>
-                <span className="text-[10px] font-bold text-slate-400">Max 10</span>
+                <span className="text-2xs font-bold text-slate-400">Max 10</span>
               </div>
 
               {/* Tag Pills */}
@@ -1084,20 +1084,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span className="truncate">Personal & Professional Identity</span>
                   {(validationErrors.name || validationErrors.phone || validationErrors.company || validationErrors.role || validationErrors.domain || validationErrors.bio) && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['identity'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {formData.role || formData.company || formData.domain
                       ? `${formData.role || 'Member'}${formData.company ? ' · ' + formData.company : ''}${formData.domain ? ' · ' + formData.domain : ''}`
                       : 'Tell us about your brand, role & domain'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Tell us about your brand, role, domain, and services offered.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Tell us about your brand, role, domain, and services offered.</p>
                 )}
               </div>
             </div>
@@ -1114,7 +1114,7 @@ export const ProfilePage: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700">
                     Full Name <span className="text-rose-500">*</span>
                   </label>
-                  <span className="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                  <span className="text-2xs font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md flex items-center gap-1">
                     <Lock className="w-3 h-3 text-slate-400" />
                     <span>Pre-fetched</span>
                   </span>
@@ -1138,7 +1138,7 @@ export const ProfilePage: React.FC = () => {
                     <label className="block text-xs font-bold text-slate-700">
                       Email Address <span className="text-rose-500">*</span>
                     </label>
-                    <span className="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                    <span className="text-2xs font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md flex items-center gap-1">
                       <Lock className="w-3 h-3 text-slate-400" />
                       <span>Verified</span>
                     </span>
@@ -1181,7 +1181,7 @@ export const ProfilePage: React.FC = () => {
                     {formData.phone && !validationErrors.phone && <CheckCircle2 className="w-4 h-4 text-emerald-500 absolute right-2.5 top-2.5" />}
                   </div>
                   {validationErrors.phone && (
-                    <p className="text-[11px] font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-semibold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       <span>{validationErrors.phone}</span>
                     </p>
@@ -1216,7 +1216,7 @@ export const ProfilePage: React.FC = () => {
                     {formData.company && !validationErrors.company && <CheckCircle2 className="w-4 h-4 text-emerald-500 absolute right-2.5 top-2.5" />}
                   </div>
                   {validationErrors.company && (
-                    <p className="text-[11px] font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-semibold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       <span>{validationErrors.company}</span>
                     </p>
@@ -1249,7 +1249,7 @@ export const ProfilePage: React.FC = () => {
                     {formData.role && !validationErrors.role && <CheckCircle2 className="w-4 h-4 text-emerald-500 absolute right-2.5 top-2.5" />}
                   </div>
                   {validationErrors.role && (
-                    <p className="text-[11px] font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-semibold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       <span>{validationErrors.role}</span>
                     </p>
@@ -1282,7 +1282,7 @@ export const ProfilePage: React.FC = () => {
                     {formData.domain && !validationErrors.domain && <CheckCircle2 className="w-4 h-4 text-emerald-500 absolute right-2.5 top-2.5" />}
                   </div>
                   {validationErrors.domain && (
-                    <p className="text-[11px] font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                    <p className="text-2xs font-semibold text-rose-600 mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       <span>{validationErrors.domain}</span>
                     </p>
@@ -1295,7 +1295,7 @@ export const ProfilePage: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700">
                     Services We Offer <span className="text-rose-500">*</span>
                   </label>
-                  <span className="text-[10px] font-bold text-slate-400">
+                  <span className="text-2xs font-bold text-slate-400">
                     {formData.bio.length} / 500
                   </span>
                 </div>
@@ -1318,7 +1318,7 @@ export const ProfilePage: React.FC = () => {
                   }`}
                 />
                 {validationErrors.bio && (
-                  <p className="text-[11px] font-semibold text-rose-600 mt-1 flex items-center gap-1">
+                  <p className="text-2xs font-semibold text-rose-600 mt-1 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
                     <span>{validationErrors.bio}</span>
                   </p>
@@ -1327,7 +1327,7 @@ export const ProfilePage: React.FC = () => {
 
               {/* Social Links */}
               <div className="pt-2 space-y-2 border-t border-slate-100">
-                <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                <label className="block text-2xs font-extrabold text-slate-400 uppercase tracking-wider">
                   Social & Web Profiles
                 </label>
 
@@ -1387,20 +1387,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span>Hobbies</span>
                   {validationErrors.hobbies && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['hobbies'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {hobbies.length > 0
                       ? (hobbies.length <= 3 ? hobbies.join(' · ') : `${hobbies.slice(0, 3).join(' · ')} +${hobbies.length - 3}`)
                       : 'No hobbies added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">List your favorite personal hobbies and activities.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">List your favorite personal hobbies and activities.</p>
                 )}
               </div>
             </div>
@@ -1447,7 +1447,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Hobbies ({hobbies.length})</h3>
-                <span className="text-[10px] font-bold text-slate-400">Max 5</span>
+                <span className="text-2xs font-bold text-slate-400">Max 5</span>
               </div>
 
               {/* Tag Pills */}
@@ -1490,13 +1490,13 @@ export const ProfilePage: React.FC = () => {
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-900 leading-tight">Networking Locations</h2>
                 {collapsedBlocks['locations'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {[currentCity, ...targetCities].filter(Boolean).length > 0
                       ? ([currentCity, ...targetCities].filter(Boolean).slice(0, 2).join(' · ') + ([currentCity, ...targetCities].filter(Boolean).length > 2 ? ` +${[currentCity, ...targetCities].filter(Boolean).length - 2}` : ''))
                       : 'No locations added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Manage your current location and target cities for networking.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Manage your current location and target cities for networking.</p>
                 )}
               </div>
             </div>
@@ -1597,20 +1597,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span>Interests</span>
                   {validationErrors.interests && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['interests'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {userInterests.length > 0
                       ? (userInterests.length <= 3 ? userInterests.join(' · ') : `${userInterests.slice(0, 3).join(' · ')} +${userInterests.length - 3}`)
                       : 'No interests added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">List your favorite interests and focus areas.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">List your favorite interests and focus areas.</p>
                 )}
               </div>
             </div>
@@ -1657,7 +1657,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Interests ({userInterests.length})</h3>
-                <span className="text-[10px] font-bold text-slate-400">Max 10</span>
+                <span className="text-2xs font-bold text-slate-400">Max 10</span>
               </div>
 
               {/* Tag Pills */}
@@ -1700,11 +1700,11 @@ export const ProfilePage: React.FC = () => {
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-900 leading-tight">Networking Goals</h2>
                 {collapsedBlocks['goals'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {networkingNewConnections} connections per {networkingTargetPeriod}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Set your networking target frequency and connections.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Set your networking target frequency and connections.</p>
                 )}
               </div>
             </div>
@@ -1748,7 +1748,7 @@ export const ProfilePage: React.FC = () => {
                   <Target className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase text-blue-600 tracking-wider block">Target Goal</span>
+                  <span className="text-2xs font-extrabold uppercase text-blue-600 tracking-wider block">Target Goal</span>
                   <p className="text-xs font-bold text-slate-900">
                     {networkingNewConnections} connections per {networkingTargetPeriod}
                   </p>
@@ -1775,20 +1775,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span>Networking Objectives</span>
                   {validationErrors.objectives && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['objectives'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {userGoals.length > 0
                       ? (userGoals.length <= 2 ? userGoals.join(' · ') : `${userGoals.slice(0, 2).join(' · ')} +${userGoals.length - 2}`)
                       : 'No objectives added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">What are you trying to achieve through networking?</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">What are you trying to achieve through networking?</p>
                 )}
               </div>
             </div>
@@ -1835,7 +1835,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Objectives ({userGoals.length})</h3>
-                <span className="text-[10px] font-bold text-slate-400">Max 5</span>
+                <span className="text-2xs font-bold text-slate-400">Max 5</span>
               </div>
 
               {/* Tag Pills */}
@@ -1881,20 +1881,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span className="truncate">Target Industries & Businesses</span>
                   {validationErrors.targets && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['targets'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {targetBusinesses.length > 0
                       ? (targetBusinesses.length <= 2 ? targetBusinesses.join(' · ') : `${targetBusinesses.slice(0, 2).join(' · ')} +${targetBusinesses.length - 2}`)
                       : 'No target fields added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Specify industries, company types, or business segments you want to connect with.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Specify industries, company types, or business segments you want to connect with.</p>
                 )}
               </div>
             </div>
@@ -1941,7 +1941,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Target Fields ({targetBusinesses.length})</h3>
-                <span className="text-[10px] font-bold text-slate-400">Max 10</span>
+                <span className="text-2xs font-bold text-slate-400">Max 10</span>
               </div>
 
               {/* Tag Pills */}
@@ -1987,20 +1987,20 @@ export const ProfilePage: React.FC = () => {
                 <h2 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
                   <span>Connection Bridges</span>
                   {validationErrors.bridges && (
-                    <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
+                    <span className="text-2xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md flex items-center gap-1 border border-rose-200 shrink-0">
                       <AlertCircle className="w-3 h-3" />
                       <span>Required</span>
                     </span>
                   )}
                 </h2>
                 {collapsedBlocks['bridges'] ? (
-                  <p className="text-[11px] text-blue-600 font-bold truncate mt-0.5">
+                  <p className="text-2xs text-blue-600 font-bold truncate mt-0.5">
                     {connectionsOffered.length > 0
                       ? (connectionsOffered.length <= 2 ? connectionsOffered.map(c => c.personName || c.businessDomain).join(' · ') : `${connectionsOffered.slice(0, 2).map(c => c.personName || c.businessDomain).join(' · ')} +${connectionsOffered.length - 2}`)
                       : 'No bridges added'}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-slate-500 font-medium truncate">Who can you connect people to? Add key contacts and relationship details.</p>
+                  <p className="text-2xs text-slate-500 font-medium truncate">Who can you connect people to? Add key contacts and relationship details.</p>
                 )}
               </div>
             </div>
@@ -2024,7 +2024,7 @@ export const ProfilePage: React.FC = () => {
               <div className="flex items-center justify-between pt-1">
                 <h3 className="text-xs font-bold text-slate-900">Your Bridges ({connectionsOffered.length})</h3>
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[10px] font-bold text-slate-400">Max 10</span>
+                  <span className="text-2xs font-bold text-slate-400">Max 10</span>
                   <button
                     type="button"
                     onClick={() => setShowAddConnRow(true)}
@@ -2067,7 +2067,7 @@ export const ProfilePage: React.FC = () => {
                       className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900"
                     />
                     <div>
-                      <label className="block text-[10px] font-bold text-indigo-900 uppercase tracking-wider mb-1">Business Domain / Industry</label>
+                      <label className="block text-2xs font-bold text-indigo-900 uppercase tracking-wider mb-1">Business Domain / Industry</label>
                       <input
                         type="text"
                         placeholder="Business Domain / Industry (e.g. AI / SaaS, Finance)"
@@ -2133,10 +2133,10 @@ export const ProfilePage: React.FC = () => {
                           </div>
                           <div className="min-w-0 space-y-1">
                             <h4 className="text-xs font-bold text-slate-900 truncate">{conn.personName}</h4>
-                            <p className="text-[11px] font-medium text-slate-500 truncate">
+                            <p className="text-2xs font-medium text-slate-500 truncate">
                               {conn.role || 'Contact'}
                             </p>
-                            <div className="flex items-center gap-1.5 text-[10px] text-slate-500 flex-wrap pt-0.5">
+                            <div className="flex items-center gap-1.5 text-2xs text-slate-500 flex-wrap pt-0.5">
                               {conn.businessDomain && (
                                 <span className="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200/80 font-bold text-indigo-700 flex items-center gap-1">
                                   <Briefcase className="w-3 h-3 text-indigo-500" />
@@ -2216,7 +2216,7 @@ export const ProfilePage: React.FC = () => {
 
             <div className="grid grid-cols-1 gap-3.5 text-xs">
               <div className="bg-indigo-50/60 p-3.5 rounded-2xl border border-indigo-100 space-y-1">
-                <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">Business Domain / Industry</span>
+                <span className="text-2xs font-bold text-indigo-600 uppercase tracking-wider block">Business Domain / Industry</span>
                 <div className="font-extrabold text-indigo-950 text-sm flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-indigo-600" />
                   <span>{viewBridgeModal.businessDomain || 'Not specified'}</span>
@@ -2225,17 +2225,17 @@ export const ProfilePage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Organization / Company</span>
+                  <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Organization / Company</span>
                   <div className="font-bold text-slate-800">{viewBridgeModal.orgName || viewBridgeModal.role || 'N/A'}</div>
                 </div>
                 <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Location / City</span>
+                  <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Location / City</span>
                   <div className="font-bold text-slate-800">{viewBridgeModal.city || 'Not specified'}</div>
                 </div>
               </div>
 
               <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Relationship with You</span>
+                <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">Relationship with You</span>
                 <div className="font-bold text-slate-800">{viewBridgeModal.relationship || 'Direct Contact'}</div>
               </div>
             </div>

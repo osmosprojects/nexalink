@@ -232,10 +232,10 @@ export const ContactDetailPage: React.FC = () => {
             />
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                <h2 className="text-xl font-black text-slate-900">
                   {formatFullName(contact.first_name, contact.last_name)}
                 </h2>
-                <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border uppercase ${badge.bg}`}>
+                <span className={`text-2xs font-bold px-2.5 py-0.5 rounded-full border uppercase ${badge.bg}`}>
                   {badge.label}
                 </span>
 
@@ -247,7 +247,7 @@ export const ContactDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleConnectionTypeChange('private', isPublic)}
-                        className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
+                        className={`text-2xs font-extrabold px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
                           !isPublic
                             ? 'bg-slate-800 text-white shadow-xs'
                             : 'text-slate-600 hover:text-slate-900'
@@ -259,7 +259,7 @@ export const ContactDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleConnectionTypeChange('public', isPublic)}
-                        className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
+                        className={`text-2xs font-extrabold px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer ${
                           isPublic
                             ? 'bg-emerald-600 text-white shadow-xs'
                             : 'text-slate-600 hover:text-slate-900'
@@ -301,7 +301,7 @@ export const ContactDetailPage: React.FC = () => {
 
                 return (
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-2">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
                       <Globe className="w-3 h-3 text-indigo-500" />
                       <span>Networks:</span>
                     </span>
@@ -346,7 +346,7 @@ export const ContactDetailPage: React.FC = () => {
 
           return (
             <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/60 space-y-1.5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider block">
                 Connection Warmth Rating
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -402,7 +402,7 @@ export const ContactDetailPage: React.FC = () => {
               <Icon className="w-3.5 h-3.5" />
               <span>{tab.label}</span>
               {tab.count !== undefined && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                <span className={`text-2xs px-1.5 py-0.2 rounded-full ${active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {tab.count}
                 </span>
               )}
@@ -437,10 +437,10 @@ export const ContactDetailPage: React.FC = () => {
                       <Globe className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                      <h4 className="text-2xs font-bold text-slate-900 uppercase tracking-wider">
                         Network & Community Memberships ({rawNetworkList.length})
                       </h4>
-                      <p className="text-[11px] text-slate-500">Active networks, communities, and organizations this connection belongs to</p>
+                      <p className="text-2xs text-slate-500">Active networks, communities, and organizations this connection belongs to</p>
                     </div>
                   </div>
 
@@ -452,7 +452,7 @@ export const ContactDetailPage: React.FC = () => {
                       >
                         <div className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse" />
                         <span>{net}</span>
-                        <span className="text-[10px] uppercase px-2 py-0.5 rounded-md bg-white/80 text-indigo-700 font-extrabold border border-indigo-100">
+                        <span className="text-2xs uppercase px-2 py-0.5 rounded-md bg-white/80 text-indigo-700 font-extrabold border border-indigo-100">
                           Active Member
                         </span>
                       </div>
@@ -463,7 +463,7 @@ export const ContactDetailPage: React.FC = () => {
 
               {/* Notes & Summary */}
               <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-3">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Relationship Notes & Context</h4>
+                <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Relationship Notes & Context</h4>
                 <p className="text-xs text-slate-700 leading-relaxed font-normal whitespace-pre-wrap">
                   {cleanNotes || 'No additional plain text notes added. See structured context below.'}
                 </p>
@@ -480,10 +480,10 @@ export const ContactDetailPage: React.FC = () => {
                           <Users className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          <h4 className="text-2xs font-bold text-slate-900 uppercase tracking-wider">
                             People They Can Connect You With ({extendedData.connectablePersons.length})
                           </h4>
-                          <p className="text-[11px] text-slate-500">Valuable warm introductions available via this contact</p>
+                          <p className="text-2xs text-slate-500">Valuable warm introductions available via this contact</p>
                         </div>
                       </div>
 
@@ -492,12 +492,12 @@ export const ContactDetailPage: React.FC = () => {
                           <div key={idx} className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-100 flex flex-col justify-between space-y-2">
                             <div>
                               <span className="text-xs font-bold text-purple-950">{p.personName || 'Connection Candidate'}</span>
-                              {p.role && <p className="text-[11px] text-slate-600 font-medium">{p.role}</p>}
-                              {p.company && <p className="text-[11px] text-purple-700 font-semibold">{p.company}</p>}
+                              {p.role && <p className="text-2xs text-slate-600 font-medium">{p.role}</p>}
+                              {p.company && <p className="text-2xs text-purple-700 font-semibold">{p.company}</p>}
                             </div>
                             {p.businessDomain && (
                               <div className="pt-1">
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800">
+                                <span className="inline-block text-2xs font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800">
                                   {p.businessDomain}
                                 </span>
                               </div>
@@ -516,10 +516,10 @@ export const ContactDetailPage: React.FC = () => {
                           <Target className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                          <h4 className="text-2xs font-bold text-slate-900 uppercase tracking-wider">
                             People They Want to Meet ({extendedData.wantToMeetPersons.length})
                           </h4>
-                          <p className="text-[11px] text-slate-500">People or target profiles this contact is looking to connect with</p>
+                          <p className="text-2xs text-slate-500">People or target profiles this contact is looking to connect with</p>
                         </div>
                       </div>
 
@@ -528,12 +528,12 @@ export const ContactDetailPage: React.FC = () => {
                           <div key={idx} className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80 flex flex-col justify-between space-y-2">
                             <div>
                               <span className="text-xs font-bold text-amber-950">{p.personName || 'Target Person'}</span>
-                              {p.role && <p className="text-[11px] text-slate-600 font-medium">{p.role}</p>}
-                              {p.company && <p className="text-[11px] text-amber-800 font-semibold">{p.company}</p>}
+                              {p.role && <p className="text-2xs text-slate-600 font-medium">{p.role}</p>}
+                              {p.company && <p className="text-2xs text-amber-800 font-semibold">{p.company}</p>}
                             </div>
                             {p.businessDomain && (
                               <div className="pt-1">
-                                <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
+                                <span className="inline-block text-2xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
                                   {p.businessDomain}
                                 </span>
                               </div>
@@ -548,11 +548,11 @@ export const ContactDetailPage: React.FC = () => {
                   {((extendedData.personalDetails && extendedData.personalDetails.length > 0) ||
                     (extendedData.hobbies && extendedData.hobbies.length > 0)) && (
                     <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-4">
-                      <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Personal Details & Hobbies</h4>
+                      <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Personal Details & Hobbies</h4>
                       
                       {extendedData.personalDetails && extendedData.personalDetails.length > 0 && (
                         <div className="space-y-1.5">
-                          <span className="text-[11px] font-semibold text-slate-500">Personal Background & Notes:</span>
+                          <span className="text-2xs font-semibold text-slate-500">Personal Background & Notes:</span>
                           <div className="flex flex-wrap gap-2">
                             {extendedData.personalDetails.map((detail, idx) => (
                               <span key={idx} className="text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-medium border border-slate-200/70">
@@ -565,7 +565,7 @@ export const ContactDetailPage: React.FC = () => {
 
                       {extendedData.hobbies && extendedData.hobbies.length > 0 && (
                         <div className="space-y-1.5 pt-1">
-                          <span className="text-[11px] font-semibold text-slate-500">Interests & Hobbies:</span>
+                          <span className="text-2xs font-semibold text-slate-500">Interests & Hobbies:</span>
                           <div className="flex flex-wrap gap-2">
                             {extendedData.hobbies.map((hobby, idx) => (
                               <span key={idx} className="text-xs px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 font-semibold border border-amber-200/70">
@@ -581,13 +581,13 @@ export const ContactDetailPage: React.FC = () => {
                   {/* 3. Important Dates & Milestones */}
                   {extendedData.milestones && extendedData.milestones.length > 0 && (
                     <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-4">
-                      <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Important Dates & Milestones</h4>
+                      <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Important Dates & Milestones</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {extendedData.milestones.map((m, idx) => (
                           <div key={idx} className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-100 space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-bold text-amber-900">{m.type}</span>
-                              {m.date && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">{m.date}</span>}
+                              {m.date && <span className="text-2xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">{m.date}</span>}
                             </div>
                             {m.note && <p className="text-xs text-slate-700 font-medium">{m.note}</p>}
                           </div>
@@ -599,17 +599,17 @@ export const ContactDetailPage: React.FC = () => {
                   {/* 4. Where Met & Business Focus */}
                   {(extendedData.whereMet || extendedData.businessFocus) && (
                     <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-3">
-                      <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Professional Context</h4>
+                      <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Professional Context</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         {extendedData.whereMet && (
                           <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/60">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Where You Met</span>
+                            <span className="text-2xs uppercase font-bold text-slate-400 block">Where You Met</span>
                             <span className="font-semibold text-slate-900">{extendedData.whereMet}</span>
                           </div>
                         )}
                         {extendedData.businessFocus && (
                           <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/60">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 block">Business Focus</span>
+                            <span className="text-2xs uppercase font-bold text-slate-400 block">Business Focus</span>
                             <span className="font-semibold text-slate-900">{extendedData.businessFocus}</span>
                           </div>
                         )}
@@ -622,7 +622,7 @@ export const ContactDetailPage: React.FC = () => {
               {/* Recent Timeline Preview */}
               <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Recent Interactions</h4>
+                  <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Recent Interactions</h4>
                   <button
                     onClick={() => setActiveTab('interactions')}
                     className="text-xs font-bold text-brand-600 hover:underline"
@@ -636,11 +636,11 @@ export const ContactDetailPage: React.FC = () => {
                     <div key={inter.key} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/50 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900">{inter.title}</span>
-                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                        <span className="text-2xs uppercase font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">
                           {inter.interaction_type}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500">{formatDate(inter.interaction_date, 'long')}</p>
+                      <p className="text-2xs text-slate-500">{formatDate(inter.interaction_date, 'long')}</p>
                       {inter.outcome && <p className="text-xs text-slate-600 mt-1"><span className="font-semibold">Outcome:</span> {inter.outcome}</p>}
                     </div>
                   ))}
@@ -651,7 +651,7 @@ export const ContactDetailPage: React.FC = () => {
             {/* Contact Details Side card */}
             <div className="space-y-6">
               <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card space-y-4">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Contact Information</h4>
+                <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Contact Information</h4>
                 <div className="space-y-3 text-xs">
                   {contact.email && (
                     <div className="flex items-center gap-2.5 text-slate-700">
@@ -703,10 +703,10 @@ export const ContactDetailPage: React.FC = () => {
                 <div className="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-brand-100" />
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-slate-900">{inter.title}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800 uppercase">
+                  <span className="text-2xs font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800 uppercase">
                     {inter.interaction_type}
                   </span>
-                  <span className="text-[11px] text-slate-400 ml-auto">{formatDate(inter.interaction_date, 'long')}</span>
+                  <span className="text-2xs text-slate-400 ml-auto">{formatDate(inter.interaction_date, 'long')}</span>
                 </div>
                 {inter.summary && (
                   <p className="text-xs text-slate-600 whitespace-pre-wrap bg-slate-50 p-3 rounded-xl border border-slate-200/50">
@@ -760,7 +760,7 @@ export const ContactDetailPage: React.FC = () => {
                 <div key={item.key} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-slate-900">{item.title}</span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                    <span className={`text-2xs font-bold px-2 py-0.5 rounded uppercase ${
                       item.kind === 'Follow-up' ? 'bg-emerald-100 text-emerald-800' : item.kind === 'Meeting' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'
                     }`}>
                       {item.kind}{item.label && ` · ${item.label}`}
@@ -794,7 +794,7 @@ export const ContactDetailPage: React.FC = () => {
           <div className="space-y-3">
             {notes.map((n) => (
               <div key={n.note_id} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 space-y-1">
-                <h5 className="text-xs font-bold text-slate-900">{n.title}</h5>
+                <h5 className="text-sm font-bold text-slate-900">{n.title}</h5>
                 <p className="text-xs text-slate-600 whitespace-pre-wrap">{n.content}</p>
               </div>
             ))}
@@ -824,7 +824,7 @@ export const ContactDetailPage: React.FC = () => {
 
             {/* Connection Feed Post Preview */}
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
-              <span className="text-[10px] font-bold uppercase text-slate-400">Post Preview</span>
+              <span className="text-2xs font-bold uppercase text-slate-400">Post Preview</span>
               <p className="text-xs font-bold text-slate-800">
                 [can connect] {formatFullName(contact.first_name, contact.last_name)}{contact.job_title ? `, ${contact.job_title}` : ''}{contact.company ? `, ${contact.company}` : ''}
               </p>

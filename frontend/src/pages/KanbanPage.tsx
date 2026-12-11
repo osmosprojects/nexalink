@@ -74,7 +74,7 @@ export const KanbanPage: React.FC = () => {
               {/* Column Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className={`text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full border ${col.color}`}>
+                  <span className={`text-2xs font-black uppercase px-2.5 py-0.5 rounded-full border ${col.color}`}>
                     {col.title}
                   </span>
                   <span className="text-xs font-bold text-slate-500">{colTasks.length}</span>
@@ -96,7 +96,7 @@ export const KanbanPage: React.FC = () => {
                       <div className="flex items-start justify-between gap-2">
                         <h4 className="text-xs font-bold text-slate-900 leading-snug">{task.title}</h4>
                         <span
-                          className={`text-[9px] uppercase font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
+                          className={`text-2xs uppercase font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
                             task.priority === 'urgent'
                               ? 'bg-rose-100 text-rose-800'
                               : task.priority === 'high'
@@ -109,7 +109,7 @@ export const KanbanPage: React.FC = () => {
                       </div>
 
                       {task.description && (
-                        <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed font-normal">
+                        <p className="text-2xs text-slate-600 line-clamp-2 leading-relaxed font-normal">
                           {task.description}
                         </p>
                       )}
@@ -117,7 +117,7 @@ export const KanbanPage: React.FC = () => {
                       {task.contact_name && (
                         <div
                           onClick={() => navigate(`/connections/${task.contact_id}`)}
-                          className="flex items-center gap-1.5 text-[11px] font-semibold text-brand-600 hover:underline cursor-pointer"
+                          className="flex items-center gap-1.5 text-2xs font-semibold text-brand-600 hover:underline cursor-pointer"
                         >
                           <User className="w-3 h-3" />
                           <span>{task.contact_name}</span>
@@ -125,7 +125,7 @@ export const KanbanPage: React.FC = () => {
                       )}
 
                       {/* Footer & Status Changer */}
-                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-2xs">
                         <span className="text-slate-400 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           <span>{formatDate(task.due_date, 'short')}</span>
@@ -140,7 +140,7 @@ export const KanbanPage: React.FC = () => {
                               status: e.target.value,
                             })
                           }
-                          className="text-[10px] font-bold py-1 px-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-hidden"
+                          className="text-2xs font-bold py-1 px-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-hidden"
                         >
                           <option value="todo">To Do</option>
                           <option value="in_progress">In Progress</option>

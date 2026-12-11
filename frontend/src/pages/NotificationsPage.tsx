@@ -102,7 +102,7 @@ export const NotificationsPage: React.FC = () => {
                 <div className="space-y-0.5">
                   <h4 className="text-xs sm:text-sm font-bold text-slate-900">{notif.title}</h4>
                   <p className="text-xs text-slate-600 leading-relaxed font-normal">{notif.message}</p>
-                  <p className="text-[10px] text-slate-400 font-medium pt-1">{formatDate(notif.created_at, 'relative')}</p>
+                  <p className="text-2xs text-slate-400 font-medium pt-1">{formatDate(notif.created_at, 'relative')}</p>
                 </div>
               </div>
 

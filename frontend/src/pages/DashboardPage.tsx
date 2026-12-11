@@ -210,11 +210,11 @@ export const DashboardPage: React.FC = () => {
       {/* Header Greeting Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-850 to-brand-950 p-6 sm:p-8 rounded-3xl text-white shadow-xl shadow-slate-900/10 relative overflow-hidden">
         <div className="relative z-10 space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 text-[11px] font-bold">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 text-2xs font-bold">
             <Sparkles className="w-3 h-3 text-brand-400" />
             <span>AI Matchmaking Engine</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight">
+          <h2 className="text-xl font-black tracking-tight">
             Good morning, {user?.displayName?.split(' ')[0] || 'Builder'} 👋
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl font-medium">
@@ -253,11 +253,11 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-slate-900">{stats.total_contacts}</span>
-            <span className="text-[11px] font-bold text-emerald-600 flex items-center">
+            <span className="text-2xs font-bold text-emerald-600 flex items-center">
               <TrendingUp className="w-3 h-3 mr-0.5" /> +12%
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">In your network</p>
+          <p className="text-2xs text-slate-400 mt-1 font-medium">In your network</p>
         </div>
 
         <div 
@@ -272,9 +272,9 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-slate-900">{stats.active_relationships}</span>
-            <span className="text-[11px] font-semibold text-purple-600">Last 30 days</span>
+            <span className="text-2xs font-semibold text-purple-600">Last 30 days</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">Recent touchpoints</p>
+          <p className="text-2xs text-slate-400 mt-1 font-medium">Recent touchpoints</p>
         </div>
 
         <div 
@@ -290,12 +290,12 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-slate-900">{stats.follow_ups_due}</span>
             {stats.follow_ups_due > 0 && (
-              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+              <span className="text-2xs font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
                 Actionable
               </span>
             )}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">Timely responses</p>
+          <p className="text-2xs text-slate-400 mt-1 font-medium">Timely responses</p>
         </div>
 
         <div 
@@ -310,7 +310,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-slate-900">{stats.goal_completion_rate}%</span>
-            <span className="text-[11px] font-semibold text-emerald-600">On Track</span>
+            <span className="text-2xs font-semibold text-emerald-600">On Track</span>
           </div>
           <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
             <div
@@ -330,7 +330,7 @@ export const DashboardPage: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase font-black tracking-wider bg-purple-500/30 text-purple-200 px-2 py-0.5 rounded border border-purple-400/20">
+                <span className="text-2xs uppercase font-black tracking-wider bg-purple-500/30 text-purple-200 px-2 py-0.5 rounded border border-purple-400/20">
                   AI Relationship Insight
                 </span>
               </div>
@@ -402,7 +402,7 @@ export const DashboardPage: React.FC = () => {
                           <h4 className="text-xs font-bold text-slate-900 group-hover:text-purple-700 transition-colors flex items-center gap-1.5">
                             <span>{rec.userName}</span>
                           </h4>
-                          <p className="text-[11px] text-slate-500 font-medium">{rec.userRole} · {rec.userCompany}</p>
+                          <p className="text-2xs text-slate-500 font-medium">{rec.userRole} · {rec.userCompany}</p>
                         </div>
                       </div>
 
@@ -412,7 +412,7 @@ export const DashboardPage: React.FC = () => {
                           {rec.matchScore}% Synergy Match
                         </span>
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md border ${
+                          className={`inline-flex items-center gap-1 text-2xs font-extrabold uppercase px-2 py-0.5 rounded-md border ${
                             isReverse
                               ? 'bg-amber-50 text-amber-800 border-amber-200'
                               : 'bg-indigo-50 text-indigo-800 border-indigo-200'
@@ -436,7 +436,7 @@ export const DashboardPage: React.FC = () => {
                       <p className="font-semibold text-slate-800">
                         <span className="text-purple-700 font-bold">Match Reason:</span> {rec.reason}
                       </p>
-                      <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-500 font-medium">
+                      <div className="flex items-center gap-2 pt-1 text-2xs text-slate-500 font-medium">
                         <span className="px-2 py-0.5 rounded bg-white font-bold text-slate-800 border border-slate-200">
                           Target: {rec.targetQuery}
                         </span>
@@ -511,14 +511,14 @@ export const DashboardPage: React.FC = () => {
                           {task.title}
                         </p>
                         {task.contact_name && (
-                          <p className="text-[11px] text-slate-500 truncate">
+                          <p className="text-2xs text-slate-500 truncate">
                             Linked: <span className="font-semibold text-slate-700">{task.contact_name}</span>
                           </p>
                         )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`text-[10px] uppercase font-extrabold px-2 py-0.5 rounded ${
+                      <span className={`text-2xs uppercase font-extrabold px-2 py-0.5 rounded ${
                         task.priority === 'urgent' ? 'bg-rose-100 text-rose-800' :
                         task.priority === 'high' ? 'bg-amber-100 text-amber-800' :
                         'bg-slate-200 text-slate-700'
@@ -563,14 +563,14 @@ export const DashboardPage: React.FC = () => {
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <h5 className="text-xs font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                        <h5 className="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
                           {inter.title}
                         </h5>
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 uppercase">
+                        <span className="text-2xs font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 uppercase">
                           {inter.interaction_type}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-2xs text-slate-500 mt-0.5">
                         With <span className="font-semibold text-slate-700">{inter.contact_name}</span> · {formatDate(inter.interaction_date, 'relative')}
                       </p>
                       {inter.summary && (
@@ -616,16 +616,16 @@ export const DashboardPage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-slate-900 truncate">{m.title}</span>
-                      <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-100 text-brand-800">
+                      <span className="text-2xs font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-100 text-brand-800">
                         {m.meeting_type}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 flex items-center gap-1 font-medium">
+                    <p className="text-2xs text-slate-500 flex items-center gap-1 font-medium">
                       <Clock className="w-3 h-3 text-slate-400" />
                       <span>{formatDate(m.start_at, 'long')}</span>
                     </p>
                     {m.contact_name && (
-                      <p className="text-[11px] text-slate-600 font-medium">
+                      <p className="text-2xs text-slate-600 font-medium">
                         Attendee: <span className="font-bold text-slate-800">{m.contact_name}</span>
                       </p>
                     )}
@@ -663,12 +663,12 @@ export const DashboardPage: React.FC = () => {
                       className="w-10 h-10 rounded-full ring-1 ring-slate-200"
                     />
                     <div className="min-w-0">
-                      <h5 className="text-xs font-bold text-slate-900 truncate">{rec.recommended_name}</h5>
-                      <p className="text-[11px] text-slate-500 truncate">{rec.recommended_role} · {rec.recommended_company}</p>
+                      <h5 className="text-sm font-bold text-slate-900 truncate">{rec.recommended_name}</h5>
+                      <p className="text-2xs text-slate-500 truncate">{rec.recommended_role} · {rec.recommended_company}</p>
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-slate-200/50">
-                    <p className="text-[11px] text-slate-600 leading-relaxed">
+                    <p className="text-2xs text-slate-600 leading-relaxed">
                       <span className="font-bold text-purple-700">Why recommended:</span> {rec.reason}
                     </p>
                   </div>
@@ -720,7 +720,7 @@ export const DashboardPage: React.FC = () => {
                   {activeIntroModal.matchScore}% Synergy Match ({activeIntroModal.isReverseMatch ? 'Reverse Match' : 'Direct Match'})
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-purple-200/80 text-[11px] font-bold text-purple-800">
+              <span className="px-2 py-0.5 rounded bg-purple-200/80 text-2xs font-bold text-purple-800">
                 Target: {activeIntroModal.targetQuery}
               </span>
             </div>

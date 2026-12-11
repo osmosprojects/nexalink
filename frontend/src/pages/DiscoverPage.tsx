@@ -34,7 +34,7 @@ import confetti from 'canvas-confetti';
 const SynergyBreakdownWidget: React.FC<{ rec: Recommendation }> = ({ rec }) => {
   const syn = computeRecommendationSynergy(rec);
   return (
-    <div className="space-y-1.5 bg-slate-50/80 border border-slate-200/60 p-2.5 rounded-xl text-[10px]">
+    <div className="space-y-1.5 bg-slate-50/80 border border-slate-200/60 p-2.5 rounded-xl text-2xs">
       <div className="grid grid-cols-2 gap-x-3 gap-y-1">
         <div>
           <div className="flex justify-between text-slate-600 font-medium mb-0.5">
@@ -212,7 +212,7 @@ export const DiscoverPage: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI Discovery & Matchmaking Engine</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">Expand Your Strategic Network</h2>
+            <h2 className="text-xl font-black tracking-tight">Expand Your Strategic Network</h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-medium">
               SansNetwork analyzes your goals, interests, location, and network to suggest high-affinity leaders & peers.
             </p>
@@ -285,7 +285,7 @@ export const DiscoverPage: React.FC = () => {
               {/* Left Deck Card */}
               <div className="w-full max-w-md mx-auto lg:mx-0 shrink-0 bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-fadeIn relative">
                 
-                <div className="absolute top-3 left-3 z-10 px-3 py-1 bg-slate-900/70 backdrop-blur-md text-white text-[11px] font-bold rounded-full border border-white/20">
+                <div className="absolute top-3 left-3 z-10 px-3 py-1 bg-slate-900/70 backdrop-blur-md text-white text-2xs font-bold rounded-full border border-white/20">
                   Card {swiperIndex + 1} of {filtered.length}
                 </div>
 
@@ -309,14 +309,14 @@ export const DiscoverPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                   
                   <div className="absolute bottom-4 left-4 right-4 text-white space-y-1 min-w-0">
-                    <h3 className="text-xl font-extrabold flex items-center gap-1.5 truncate">
+                    <h3 className="text-lg font-extrabold flex items-center gap-1.5 truncate">
                       <span className="truncate">{currentSwiperCard.recommended_name}</span>
                       <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 inline" />
                     </h3>
                     <p className="text-xs font-semibold text-slate-200 truncate">
                       {currentSwiperCard.recommended_role} • {currentSwiperCard.recommended_company}
                     </p>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-300 font-medium">
+                    <div className="flex items-center gap-2 text-2xs text-slate-300 font-medium">
                       <span className="flex items-center gap-1 truncate">
                         <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                         <span className="truncate">{currentSwiperCard.location || 'Mumbai, India'}</span>
@@ -408,7 +408,7 @@ export const DiscoverPage: React.FC = () => {
                       <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                       <span>Match Intelligence Breakdown</span>
                     </div>
-                    <h3 className="text-xl font-black text-slate-900 truncate">
+                    <h3 className="text-lg font-black text-slate-900 truncate">
                       {currentSwiperCard.recommended_name}
                     </h3>
                     <p className="text-xs text-slate-500 font-semibold truncate">
@@ -425,7 +425,7 @@ export const DiscoverPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                  <h4 className="text-2xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Synergy Highlights</span>
                   </h4>
@@ -449,7 +449,7 @@ export const DiscoverPage: React.FC = () => {
                       <Sparkles className="w-3.5 h-3.5 text-purple-600" />
                       <span>AI Warm Outreach Strategy</span>
                     </span>
-                    <span className="text-[10px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">
+                    <span className="text-2xs font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">
                       Auto-Drafted
                     </span>
                   </div>
@@ -473,7 +473,7 @@ export const DiscoverPage: React.FC = () => {
             
             {/* Title & Count */}
             <div className="flex items-center gap-2.5">
-              <h3 className="text-base font-black text-slate-900 tracking-tight">
+              <h3 className="text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
                 Recommended for You
               </h3>
               <span className="text-xs font-extrabold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
@@ -581,7 +581,7 @@ export const DiscoverPage: React.FC = () => {
                           <Sparkles className="w-3.5 h-3.5 text-purple-600 shrink-0" />
                           <span>{rec.score}% Match</span>
                         </div>
-                        <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border shadow-2xs ${scoreBadge.bg}`}>
+                        <span className={`text-2xs font-extrabold px-2.5 py-0.5 rounded-full border shadow-2xs ${scoreBadge.bg}`}>
                           {scoreBadge.label}
                         </span>
                       </div>
@@ -599,8 +599,8 @@ export const DiscoverPage: React.FC = () => {
                             <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 inline" />
                           </h4>
                           <p className="text-xs text-slate-700 font-bold truncate mt-0.5">{rec.recommended_role}</p>
-                          <p className="text-[11px] text-slate-500 font-semibold truncate">{rec.recommended_company}</p>
-                          <p className="text-[10px] text-slate-400 font-medium flex items-center gap-1 mt-0.5 truncate">
+                          <p className="text-2xs text-slate-500 font-semibold truncate">{rec.recommended_company}</p>
+                          <p className="text-2xs text-slate-400 font-medium flex items-center gap-1 mt-0.5 truncate">
                             <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                             <span className="truncate">{rec.location || 'Mumbai, India'}</span>
                           </p>
@@ -611,12 +611,12 @@ export const DiscoverPage: React.FC = () => {
                       {rec.skills && rec.skills.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {rec.skills.slice(0, 3).map((skill, idx) => (
-                            <span key={idx} className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100/80">
+                            <span key={idx} className="text-2xs font-bold px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100/80">
                               {skill}
                             </span>
                           ))}
                           {rec.skills.length > 3 && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500">
+                            <span className="text-2xs font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500">
                               +{rec.skills.length - 3}
                             </span>
                           )}
@@ -625,19 +625,19 @@ export const DiscoverPage: React.FC = () => {
 
                       {/* Concise Why This Match Box */}
                       <div className="bg-gradient-to-r from-indigo-50/70 to-purple-50/40 p-2.5 rounded-xl border border-indigo-100/70 space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-extrabold text-indigo-900 uppercase tracking-wider">
+                        <div className="flex items-center justify-between text-2xs font-extrabold text-indigo-900 uppercase tracking-wider">
                           <span className="flex items-center gap-1">
                             <Sparkles className="w-3 h-3 text-indigo-600 shrink-0" />
                             <span>Why this match?</span>
                           </span>
                           <button
                             onClick={() => setSelectedProfile(rec)}
-                            className="text-purple-600 hover:text-purple-800 text-[10px] font-bold lowercase hover:underline cursor-pointer"
+                            className="text-purple-600 hover:text-purple-800 text-2xs font-bold lowercase hover:underline cursor-pointer"
                           >
                             See details →
                           </button>
                         </div>
-                        <ul className="space-y-1 text-[11px] text-indigo-950 font-medium leading-tight">
+                        <ul className="space-y-1 text-2xs text-indigo-950 font-medium leading-tight">
                           {reasonsList.slice(0, 2).map((bullet, idx) => (
                             <li key={idx} className="flex items-start gap-1">
                               <span className="text-emerald-600 font-extrabold shrink-0">✓</span>

@@ -22,6 +22,7 @@ import {
   Lock
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useIsAdmin } from '../../lib/useIsAdmin';
 import { Avatar } from '../ui/Avatar';
 
 interface SidebarProps {
@@ -31,6 +32,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => {
   const { user, profile, isProfileComplete, logout } = useAuth();
+  const isAdmin = useIsAdmin();
   const navigate = useNavigate();
 
   const primaryNav = [
@@ -52,7 +54,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
   ];
 
   const handleNavClick = (e: React.MouseEvent, path: string) => {
-    if (!isProfileComplete && path !== '/profile') {
+    if (!isProfileComplete && path !== '/profile' && path !== '/admin/users') {
       e.preventDefault();
       navigate('/profile');
     }
@@ -80,7 +82,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             <div className="font-bold text-white tracking-tight text-lg leading-tight">
               SansNetwork
             </div>
-            <p className="text-[11px] text-slate-400 font-medium truncate max-w-[130px]">Relationship Intel</p>
+            <p className="text-2xs text-slate-400 font-medium truncate max-w-[130px]">Relationship Intel</p>
           </div>
         </NavLink>
         {onClose && (
@@ -101,7 +103,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             <Sparkles className="w-4 h-4 text-brand-400 animate-pulse" />
             <span>Step 1: Setup Profile</span>
           </div>
-          <p className="text-[11px] text-slate-300 leading-relaxed mb-2.5">
+          <p className="text-2xs text-slate-300 leading-relaxed mb-2.5">
             Complete your profile to unlock all CRM modules.
           </p>
           <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
@@ -114,7 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
       <div className="flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-3 py-2 space-y-4">
         {!isProfileComplete ? (
           <div className="space-y-2">
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-brand-400">Required Setup</p>
+            <p className="px-3 text-2xs font-bold uppercase tracking-wider text-brand-400">Required Setup</p>
             <button
               type="button"
               onClick={() => {
@@ -131,17 +133,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
                 <UserCheck className="w-4 h-4" />
                 <span>Complete Profile Setup</span>
               </div>
-              <span className="text-[9px] font-extrabold bg-white/20 text-white px-1.5 py-0.5 rounded">
+              <span className="text-2xs font-extrabold bg-white/20 text-white px-1.5 py-0.5 rounded">
                 Save
               </span>
             </button>
 
-            <div className="p-3.5 mt-4 rounded-xl bg-slate-800/40 border border-slate-800 text-[11px] text-slate-400 space-y-1.5">
+            <div className="p-3.5 mt-4 rounded-xl bg-slate-800/40 border border-slate-800 text-2xs text-slate-400 space-y-1.5">
               <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
                 <Lock className="w-3.5 h-3.5 text-slate-400" />
                 <span>Locked Modules</span>
               </div>
-              <p className="text-[10px] text-slate-500 leading-tight">
+              <p className="text-2xs text-slate-500 leading-tight">
                 Dashboard, Contacts, Tasks, Meetings, Goals, and AI Studio will automatically unlock after you save your profile.
               </p>
             </div>
@@ -175,7 +177,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
 
             {/* Networking Section */}
             <div className="space-y-1 pt-2">
-              <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-brand-400">Networking</p>
+              <p className="px-3 text-2xs font-bold uppercase tracking-wider text-brand-400">Networking</p>
               <button
                 type="button"
                 onClick={onOpenQuickAdd}
@@ -212,7 +214,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
 
             {/* Productivity Workspace */}
             <div className="space-y-1 pt-2">
-              <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Productivity</p>
+              <p className="px-3 text-2xs font-bold uppercase tracking-wider text-slate-400">Productivity</p>
               {productivityNav.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -257,7 +259,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
               <span>My Profile</span>
             </div>
             {!isProfileComplete && (
-              <span className="text-[9px] font-extrabold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/40 animate-pulse">
+              <span className="text-2xs font-extrabold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/40 animate-pulse">
                 Action Required
               </span>
             )}
@@ -282,7 +284,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             </div>
             {!isProfileComplete && <Lock className="w-3 h-3 text-slate-600" />}
           </NavLink>
-          {user?.email.toLowerCase() === 'sanjeev.sarma@sansnetwork.com' && (
+          {isAdmin && (
             <NavLink to="/admin/users" onClick={(e) => handleNavClick(e, '/admin/users')} className={({ isActive }) => `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${isActive ? 'bg-brand-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'}`}>
               <Shield className="w-4 h-4" /><span>User access</span>
             </NavLink>
@@ -299,7 +301,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             />
             <div className="min-w-0">
               <p className="text-xs font-bold text-white truncate">{user?.displayName || 'User'}</p>
-              <p className="text-[10px] text-slate-400 truncate">{user?.email}</p>
+              <p className="text-2xs text-slate-400 truncate">{user?.email}</p>
             </div>
           </div>
           <button

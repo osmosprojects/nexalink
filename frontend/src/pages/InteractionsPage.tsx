@@ -117,7 +117,7 @@ export const InteractionsPage: React.FC = () => {
                     <span className="text-xs text-slate-400 font-medium">
                       {formatDate(inter.interaction_date, 'long')}
                     </span>
-                    <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    <span className="text-2xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
                       {inter.interaction_type}
                     </span>
                   </div>

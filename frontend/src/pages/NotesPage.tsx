@@ -113,7 +113,7 @@ export const NotesPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-400">
                 {note.contact_name ? (
                   <button
                     onClick={() => navigate(`/connections/${note.contact_id}`)}

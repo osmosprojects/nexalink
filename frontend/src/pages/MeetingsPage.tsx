@@ -78,7 +78,7 @@ export const MeetingsPage: React.FC = () => {
                       </p>
                     )}
                   </div>
-                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 border border-brand-200">
+                  <span className="text-2xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 border border-brand-200">
                     {m.meeting_type}
                   </span>
                 </div>

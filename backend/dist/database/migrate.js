@@ -72,15 +72,25 @@ async function runMigrations() {
         await connection.query(`UPDATE users SET invited_by_admin = 1 WHERE status = 'active' AND invited_by_admin = 0`);
         await connection.query(`CREATE TABLE IF NOT EXISTS auth_email_otps (
       otp_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-      user_id BIGINT UNSIGNED NOT NULL,
+      user_id BIGINT UNSIGNED NULL,
+      email VARCHAR(255) NULL,
       otp_hash VARCHAR(255) NOT NULL,
       expires_at DATETIME NOT NULL,
       attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
       consumed_at DATETIME NULL,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
       KEY idx_auth_otp_user (user_id, expires_at),
+      KEY idx_auth_otp_email (email, created_at),
       CONSTRAINT fk_auth_otp_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+        // Codes are now keyed by email, because a new person has no account until they enter one.
+        const [otpColumns] = await connection.query(`SHOW COLUMNS FROM auth_email_otps`);
+        if (!otpColumns.some((column) => column.Field === 'email')) {
+            await connection.query(`ALTER TABLE auth_email_otps
+        ADD COLUMN email VARCHAR(255) NULL AFTER user_id,
+        MODIFY COLUMN user_id BIGINT UNSIGNED NULL,
+        ADD KEY idx_auth_otp_email (email, created_at)`);
+        }
     }
     catch (error) {
         console.error('❌ Migration failed:', error);

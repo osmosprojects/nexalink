@@ -14,6 +14,9 @@ const routeTitleMap: Record<string, { title: string; subtitle: string }> = {
   '/dashboard': { title: 'Dashboard', subtitle: 'Overview of your network and daily priorities' },
   '/discover': { title: 'Discover Network', subtitle: 'Discover founders, mentors, and strategic partners' },
   '/connections': { title: 'Connections CRM', subtitle: 'Manage your contacts, relationship depth, and tags' },
+  '/networking/calendar': { title: 'Networking Calendar', subtitle: 'Timeline of meetings, follow-ups, and goal deadlines' },
+  '/networking/networks': { title: 'Connections CRM', subtitle: 'Manage your contacts, relationship depth, and tags' },
+  '/meetings': { title: 'Meetings', subtitle: 'Plan and review your networking meetings' },
   '/interactions': { title: 'Interactions', subtitle: 'Track meetings, calls, coffee chats, and outcomes' },
   '/goals': { title: 'Goal Engine', subtitle: 'Turn networking ambitions into measurable targets' },
   '/kanban': { title: 'Kanban Board', subtitle: 'Visual workflow management for relationship tasks' },
@@ -119,7 +122,7 @@ export const AppLayout: React.FC = () => {
                   <h4 className="text-xs sm:text-sm font-bold tracking-tight">
                     Step 1: Complete Your Profile
                   </h4>
-                  <p className="text-[11px] text-brand-100">
+                  <p className="text-2xs text-brand-100">
                     Fill in your identity details below to unlock all CRM modules.
                   </p>
                 </div>

@@ -1,7 +1,13 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.apiRouter = void 0;
 const express_1 = require("express");
+const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
+const env_1 = require("../config/env");
+const GoogleAuthController_1 = require("../controllers/GoogleAuthController");
 const AuthController_1 = require("../controllers/AuthController");
 const ProfileController_1 = require("../controllers/ProfileController");
 const ContactController_1 = require("../controllers/ContactController");
@@ -23,14 +29,23 @@ const AccessController_1 = require("../controllers/AccessController");
 exports.apiRouter = (0, express_1.Router)();
 // Health Check
 exports.apiRouter.get('/health', (req, res) => {
-    res.json({ status: 'ok', service: 'SansNetworks API', time: new Date().toISOString() });
+    res.json({ status: 'ok', service: 'SansNetwork API', time: new Date().toISOString() });
 });
 // Auth Routes (Public)
 exports.apiRouter.post('/auth/register', AuthController_1.AuthController.register);
 exports.apiRouter.post('/auth/login', AuthController_1.AuthController.login);
-exports.apiRouter.post('/auth/request-otp', AccessController_1.AccessController.requestOtp);
+// Sign-up is open, so cap how many emails one network address can trigger.
+const signInLimiter = (0, express_rate_limit_1.default)({
+    windowMs: 15 * 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many sign-in attempts. Please try again later.' } },
+});
+exports.apiRouter.get('/auth/config', (_req, res) => res.json({ success: true, data: { googleClientId: env_1.config.googleClientId || null } }));
+exports.apiRouter.post('/auth/request-otp', signInLimiter, AccessController_1.AccessController.requestOtp);
 exports.apiRouter.post('/auth/verify-otp', AccessController_1.AccessController.verifyOtp);
-exports.apiRouter.post('/auth/google', AuthController_1.AuthController.googleAuth);
+exports.apiRouter.post('/auth/google', GoogleAuthController_1.GoogleAuthController.signIn);
 exports.apiRouter.post('/auth/demo-login', AuthController_1.AuthController.demoLogin);
 exports.apiRouter.post('/auth/logout', AuthController_1.AuthController.logout);
 const UploadController_1 = require("../controllers/UploadController");
@@ -43,6 +58,7 @@ exports.apiRouter.get('/admin/access', AccessController_1.AccessController.whoAm
 exports.apiRouter.get('/admin/users', AccessController_1.requireAdmin, AccessController_1.AccessController.listUsers);
 exports.apiRouter.post('/admin/users', AccessController_1.requireAdmin, AccessController_1.AccessController.inviteUser);
 exports.apiRouter.patch('/admin/users/:id/status', AccessController_1.requireAdmin, AccessController_1.AccessController.setUserStatus);
+exports.apiRouter.post('/admin/users/:id/resend-invite', AccessController_1.requireAdmin, AccessController_1.AccessController.resendInvite);
 // File Uploads
 exports.apiRouter.post('/upload/avatar', UploadController_1.UploadController.uploadAvatar);
 // Profile & Persona (Allowed during onboarding to complete profile)

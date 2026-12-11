@@ -9,7 +9,7 @@ interface AuthContextType {
   isLoading: boolean;
   isProfileComplete: boolean;
   login: (email: string, password: string, rememberMe?: boolean) => Promise<{ isComplete: boolean }>;
-  completeOtpLogin: (email: string, otp: string) => Promise<{ isComplete: boolean }>;
+  completeOtpLogin: (email: string, otp: string, fullName?: string) => Promise<{ isComplete: boolean }>;
   register: (email: string, password: string, displayName: string) => Promise<{ isComplete: boolean }>;
   demoLogin: () => Promise<{ isComplete: boolean }>;
   googleLogin: (googleData: { token?: string; credential?: string; access_token?: string; googleUser?: any }) => Promise<{ isComplete: boolean }>;
@@ -101,8 +101,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return await fetchCurrentUser();
   };
 
-  const completeOtpLogin = async (email: string, otp: string) => {
-    const data = await api.post<{ user: User; token: string }>('/auth/verify-otp', { email, otp });
+  const completeOtpLogin = async (email: string, otp: string, fullName?: string) => {
+    const data = await api.post<{ user: User; token: string }>('/auth/verify-otp', { email, otp, fullName });
     localStorage.setItem('token', data.token);
     return await fetchCurrentUser();
   };

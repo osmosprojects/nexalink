@@ -45,11 +45,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <Menu className="size-5" aria-hidden="true" />
         </button>
         <div className="min-w-0">
-          <h1 className="text-sm sm:text-lg lg:text-xl font-bold text-slate-900 tracking-tight leading-tight truncate">
+          <h1 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight leading-tight truncate">
             {title}
           </h1>
           {subtitle && (
-            <p className="hidden md:block text-xs text-slate-500 font-medium truncate mt-0.5">{subtitle}</p>
+            <p className="hidden md:block text-2xs text-slate-500 font-medium truncate mt-0.5">{subtitle}</p>
           )}
         </div>
       </div>
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Search className="w-4 h-4 text-slate-400 group-hover:text-slate-600 shrink-0" />
               <span className="hidden sm:inline truncate">Search CRM...</span>
-              <kbd className="hidden lg:inline-block ml-auto text-[10px] bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-400 font-semibold shadow-xs">
+              <kbd className="hidden lg:inline-block ml-auto text-2xs bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-400 font-semibold shadow-xs">
                 ⌘K
               </kbd>
             </button>
