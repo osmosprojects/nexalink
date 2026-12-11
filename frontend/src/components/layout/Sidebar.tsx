@@ -2,16 +2,7 @@ import brandMark from '../../assets/login/blue-mark.webp';
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  Compass,
-  Users,
-  MessageSquareShare,
-  Target,
-  KanbanSquare,
-  Calendar,
-  FileText,
   Sparkles,
-  Rss,
   Settings,
   Shield,
   UserCheck,
@@ -23,6 +14,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useIsAdmin } from '../../lib/useIsAdmin';
 import { Avatar } from '../ui/Avatar';
+import { primaryNav, networkingNav, productivityNav } from './navItems';
 
 interface SidebarProps {
   onOpenQuickAdd: () => void;
@@ -32,24 +24,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd }) => {
   const { user, profile, isProfileComplete, logout } = useAuth();
   const isAdmin = useIsAdmin();
   const navigate = useNavigate();
-
-  const primaryNav = [
-    { to: '/feed', label: 'Home', icon: Rss },
-    { to: '/connections', label: 'My Network', icon: Users },
-    { to: '/discover', label: 'Discover', icon: Compass },
-  ];
-
-  const networkingNav = [
-    { to: '/calendar', label: 'My Networking Calendar', icon: Calendar },
-    { to: '/interactions', label: 'Interactions', icon: MessageSquareShare },
-    { to: '/goals', label: 'Goals', icon: Target },
-    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  ];
-
-  const productivityNav = [
-    { to: '/kanban', label: 'Kanban', icon: KanbanSquare },
-    { to: '/notes', label: 'Notes', icon: FileText },
-  ];
 
   const handleNavClick = (e: React.MouseEvent, path: string) => {
     if (!isProfileComplete && path !== '/profile' && path !== '/admin/users') {

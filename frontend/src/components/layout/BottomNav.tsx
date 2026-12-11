@@ -1,28 +1,10 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import {
-  LayoutDashboard,
-  Compass,
-  Users,
-  CheckSquare,
-  Menu,
-  X,
-  Target,
-  KanbanSquare,
-  Calendar,
-  FileText,
-  Rss,
-  Settings,
-  Shield,
-  UserCheck,
-  LogOut,
-  MessageSquareShare,
-  Plus,
-  Lock
-} from 'lucide-react';
+import { Menu, X, Settings, Shield, UserCheck, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useIsAdmin } from '../../lib/useIsAdmin';
 import { Avatar } from '../ui/Avatar';
+import { primaryNav, networkingNav, productivityNav } from './navItems';
 
 interface BottomNavProps {
   onOpenQuickAdd: () => void;
@@ -34,32 +16,24 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
   const isAdmin = useIsAdmin();
   const navigate = useNavigate();
 
-  const primaryTabs = [
-    { to: '/feed', label: 'Home', icon: Rss },
-    { to: '/connections', label: 'My Network', icon: Users },
-    { to: '/discover', label: 'Discover', icon: Compass },
-    { to: '/profile', label: 'Profile', icon: UserCheck, highlight: !isProfileComplete },
+  const primaryTabs = [...primaryNav, { to: '/profile', label: 'My Profile', icon: UserCheck }];
+
+  // Everything else in the sidebar, under the same headings.
+  const moreSections = [
+    { title: 'Networking', items: networkingNav },
+    { title: 'Productivity', items: productivityNav },
+    {
+      title: 'Account',
+      items: [
+        { to: '/settings', label: 'Settings', icon: Settings },
+        ...(isAdmin ? [{ to: '/admin/users', label: 'User access', icon: Shield }] : []),
+      ],
+    },
   ];
 
-  const moreItems = [
-    { to: '/connections', label: 'My Networks', icon: Users },
-    { to: '/calendar', label: 'My Networking Calendar', icon: Calendar },
-    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { to: '/tasks', label: 'Tasks', icon: CheckSquare },
-    { to: '/interactions', label: 'Interactions', icon: MessageSquareShare },
-    { to: '/goals', label: 'Goals', icon: Target },
-    { to: '/kanban', label: 'Kanban Board', icon: KanbanSquare },
-    { to: '/notes', label: 'Notes', icon: FileText },
-    { to: '/profile', label: 'My Profile', icon: UserCheck },
-    { to: '/settings', label: 'Settings', icon: Settings },
-    ...(isAdmin ? [{ to: '/admin/users', label: 'User access', icon: Shield }] : []),
-  ];
-
-  const handleNavClick = (e: React.MouseEvent, path: string) => {
-    if (!isProfileComplete && path !== '/profile') {
-      e.preventDefault();
-      navigate('/profile');
-    }
+  const openPage = (path: string) => {
+    setShowMoreDrawer(false);
+    navigate(path);
   };
 
   return (
@@ -82,6 +56,16 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
               <UserCheck className="w-4 h-4" />
               <span>Complete Profile Setup</span>
             </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => navigate('/admin/users')}
+                aria-label="User access"
+                className="flex items-center p-2 rounded-xl text-slate-600 hover:bg-slate-100"
+              >
+                <Shield className="w-4 h-4" />
+              </button>
+            )}
             <button
               onClick={() => logout()}
               className="flex items-center gap-1.5 py-2 px-4 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-medium"
@@ -160,53 +144,38 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
             <button
               onClick={() => {
                 setShowMoreDrawer(false);
-                if (!isProfileComplete) {
-                  navigate('/profile');
-                  return;
-                }
                 onOpenQuickAdd();
               }}
               className="w-full bg-gradient-to-r from-brand-600 to-purple-600 text-white font-semibold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-brand-600/20"
             >
-              {!isProfileComplete ? <Lock className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-              <span>{!isProfileComplete ? 'Complete Profile Setup First' : 'Add Networking Record'}</span>
+              <Plus className="w-4 h-4" />
+              <span>Add Networking Record</span>
             </button>
 
             {/* Grid of Navigation Links */}
-            <div className="grid grid-cols-2 gap-2.5">
-              {moreItems.map((item) => {
-                const Icon = item.icon;
-                const isLocked = !isProfileComplete && item.to !== '/profile';
-                return (
-                  <button
-                    key={item.to}
-                    onClick={() => {
-                      setShowMoreDrawer(false);
-                      if (isLocked) {
-                        navigate('/profile');
-                      } else {
-                        navigate(item.to);
-                      }
-                    }}
-                    className={`flex items-center gap-2.5 p-3 rounded-2xl border text-left transition-colors ${
-                      isLocked
-                        ? 'bg-slate-50/70 border-slate-100 text-slate-400 opacity-60'
-                        : 'bg-slate-50 hover:bg-brand-50 border-slate-100 text-slate-800'
-                    }`}
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-brand-600 shadow-sm border border-slate-100 shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold leading-tight flex items-center justify-between gap-1">
-                        <span>{item.label}</span>
-                        {isLocked && <Lock className="w-3 h-3 text-slate-400 shrink-0" />}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+            {moreSections.map((section) => (
+              <div key={section.title} className="space-y-2">
+                <p className="text-2xs font-bold uppercase tracking-wider text-slate-400">{section.title}</p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {section.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.to}
+                        type="button"
+                        onClick={() => openPage(item.to)}
+                        className="flex items-center gap-2.5 p-3 rounded-2xl border text-left transition-colors bg-slate-50 hover:bg-brand-50 border-slate-100 text-slate-800"
+                      >
+                        <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-brand-600 shadow-sm border border-slate-100 shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="min-w-0 text-xs font-semibold leading-tight">{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
 
             {/* Logout button */}
             <button
