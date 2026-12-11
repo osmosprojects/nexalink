@@ -21,14 +21,6 @@ export async function findUserByEmail(email: string): Promise<SignInUser | undef
   return rows[0];
 }
 
-export async function findUserByGoogleId(googleId: string): Promise<SignInUser | undefined> {
-  const rows = await query<SignInUser[]>(
-    `SELECT ${USER_COLUMNS} FROM oauth_accounts o JOIN users u ON u.user_id = o.user_id
-     WHERE o.provider = 'google' AND o.provider_user_id = ? LIMIT 1`, [googleId]
-  );
-  return rows[0];
-}
-
 /** Call only after the person has proved they own the email address. */
 export async function findOrCreateUser(email: string, displayName: string, avatarUrl: string | null = null) {
   const existing = await findUserByEmail(email);

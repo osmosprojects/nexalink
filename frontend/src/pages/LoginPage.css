@@ -116,32 +116,6 @@
   box-shadow: 0 20px 45px #35359a24;
 }
 
-.login-rule { display: flex; align-items: center; justify-content: center; gap: clamp(.55rem, 1.25vw, 1.25rem); }
-.login-rule::before, .login-rule::after { content: ''; flex: 1; height: 1px; background: var(--login-line); }
-
-
-.login-google button.login-google-button {
-  min-height: clamp(3rem, 4.4vw, 4.6rem);
-  border: 2px solid var(--login-line);
-  border-radius: clamp(.9rem, 1.8vw, 1.85rem);
-  background: transparent;
-  color: var(--login-ink);
-  font-size: clamp(1rem, 1.4vw, 1.45rem);
-  gap: clamp(.65rem, 1.25vw, 1.35rem);
-  box-shadow: none;
-}
-
-.login-google button.login-google-button:hover { background: #f0effc; }
-.login-google-button svg { width: clamp(1.3rem, 2.3vw, 2.35rem); height: auto; }
-
-.login-divider {
-  margin: clamp(.9rem, 1.5vw, 1.55rem) 0 clamp(.9rem, 1.28vw, 1.35rem);
-  color: var(--login-muted);
-  font-size: clamp(.73rem, 1.17vw, 1.25rem);
-  font-weight: 650;
-  text-transform: uppercase;
-}
-
 .login-form { display: grid; gap: clamp(.85rem, 1.12vw, 1.2rem); }
 .login-form > div > label {
   display: block;
@@ -395,15 +369,6 @@
 .welcome-login .welcome-login-card-brand p { font-size: clamp(1.5rem, 2.15vw, 2.35rem); }
 .welcome-login .welcome-login-card-brand small { margin-top: 0; font-size: clamp(.76rem, 1vw, 1.1rem); }
 
-.welcome-login .login-google button.login-google-button {
-  min-height: clamp(2.8rem, 3.25vw, 3.6rem);
-  border-radius: 100vw;
-  font-size: clamp(.9rem, 1.1vw, 1.2rem);
-}
-
-.welcome-login .login-google-button svg { width: clamp(1.15rem, 1.5vw, 1.6rem); }
-.welcome-login .login-google button.login-google-button:hover { background: #edf4ff; }
-.welcome-login .login-divider { font-size: clamp(.7rem, .95vw, 1rem); }
 .welcome-login .login-form > div > label { font-size: clamp(.88rem, 1vw, 1.1rem); }
 .welcome-login .login-field svg { left: .9rem; width: 1.25rem; }
 .welcome-login .login-field input {
@@ -427,7 +392,6 @@
   .welcome-login .login-card { margin-top: .75rem; padding-block: 1rem 1.25rem; }
   .welcome-login .welcome-login-card-brand { margin-bottom: 1rem; }
   .welcome-login .welcome-login-card-brand img { width: 3.35rem; }
-  .welcome-login .login-divider { margin-block: .85rem; }
   .welcome-login .login-form { gap: .75rem; }
   .welcome-login .login-membership { margin-top: 1rem; }
 }
@@ -451,7 +415,6 @@
 
 .welcome-login-register .login-card { padding-bottom: 1.35rem; }
 .welcome-login-register .welcome-login-card-brand { margin-bottom: 1rem; }
-.welcome-login-register .login-divider { margin-block: .85rem; }
 .welcome-login-register .login-form { gap: .75rem; }
 
 @media (max-width: 900px) {
@@ -480,8 +443,3 @@
 .login-page .signin-links button:disabled { cursor: default; color: var(--login-muted); }
 .login-page .login-submit:disabled { cursor: default; }
 .signin-footnote { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--login-line); color: var(--login-muted); font-size: .8rem; text-align: center; }
-
-.signin-google { margin-top: .75rem; }
-.signin-or { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; color: var(--login-muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; }
-.signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--login-line); }
-.signin-google-button { display: flex; justify-content: center; min-height: 2.75rem; }

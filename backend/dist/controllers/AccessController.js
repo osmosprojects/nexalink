@@ -48,7 +48,7 @@ async function issueCode(email, userId, otp) {
 }
 async function sendInviteEmail(email, fullName, inviterName, inviteToken) {
     const inviteUrl = `${env_1.config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
-    const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code or Google.`;
+    const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code.`;
     await EmailService_1.EmailService.send(email, 'Your SansNetwork invitation', `Hello ${fullName},\n\n${message}\n\n${inviteUrl}\n\nIf you were not expecting this invitation, you can ignore this email.`, `<p>Hello ${escapeHtml(fullName)},</p><p>${escapeHtml(message)}</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>If you were not expecting this invitation, you can ignore this email.</p>`);
 }
 function requireAdmin(req, res, next) {

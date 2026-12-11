@@ -6,8 +6,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.apiRouter = void 0;
 const express_1 = require("express");
 const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
-const env_1 = require("../config/env");
-const GoogleAuthController_1 = require("../controllers/GoogleAuthController");
 const AuthController_1 = require("../controllers/AuthController");
 const ProfileController_1 = require("../controllers/ProfileController");
 const ContactController_1 = require("../controllers/ContactController");
@@ -42,10 +40,8 @@ const signInLimiter = (0, express_rate_limit_1.default)({
     legacyHeaders: false,
     message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many sign-in attempts. Please try again later.' } },
 });
-exports.apiRouter.get('/auth/config', (_req, res) => res.json({ success: true, data: { googleClientId: env_1.config.googleClientId || null } }));
 exports.apiRouter.post('/auth/request-otp', signInLimiter, AccessController_1.AccessController.requestOtp);
 exports.apiRouter.post('/auth/verify-otp', AccessController_1.AccessController.verifyOtp);
-exports.apiRouter.post('/auth/google', GoogleAuthController_1.GoogleAuthController.signIn);
 exports.apiRouter.post('/auth/demo-login', AuthController_1.AuthController.demoLogin);
 exports.apiRouter.post('/auth/logout', AuthController_1.AuthController.logout);
 const UploadController_1 = require("../controllers/UploadController");

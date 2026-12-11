@@ -18,7 +18,6 @@ The **Auth & Security Module** manages user registration, credential authenticat
 | `POST` | `/api/auth/register` | Public | Create new account with email & password |
 | `POST` | `/api/auth/login` | Public | Authenticate email/password, issue JWT cookie |
 | `POST` | `/api/auth/demo-login` | Public | Instant 1-click access as demo user |
-| `POST` | `/api/auth/google` | Public | OAuth 2.0 Google token exchange |
 | `GET` | `/api/auth/me` | Protected | Validate current session and return user profile |
 | `POST` | `/api/auth/logout` | Protected | Clear auth cookie |
 

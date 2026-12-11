@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { GoogleOAuthButton } from './GoogleOAuthButton';
 import { ArrowRight, Lock, Mail, User } from 'lucide-react';
 
 
@@ -35,13 +34,6 @@ export const RegisterForm: React.FC<{ onSignIn?: () => void }> = ({ onSignIn }) 
 
   return (
     <>
-      <div className="login-google">
-        <GoogleOAuthButton
-          onSuccess={(isComplete) => navigate(isComplete ? '/feed' : '/profile')}
-          onError={setError}
-        />
-      </div>
-      <div className="login-rule login-divider">Or register with email</div>
       {error && <p className="login-error" role="alert">{error}</p>}
 
       <form onSubmit={handleRegister} className="login-form">

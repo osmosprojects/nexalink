@@ -10,8 +10,8 @@ import { logAudit } from '../middleware/audit';
 
 export class AuthController {
   static async register(_req: Request, res: Response) {
-    // Accounts are created only once the email is proven (code or Google), so nobody can claim another's address.
-    return sendError(res, 'Create your account with an email code or Google.', 403, 'REGISTER_DISABLED');
+    // Accounts are created only once the email is proven by a code, so nobody can claim another's address.
+    return sendError(res, 'Create your account with an email code.', 403, 'REGISTER_DISABLED');
   }
 
   static async login(req: Request, res: Response, next: NextFunction) {

@@ -23,9 +23,6 @@ export const config = {
   jwtSecret: process.env.JWT_SECRET || 'sansnetwork_crm_super_secure_jwt_secret_key_2026_antigravity',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
 
-  // OAuth client ID from Google Cloud Console. Google sign-in stays hidden until this is set.
-  googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
-
   aiProvider: process.env.AI_PROVIDER || 'built_in',
   aiApiKey: process.env.AI_API_KEY || '',
 

@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { config } from '../config/env';
-import { GoogleAuthController } from '../controllers/GoogleAuthController';
 import { AuthController } from '../controllers/AuthController';
 import { ProfileController } from '../controllers/ProfileController';
 import { ContactController } from '../controllers/ContactController';
@@ -39,10 +38,8 @@ const signInLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many sign-in attempts. Please try again later.' } },
 });
-apiRouter.get('/auth/config', (_req, res) => res.json({ success: true, data: { googleClientId: config.googleClientId || null } }));
 apiRouter.post('/auth/request-otp', signInLimiter, AccessController.requestOtp);
 apiRouter.post('/auth/verify-otp', AccessController.verifyOtp);
-apiRouter.post('/auth/google', GoogleAuthController.signIn);
 apiRouter.post('/auth/demo-login', AuthController.demoLogin);
 apiRouter.post('/auth/logout', AuthController.logout);
 

@@ -53,7 +53,7 @@ async function issueCode(email: string, userId: number | null, otp: string) {
 
 async function sendInviteEmail(email: string, fullName: string, inviterName: string, inviteToken: string) {
   const inviteUrl = `${config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
-  const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code or Google.`;
+  const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code.`;
   await EmailService.send(
     email,
     'Your SansNetwork invitation',

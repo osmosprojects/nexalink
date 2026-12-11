@@ -23,7 +23,7 @@ frontend/src/
 ├── app/
 │   └── router.tsx             # Route definitions & AuthGuard wrappers
 ├── components/
-│   ├── auth/                  # Google OAuth and credential helpers
+│   ├── auth/                  # Registration form
 │   ├── layout/                # AppLayout, Navbar, Sidebar, BottomNav
 │   └── ui/                    # Modals (QuickAdd, WarmIntro, CanConnectDrawer, etc.)
 ├── context/

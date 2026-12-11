@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, MailCheck, User, UserCheck } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
-import { GoogleOAuthButton } from '../components/auth/GoogleOAuthButton';
 import mark from '../assets/login/blue-mark.webp';
 import portrait from '../assets/login/welcome-portrait.webp';
 import './LoginPage.css';
@@ -152,7 +151,7 @@ export const LoginPage: React.FC = () => {
           </p>
 
           {invited && step === 'email' && !error && (
-            <div className="signin-banner"><UserCheck aria-hidden="true" /><span>You’ve been invited to SansNetwork. Use an email code or Google to get started.</span></div>
+            <div className="signin-banner"><UserCheck aria-hidden="true" /><span>You’ve been invited to SansNetwork. Use an email code to get started.</span></div>
           )}
           {error && (
             <div className="signin-banner signin-banner-error" role="alert">
@@ -225,12 +224,6 @@ export const LoginPage: React.FC = () => {
               </>
             )}
           </div>
-          {step === 'email' && (
-            <GoogleOAuthButton
-              onSuccess={(isComplete) => navigate(isComplete ? '/feed' : '/profile')}
-              onError={(message) => setError({ message })}
-            />
-          )}
         </section>
       </div>
 

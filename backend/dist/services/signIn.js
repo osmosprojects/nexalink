@@ -4,7 +4,6 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.findUserByEmail = findUserByEmail;
-exports.findUserByGoogleId = findUserByGoogleId;
 exports.findOrCreateUser = findOrCreateUser;
 exports.completeSignIn = completeSignIn;
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
@@ -16,11 +15,6 @@ const audit_1 = require("../middleware/audit");
 const USER_COLUMNS = 'u.user_id, u.email, u.display_name, u.avatar_url, u.status';
 async function findUserByEmail(email) {
     const rows = await (0, db_1.query)(`SELECT ${USER_COLUMNS} FROM users u WHERE u.email = ? LIMIT 1`, [email]);
-    return rows[0];
-}
-async function findUserByGoogleId(googleId) {
-    const rows = await (0, db_1.query)(`SELECT ${USER_COLUMNS} FROM oauth_accounts o JOIN users u ON u.user_id = o.user_id
-     WHERE o.provider = 'google' AND o.provider_user_id = ? LIMIT 1`, [googleId]);
     return rows[0];
 }
 /** Call only after the person has proved they own the email address. */

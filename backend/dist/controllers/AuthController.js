@@ -14,8 +14,8 @@ const response_1 = require("../helpers/response");
 const audit_1 = require("../middleware/audit");
 class AuthController {
     static async register(_req, res) {
-        // Accounts are created only once the email is proven (code or Google), so nobody can claim another's address.
-        return (0, response_1.sendError)(res, 'Create your account with an email code or Google.', 403, 'REGISTER_DISABLED');
+        // Accounts are created only once the email is proven by a code, so nobody can claim another's address.
+        return (0, response_1.sendError)(res, 'Create your account with an email code.', 403, 'REGISTER_DISABLED');
     }
     static async login(req, res, next) {
         try {

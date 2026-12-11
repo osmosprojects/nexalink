@@ -36,7 +36,6 @@ SansNetwork CRM exposes a RESTful JSON HTTP API mounted at `/api`.
 | `POST` | `/api/auth/register` | None | `{ email, password, display_name }` | Create new account |
 | `POST` | `/api/auth/login` | None | `{ email, password }` | Authenticate & issue cookie |
 | `POST` | `/api/auth/demo-login` | None | `{}` | Authenticate demo account |
-| `POST` | `/api/auth/google` | None | `{ credential }` | Google OAuth token exchange |
 | `GET` | `/api/auth/me` | User | None | Return authenticated user & session |
 | `POST` | `/api/auth/logout` | User | None | Clear session cookie |
 

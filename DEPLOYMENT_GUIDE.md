@@ -93,7 +93,7 @@ AI_API_KEY=
    - **Application URL:** your domain or subdomain (e.g. `api.yourdomain.com` or `yourdomain.com`).
    - **Application startup file:** `dist/server.js`.
 3. Click **Create**.
-4. In the application settings, click **Run NPM Install**. Since the application root is the `backend/` directory, this installs the backend runtime dependencies, including `google-auth-library`. Alternatively, run `npm install --omit=dev` from that same directory.
+4. In the application settings, click **Run NPM Install**. Since the application root is the `backend/` directory, this installs the backend runtime dependencies. Alternatively, run `npm install --omit=dev` from that same directory.
 5. Add the Environment variables (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, etc.) in the Environment Variables section on cPanel.
 6. Click **Restart**.
 7. For the Frontend:
