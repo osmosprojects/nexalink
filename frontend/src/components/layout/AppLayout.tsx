@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
+import { BottomNav } from './BottomNav';
 import { Navbar } from './Navbar';
 import { QuickAddModal } from '../ui/QuickAddModal';
 import { AddConnectionModal } from '../ui/AddConnectionModal';
@@ -37,8 +38,6 @@ export const AppLayout: React.FC = () => {
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [quickAddTab, setQuickAddTab] = useState<'contact' | 'interaction' | 'meeting' | 'task' | 'goal' | 'note'>('goal');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const mobileSidebarRef = useRef<HTMLDialogElement>(null);
   const { user, profile, persona, isProfileComplete, isLoading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -50,17 +49,7 @@ export const AppLayout: React.FC = () => {
     enabled: isProfileComplete,
   });
 
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1024px)');
-    const closeDrawerOnDesktop = () => {
-      if (desktop.matches) mobileSidebarRef.current?.close();
-    };
-    desktop.addEventListener('change', closeDrawerOnDesktop);
-    return () => desktop.removeEventListener('change', closeDrawerOnDesktop);
-  }, []);
-
   const openSidebarQuickAdd = () => {
-    mobileSidebarRef.current?.close();
     if (isProfileComplete) setIsAddPersonOpen(true);
     else navigate('/profile');
   };
@@ -85,31 +74,13 @@ export const AppLayout: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC] w-full min-w-0 overflow-hidden">
+    <div className="flex h-dvh bg-[#F8FAFC] w-full min-w-0 overflow-hidden">
       <div className="hidden w-64 shrink-0 lg:block">
         <Sidebar onOpenQuickAdd={openSidebarQuickAdd} />
       </div>
 
-      <dialog
-        id="mobile-sidebar"
-        ref={mobileSidebarRef}
-        aria-label="Main navigation"
-        className="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-hidden bg-slate-900 p-0 text-slate-300 backdrop:bg-slate-950/60"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-        onClose={() => setIsMobileSidebarOpen(false)}
-      >
-        {isMobileSidebarOpen && (
-          <Sidebar
-            onOpenQuickAdd={openSidebarQuickAdd}
-            onClose={() => mobileSidebarRef.current?.close()}
-          />
-        )}
-      </dialog>
-
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Mandatory Onboarding Notice Banner if profile is not completed */}
         {!isProfileComplete && (
           <div className="bg-gradient-to-r from-brand-600 via-purple-600 to-indigo-700 text-white px-4 py-3 sm:px-6 shadow-md shrink-0">
@@ -138,11 +109,6 @@ export const AppLayout: React.FC = () => {
         <Navbar
           title={pageMeta.title}
           subtitle={pageMeta.subtitle}
-          isMobileSidebarOpen={isMobileSidebarOpen}
-          onOpenMobileSidebar={() => {
-            mobileSidebarRef.current?.showModal();
-            setIsMobileSidebarOpen(true);
-          }}
           onOpenAddPerson={() => {
             if (!isProfileComplete) {
               navigate('/profile');
@@ -176,7 +142,7 @@ export const AppLayout: React.FC = () => {
         />
 
         {/* Page Content Body */}
-        <main className="flex-1 p-3 sm:p-5 lg:p-6 w-full mx-auto min-w-0 overflow-y-auto">
+        <main className="flex-1 p-3 pb-24 sm:p-5 sm:pb-24 lg:p-6 w-full mx-auto min-w-0 overflow-y-auto">
           <Outlet
             context={{
               openQuickAdd: (tab?: 'contact' | 'interaction' | 'meeting' | 'task' | 'goal' | 'note') => {
@@ -209,6 +175,9 @@ export const AppLayout: React.FC = () => {
           />
         </main>
       </div>
+
+      {/* Mobile and tablet navigation; desktop uses the sidebar */}
+      <BottomNav onOpenQuickAdd={openSidebarQuickAdd} />
 
       {/* Add New Connection Modal (Add Person / Add to Network) */}
       {isProfileComplete && (

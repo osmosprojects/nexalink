@@ -305,7 +305,7 @@ export const AdminUsersPage: React.FC = () => {
         </Modal>
       )}
 
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:justify-end">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 lg:bottom-4 z-50 flex justify-center sm:justify-end">
         {toast && (
           <div className={`pointer-events-auto flex max-w-sm items-start gap-2.5 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${toast.tone === 'success' ? 'bg-slate-900' : 'bg-rose-700'}`}>
             {toast.tone === 'success' ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-400" /> : <AlertCircle size={17} className="mt-0.5 shrink-0" />}

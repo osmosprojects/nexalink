@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bell, Menu, UserPlus, Target } from 'lucide-react';
+import { Search, Bell, UserPlus, Target } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar } from '../ui/Avatar';
 
@@ -12,8 +12,6 @@ interface NavbarProps {
   onOpenAddGoal?: () => void;
   onOpenSearch: () => void;
   unreadCount?: number;
-  isMobileSidebarOpen: boolean;
-  onOpenMobileSidebar: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -24,8 +22,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAddGoal,
   onOpenSearch,
   unreadCount = 0,
-  isMobileSidebarOpen,
-  onOpenMobileSidebar,
 }) => {
   const { user, profile, isProfileComplete } = useAuth();
   const navigate = useNavigate();
@@ -33,17 +29,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-8 py-3 flex items-center justify-between transition-all w-full max-w-full">
       <div className="flex items-center gap-2.5 min-w-0 flex-1 mr-2">
-        <button
-          type="button"
-          onClick={onOpenMobileSidebar}
-          aria-controls="mobile-sidebar"
-          aria-expanded={isMobileSidebarOpen}
-          aria-haspopup="dialog"
-          aria-label="Open sidebar"
-          className="grid size-9 shrink-0 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
-        >
-          <Menu className="size-5" aria-hidden="true" />
-        </button>
         <div className="min-w-0">
           <h1 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight leading-tight truncate">
             {title}

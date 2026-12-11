@@ -198,7 +198,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenQuickAdd }) => {
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold flex items-center justify-between gap-1 truncate">
+                      <div className="text-xs font-semibold leading-tight flex items-center justify-between gap-1">
                         <span>{item.label}</span>
                         {isLocked && <Lock className="w-3 h-3 text-slate-400 shrink-0" />}
                       </div>

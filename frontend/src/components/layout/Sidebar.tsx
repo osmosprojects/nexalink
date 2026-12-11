@@ -17,7 +17,6 @@ import {
   UserCheck,
   UserPlus,
   LogOut,
-  X,
   Plus,
   Lock
 } from 'lucide-react';
@@ -27,10 +26,9 @@ import { Avatar } from '../ui/Avatar';
 
 interface SidebarProps {
   onOpenQuickAdd: () => void;
-  onClose?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd }) => {
   const { user, profile, isProfileComplete, logout } = useAuth();
   const isAdmin = useIsAdmin();
   const navigate = useNavigate();
@@ -64,12 +62,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
     <aside
       aria-label="Sidebar"
       className="flex h-dvh w-full flex-col overflow-y-auto bg-slate-900 text-slate-300 border-r border-slate-800 select-none"
-      onClick={(event) => {
-        if (event.target instanceof Element && event.target.closest('a') &&
-            !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-          onClose?.();
-        }
-      }}
     >
       {/* Brand Header */}
       <div className="p-5 flex items-center justify-between border-b border-slate-800/80">
@@ -85,16 +77,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
             <p className="text-2xs text-slate-400 font-medium truncate max-w-[130px]">Relationship Intel</p>
           </div>
         </NavLink>
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close sidebar"
-            className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400"
-          >
-            <X className="size-5" aria-hidden="true" />
-          </button>
-        )}
       </div>
 
       {!isProfileComplete && (
@@ -125,7 +107,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenQuickAdd, onClose }) => 
                 } else {
                   navigate('/profile');
                 }
-                onClose?.();
               }}
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-md shadow-brand-600/30 cursor-pointer active:scale-95"
             >
