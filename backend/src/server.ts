@@ -10,6 +10,7 @@ import { runMigrations } from './database/migrate';
 import { apiRouter } from './routes';
 import { errorHandler } from './middleware/errorHandler';
 import { initMatchmakingCron } from './jobs/matchmakingCron';
+import { missingMailSettings, verifyMailer } from './config/mailer';
 
 const app = express();
 
@@ -134,6 +135,18 @@ for (const dir of possibleStaticDirs) {
 // Global Error Handler
 app.use(errorHandler);
 
+// Reports whether email works, without sending anything or delaying startup.
+function checkEmail() {
+  const missing = missingMailSettings();
+  if (missing.length) {
+    console.warn(`⚠️ Email is not configured. Set: ${missing.join(', ')}`);
+    return;
+  }
+  verifyMailer()
+    .then(() => console.log('📧 SMTP connection verified'))
+    .catch((error) => console.warn(`⚠️ SMTP verification failed (${error?.code || 'UNKNOWN'}). See docs/EMAIL_SMTP_SETUP.md`));
+}
+
 // Start Server
 async function startServer() {
   const dbConnected = await testConnection();
@@ -156,6 +169,7 @@ async function startServer() {
   }
 
   app.listen(config.port, () => {
+    checkEmail();
     console.log(`🚀 SansNetwork Server running at http://localhost:${config.port}`);
     console.log(`📡 API endpoints at http://localhost:${config.port}/api`);
     if (staticServed) {

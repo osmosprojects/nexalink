@@ -51,15 +51,9 @@ async function issueCode(email: string, userId: number | null, otp: string) {
   }
 }
 
-async function sendInviteEmail(email: string, fullName: string, inviterName: string, inviteToken: string) {
-  const inviteUrl = `${config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
-  const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code.`;
-  await EmailService.send(
-    email,
-    'Your SansNetwork invitation',
-    `Hello ${fullName},\n\n${message}\n\n${inviteUrl}\n\nIf you were not expecting this invitation, you can ignore this email.`,
-    `<p>Hello ${escapeHtml(fullName)},</p><p>${escapeHtml(message)}</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>If you were not expecting this invitation, you can ignore this email.</p>`
-  );
+function sendInviteEmail(email: string, fullName: string, inviterName: string, inviteToken: string) {
+  const actionUrl = `${config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
+  return EmailService.sendInvitation(email, { recipientName: fullName, inviterName, actionUrl });
 }
 
 export function requireAdmin(req: Request, res: Response, next: NextFunction) {
@@ -69,10 +63,6 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
     return sendError(res, 'Only the designated administrator can manage users', 403, 'ADMIN_ONLY');
   }
   next();
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 }
 
 export class AccessController {
@@ -116,10 +106,8 @@ export class AccessController {
          VALUES (?, NULL, ?, ?, 1, ?, 'active')`,
         [email, fullName, phone || null, hashSecret(inviteToken)]
       );
-      try {
-        await sendInviteEmail(email, fullName, req.user!.displayName, inviteToken);
-      } catch (mailError) {
-        console.error('[Invite email failed]', mailError);
+      const sent = await sendInviteEmail(email, fullName, req.user!.displayName, inviteToken);
+      if (!sent.success) {
         await query('DELETE FROM users WHERE user_id = ?', [result.insertId]);
         return sendError(res, 'The invitation email could not be sent, so no account was created. Check the email settings and try again.', 502, 'EMAIL_SEND_FAILED');
       }
@@ -142,10 +130,8 @@ export class AccessController {
 
       const inviteToken = randomBytes(32).toString('hex');
       // Send first, so a delivery failure changes nothing.
-      try {
-        await sendInviteEmail(user.email, user.display_name, req.user!.displayName, inviteToken);
-      } catch (mailError) {
-        console.error('[Invite email failed]', mailError);
+      const sent = await sendInviteEmail(user.email, user.display_name, req.user!.displayName, inviteToken);
+      if (!sent.success) {
         return sendError(res, 'The invitation email could not be sent. Check the email settings and try again.', 502, 'EMAIL_SEND_FAILED');
       }
       await query(
@@ -165,6 +151,7 @@ export class AccessController {
         return sendError(res, 'Choose a valid user and access status', 400);
       }
       if (userId === req.user!.userId) return sendError(res, 'You cannot disable your own administrator account', 400);
+      const [previous] = await query<any[]>('SELECT email, display_name, status FROM users WHERE user_id = ? LIMIT 1', [userId]);
       const result: any = await query('UPDATE users SET status = ? WHERE user_id = ?', [status, userId]);
       if (!result.affectedRows) return sendError(res, 'User not found', 404);
       if (status !== 'active') {
@@ -173,6 +160,13 @@ export class AccessController {
         await query('UPDATE users SET invited_by_admin = 1 WHERE user_id = ?', [userId]);
       }
       await logAudit(req, `USER_${status.toUpperCase()}`, 'user', userId);
+      if (status === 'active' && previous && previous.status !== 'active') {
+        // Not awaited: access is already restored whether or not the email goes out.
+        void EmailService.sendAccountActivation(previous.email, {
+          recipientName: previous.display_name,
+          actionUrl: `${config.frontendUrl.replace(/\/$/, '')}/login`,
+        });
+      }
       return sendSuccess(res, { message: `User access ${status === 'active' ? 'enabled' : 'disabled'}` });
     } catch (error) { next(error); }
   }
@@ -196,10 +190,8 @@ export class AccessController {
         return sendError(res, message, 429, issued.code, { retryAfterSeconds, isNewUser });
       }
 
-      try {
-        await EmailService.send(email, 'Your SansNetwork sign-in code', `Your SansNetwork verification code is ${otp}. It expires in 10 minutes.`, `<p>Your SansNetwork verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${otp}</p><p>It expires in 10 minutes. If you did not request this code, ignore this email.</p>`);
-      } catch (mailError) {
-        console.error('[Sign-in code email failed]', mailError);
+      const sent = await EmailService.sendSignInCode(email, { code: otp, expiryInfo: 'This code expires in 10 minutes.' });
+      if (!sent.success) {
         // Nothing was delivered, so this attempt should not count against the limit.
         await query('DELETE FROM auth_email_otps WHERE otp_id = ?', [issued.otpId]);
         return sendError(res, 'We could not send the email. Please try again shortly.', 502, 'EMAIL_SEND_FAILED');

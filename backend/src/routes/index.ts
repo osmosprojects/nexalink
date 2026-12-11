@@ -52,11 +52,20 @@ apiRouter.use(authMiddleware);
 apiRouter.get('/auth/me', AuthController.me);
 apiRouter.get('/admin/access', AccessController.whoAmIAdmin);
 
+// Caps how many invitation emails can be triggered from one network address.
+const inviteLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many invitations sent. Please try again later.' } },
+});
+
 // User access administration (Sanjeev only)
 apiRouter.get('/admin/users', requireAdmin, AccessController.listUsers);
-apiRouter.post('/admin/users', requireAdmin, AccessController.inviteUser);
+apiRouter.post('/admin/users', requireAdmin, inviteLimiter, AccessController.inviteUser);
 apiRouter.patch('/admin/users/:id/status', requireAdmin, AccessController.setUserStatus);
-apiRouter.post('/admin/users/:id/resend-invite', requireAdmin, AccessController.resendInvite);
+apiRouter.post('/admin/users/:id/resend-invite', requireAdmin, inviteLimiter, AccessController.resendInvite);
 
 // File Uploads
 apiRouter.post('/upload/avatar', UploadController.uploadAvatar);

@@ -50,11 +50,19 @@ exports.apiRouter.use(auth_1.authMiddleware);
 // Auth Me (Allowed during onboarding)
 exports.apiRouter.get('/auth/me', AuthController_1.AuthController.me);
 exports.apiRouter.get('/admin/access', AccessController_1.AccessController.whoAmIAdmin);
+// Caps how many invitation emails can be triggered from one network address.
+const inviteLimiter = (0, express_rate_limit_1.default)({
+    windowMs: 15 * 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, error: { code: 'TOO_MANY_REQUESTS', message: 'Too many invitations sent. Please try again later.' } },
+});
 // User access administration (Sanjeev only)
 exports.apiRouter.get('/admin/users', AccessController_1.requireAdmin, AccessController_1.AccessController.listUsers);
-exports.apiRouter.post('/admin/users', AccessController_1.requireAdmin, AccessController_1.AccessController.inviteUser);
+exports.apiRouter.post('/admin/users', AccessController_1.requireAdmin, inviteLimiter, AccessController_1.AccessController.inviteUser);
 exports.apiRouter.patch('/admin/users/:id/status', AccessController_1.requireAdmin, AccessController_1.AccessController.setUserStatus);
-exports.apiRouter.post('/admin/users/:id/resend-invite', AccessController_1.requireAdmin, AccessController_1.AccessController.resendInvite);
+exports.apiRouter.post('/admin/users/:id/resend-invite', AccessController_1.requireAdmin, inviteLimiter, AccessController_1.AccessController.resendInvite);
 // File Uploads
 exports.apiRouter.post('/upload/avatar', UploadController_1.UploadController.uploadAvatar);
 // Profile & Persona (Allowed during onboarding to complete profile)

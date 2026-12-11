@@ -1,6 +1,23 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+function mailConfig() {
+  const port = parseInt(process.env.SMTP_PORT || '465', 10);
+  const user = process.env.SMTP_USER || '';
+  // EMAIL_FROM and SMTP_FROM are the older names and may be written as "Name <address>".
+  const from = process.env.MAIL_FROM_EMAIL || process.env.EMAIL_FROM || process.env.SMTP_FROM || user;
+  return {
+    host: process.env.SMTP_HOST || '',
+    port,
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465,
+    user,
+    password: process.env.SMTP_PASS || process.env.SMTP_PASSWORD || '',
+    fromName: (process.env.MAIL_FROM_NAME || 'Sans Network').replace(/[\r\n]/g, ' '),
+    fromEmail: (from.match(/<([^<>]+)>/)?.[1] || from).trim(),
+    timeoutMs: parseInt(process.env.SMTP_TIMEOUT_MS || '10000', 10),
+  };
+}
+
 export const config = {
   port: process.env.PORT || '5000',
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -28,9 +45,5 @@ export const config = {
 
   // Local development and production both default to the existing Sanjeev admin account.
   adminEmail: (process.env.ADMIN_EMAIL || 'sanjeev.sarma@sansnetwork.com').toLowerCase().trim(),
-  emailFrom: process.env.EMAIL_FROM || process.env.SMTP_FROM || '',
-  smtpHost: process.env.SMTP_HOST || '',
-  smtpPort: parseInt(process.env.SMTP_PORT || '587', 10),
-  smtpUser: process.env.SMTP_USER || '',
-  smtpPassword: process.env.SMTP_PASSWORD || process.env.SMTP_PASS || '',
+  mail: mailConfig(),
 };

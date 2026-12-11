@@ -83,6 +83,18 @@ async function runMigrations() {
       KEY idx_auth_otp_email (email, created_at),
       CONSTRAINT fk_auth_otp_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+        await connection.query(`CREATE TABLE IF NOT EXISTS email_logs (
+      email_log_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      recipient VARCHAR(255) NOT NULL,
+      subject VARCHAR(255) NOT NULL,
+      email_type VARCHAR(50) NOT NULL,
+      status ENUM('PENDING','SENT','FAILED') NOT NULL DEFAULT 'PENDING',
+      message_id VARCHAR(255) NULL,
+      error_message VARCHAR(500) NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_email_logs_recipient (recipient, created_at),
+      KEY idx_email_logs_status (status, created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
         // Codes are now keyed by email, because a new person has no account until they enter one.
         const [otpColumns] = await connection.query(`SHOW COLUMNS FROM auth_email_otps`);
         if (!otpColumns.some((column) => column.Field === 'email')) {

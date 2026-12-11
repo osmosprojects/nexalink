@@ -15,6 +15,7 @@ const migrate_1 = require("./database/migrate");
 const routes_1 = require("./routes");
 const errorHandler_1 = require("./middleware/errorHandler");
 const matchmakingCron_1 = require("./jobs/matchmakingCron");
+const mailer_1 = require("./config/mailer");
 const app = (0, express_1.default)();
 // Trust proxy for reverse proxy environments (Hostinger / LiteSpeed / Nginx / Cloudflare)
 app.set('trust proxy', 1);
@@ -122,6 +123,17 @@ for (const dir of possibleStaticDirs) {
 }
 // Global Error Handler
 app.use(errorHandler_1.errorHandler);
+// Reports whether email works, without sending anything or delaying startup.
+function checkEmail() {
+    const missing = (0, mailer_1.missingMailSettings)();
+    if (missing.length) {
+        console.warn(`⚠️ Email is not configured. Set: ${missing.join(', ')}`);
+        return;
+    }
+    (0, mailer_1.verifyMailer)()
+        .then(() => console.log('📧 SMTP connection verified'))
+        .catch((error) => console.warn(`⚠️ SMTP verification failed (${error?.code || 'UNKNOWN'}). See docs/EMAIL_SMTP_SETUP.md`));
+}
 // Start Server
 async function startServer() {
     const dbConnected = await (0, db_1.testConnection)();
@@ -145,6 +157,7 @@ async function startServer() {
         console.error('⚠️ Could not connect to MySQL on configured port. Check database credentials in .env.');
     }
     app.listen(env_1.config.port, () => {
+        checkEmail();
         console.log(`🚀 SansNetwork Server running at http://localhost:${env_1.config.port}`);
         console.log(`📡 API endpoints at http://localhost:${env_1.config.port}/api`);
         if (staticServed) {

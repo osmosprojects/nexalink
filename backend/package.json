@@ -9,7 +9,9 @@
     "start": "node dist/server.js",
     "db:migrate": "ts-node-dev src/database/migrate.ts",
     "db:seed": "ts-node-dev src/database/seed.ts",
-    "db:setup": "ts-node-dev src/database/setup.ts"
+    "db:setup": "ts-node-dev src/database/setup.ts",
+    "test:email": "tsc && node scripts/test-email-service.js",
+    "email:test": "node scripts/send-test-email.js"
   },
   "dependencies": {
     "@types/bcryptjs": "^2.4.6",

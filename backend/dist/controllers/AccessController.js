@@ -46,10 +46,9 @@ async function issueCode(email, userId, otp) {
         connection.release();
     }
 }
-async function sendInviteEmail(email, fullName, inviterName, inviteToken) {
-    const inviteUrl = `${env_1.config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
-    const message = `${inviterName} invited you to SansNetwork. Use the link below to sign in with an email code.`;
-    await EmailService_1.EmailService.send(email, 'Your SansNetwork invitation', `Hello ${fullName},\n\n${message}\n\n${inviteUrl}\n\nIf you were not expecting this invitation, you can ignore this email.`, `<p>Hello ${escapeHtml(fullName)},</p><p>${escapeHtml(message)}</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>If you were not expecting this invitation, you can ignore this email.</p>`);
+function sendInviteEmail(email, fullName, inviterName, inviteToken) {
+    const actionUrl = `${env_1.config.frontendUrl.replace(/\/$/, '')}/login?invite=${inviteToken}&email=${encodeURIComponent(email)}`;
+    return EmailService_1.EmailService.sendInvitation(email, { recipientName: fullName, inviterName, actionUrl });
 }
 function requireAdmin(req, res, next) {
     const signedInEmail = normalizeEmail(req.user?.email || '');
@@ -58,9 +57,6 @@ function requireAdmin(req, res, next) {
         return (0, response_1.sendError)(res, 'Only the designated administrator can manage users', 403, 'ADMIN_ONLY');
     }
     next();
-}
-function escapeHtml(value) {
-    return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 class AccessController {
     static async listUsers(_req, res, next) {
@@ -99,11 +95,8 @@ class AccessController {
             const inviteToken = (0, crypto_1.randomBytes)(32).toString('hex');
             const result = await (0, db_1.query)(`INSERT INTO users (email, password_hash, display_name, phone, invited_by_admin, invite_token_hash, status)
          VALUES (?, NULL, ?, ?, 1, ?, 'active')`, [email, fullName, phone || null, hashSecret(inviteToken)]);
-            try {
-                await sendInviteEmail(email, fullName, req.user.displayName, inviteToken);
-            }
-            catch (mailError) {
-                console.error('[Invite email failed]', mailError);
+            const sent = await sendInviteEmail(email, fullName, req.user.displayName, inviteToken);
+            if (!sent.success) {
                 await (0, db_1.query)('DELETE FROM users WHERE user_id = ?', [result.insertId]);
                 return (0, response_1.sendError)(res, 'The invitation email could not be sent, so no account was created. Check the email settings and try again.', 502, 'EMAIL_SEND_FAILED');
             }
@@ -129,11 +122,8 @@ class AccessController {
                 return (0, response_1.sendError)(res, 'Enable this account before resending the invitation', 409, 'ACCOUNT_DISABLED');
             const inviteToken = (0, crypto_1.randomBytes)(32).toString('hex');
             // Send first, so a delivery failure changes nothing.
-            try {
-                await sendInviteEmail(user.email, user.display_name, req.user.displayName, inviteToken);
-            }
-            catch (mailError) {
-                console.error('[Invite email failed]', mailError);
+            const sent = await sendInviteEmail(user.email, user.display_name, req.user.displayName, inviteToken);
+            if (!sent.success) {
                 return (0, response_1.sendError)(res, 'The invitation email could not be sent. Check the email settings and try again.', 502, 'EMAIL_SEND_FAILED');
             }
             await (0, db_1.query)(`UPDATE users SET invite_token_hash = ? WHERE user_id = ?`, [hashSecret(inviteToken), userId]);
@@ -153,6 +143,7 @@ class AccessController {
             }
             if (userId === req.user.userId)
                 return (0, response_1.sendError)(res, 'You cannot disable your own administrator account', 400);
+            const [previous] = await (0, db_1.query)('SELECT email, display_name, status FROM users WHERE user_id = ? LIMIT 1', [userId]);
             const result = await (0, db_1.query)('UPDATE users SET status = ? WHERE user_id = ?', [status, userId]);
             if (!result.affectedRows)
                 return (0, response_1.sendError)(res, 'User not found', 404);
@@ -163,6 +154,13 @@ class AccessController {
                 await (0, db_1.query)('UPDATE users SET invited_by_admin = 1 WHERE user_id = ?', [userId]);
             }
             await (0, audit_1.logAudit)(req, `USER_${status.toUpperCase()}`, 'user', userId);
+            if (status === 'active' && previous && previous.status !== 'active') {
+                // Not awaited: access is already restored whether or not the email goes out.
+                void EmailService_1.EmailService.sendAccountActivation(previous.email, {
+                    recipientName: previous.display_name,
+                    actionUrl: `${env_1.config.frontendUrl.replace(/\/$/, '')}/login`,
+                });
+            }
             return (0, response_1.sendSuccess)(res, { message: `User access ${status === 'active' ? 'enabled' : 'disabled'}` });
         }
         catch (error) {
@@ -188,11 +186,8 @@ class AccessController {
                     : `A code was just sent. You can request another in ${retryAfterSeconds} seconds.`;
                 return (0, response_1.sendError)(res, message, 429, issued.code, { retryAfterSeconds, isNewUser });
             }
-            try {
-                await EmailService_1.EmailService.send(email, 'Your SansNetwork sign-in code', `Your SansNetwork verification code is ${otp}. It expires in 10 minutes.`, `<p>Your SansNetwork verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${otp}</p><p>It expires in 10 minutes. If you did not request this code, ignore this email.</p>`);
-            }
-            catch (mailError) {
-                console.error('[Sign-in code email failed]', mailError);
+            const sent = await EmailService_1.EmailService.sendSignInCode(email, { code: otp, expiryInfo: 'This code expires in 10 minutes.' });
+            if (!sent.success) {
                 // Nothing was delivered, so this attempt should not count against the limit.
                 await (0, db_1.query)('DELETE FROM auth_email_otps WHERE otp_id = ?', [issued.otpId]);
                 return (0, response_1.sendError)(res, 'We could not send the email. Please try again shortly.', 502, 'EMAIL_SEND_FAILED');
